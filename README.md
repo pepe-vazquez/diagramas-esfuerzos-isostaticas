@@ -6,7 +6,7 @@ Aplicación web interactiva para calcular y dibujar las reacciones, las leyes de
 
 La aplicación es un único archivo, `index.html`. No necesita instalación ni conexión a ningún servidor propio y funciona en cualquier navegador actual, en ordenador, tableta o móvil.
 
-La versión actual (v.02) trabaja con **vigas rectas horizontales**. Los pórticos se añadirán en versiones posteriores (ver «Líneas futuras»). Unidades: kN, m y kN·m.
+La versión actual (v.03) trabaja con **vigas rectas horizontales e inclinadas** (subiendo o bajando hacia la derecha). Los pórticos se añadirán en versiones posteriores (ver «Líneas futuras»). Unidades: kN, m y kN·m.
 
 ## Qué permite hacer
 
@@ -33,7 +33,8 @@ La versión actual (v.02) trabaja con **vigas rectas horizontales**. Los pórtic
   - Cada tramo muestra su intervalo, un esquema del tramo (con la sección, N, V y Mf en su sentido positivo al otro lado del corte, el monigote sobre la sección, la cota x, el intervalo y la resultante de cada repartida en su color), el equilibrio del tramo (ΣFx = 0, ΣFy = 0 y ΣM en la sección = 0), las leyes despejadas en forma simbólica y numérica, y una tabla de valores.
   - En los tramos con carga repartida, la tabla incluye los puntos ¼, ½ y ¾ y el punto con V = 0, donde el flector es máximo o mínimo.
 - **Diagramas de N, V y Mf**, con un esquema de la viga y sus cargas encima, alineado en x, y los valores (con unidades) en los puntos singulares y los extremos. Al pasar el cursor, un recuadro junto a él da los esfuerzos en cada sección; el cursor se imanta a los puntos singulares.
-- **15 ejemplos** para cargar, entre ellos biapoyadas, voladizos, vigas con voladizos, bielas, vigas Gerber, cargas triangulares y cargas inclinadas.
+- **Vigas inclinadas** (desde la v.03): ver «Novedades de la v.03».
+- **24 ejemplos** para cargar, entre ellos biapoyadas, voladizos, vigas con voladizos, bielas, vigas Gerber, cargas triangulares, cargas inclinadas y vigas inclinadas (también bajando hacia la derecha).
 - **Casos prácticos imprescindibles para la comprensión del tema:** biapoyada y voladizo con carga puntual y con carga repartida.
 - **Conceptos y procedimientos básicos:** método de resolución, apoyos y grado de vínculo, reacciones, convenio de signos, grados de libertad e isostatismo, y relaciones entre leyes de esfuerzos (ley de carga, ley de flectores y forma de V y Mf según el tipo de carga).
 - **Modo claro y oscuro.** La viga en curso se guarda en el navegador.
@@ -57,7 +58,7 @@ Los resultados deben revisarse con la documentación de la materia disponible en
 ## Publicar una versión nueva
 
 1. Sustituye `index.html` (y el README si ha cambiado) por la versión nueva con **Add file → Upload files**.
-2. En el mensaje del cambio, indica la versión y las novedades. Por ejemplo: `v.02 – …`.
+2. En el mensaje del cambio, indica la versión y las novedades. Por ejemplo: `v.03 – …`.
 3. Opcionalmente, crea un **Release** con la etiqueta de la versión.
 
 GitHub Pages actualiza la página publicada en uno o dos minutos.
@@ -68,6 +69,36 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 |---|---|---|
 | v.01 | Diciembre 2026 | Primera versión publicada: vigas rectas horizontales isostáticas |
 | v.02 | Diciembre 2026 | Resolución más didáctica (equilibrio del tramo, monigote, criterio de signos), mejoras de edición (apoyo móvil girable, propuesta aleatoria, deshacer y rehacer, zoom y encuadre) y teoría reorganizada. Detalle abajo |
+| v.03 | Diciembre 2026 | Vigas inclinadas: geometría por nodos, cargas y vínculos en ejes globales o locales, reacciones con fuerza × brazo y resultantes, leyes en s y s', proyecciones sobre la barra y diagramas sobre la barra inclinada. Detalle abajo |
+
+### Novedades de la v.03
+
+**Geometría y edición**
+- Viga inclinada: nodos extremos arrastrables en el plano y con coordenadas x, y en «Nodos y vínculos»; L y las posiciones se miden a lo largo de la barra.
+- Cotas duplicadas (a lo largo de la barra, en proyección horizontal y en vertical), todas editables y con candados, y el ángulo θ con la horizontal. Todas las cotas con 2 decimales.
+- Nodos y vínculos: cada nodo con su vínculo, «Nudo» rígido o articulado (doble clic para cambiar), lista de barras y botón «Ayuda» con un panel breve.
+- Cargas con conmutador **Global | Local**: dirección respecto a los ejes x, y (la repartida, por metro de proyección horizontal) o respecto a la barra (por metro de barra). Imanes a la vertical, horizontal, perpendicular y paralela a la barra, y botón ⊥.
+- Apoyos móviles y bielas con conmutador **Global | Local** para su ángulo α (Global por defecto: 90° = vertical). Al cambiar la inclinación de la viga, los vínculos conservan su orientación global; en Local giran con la barra. Bielas con cualquier ángulo, también paralelas a la barra (botón ∥).
+- Cargas triangulares rotuladas como tales (por ejemplo, «q₂: 0 → 10 kN/m (triangular)»).
+
+**Reacciones**
+- Sólido libre con cotas horizontal, vertical y a lo largo de la barra, ángulo θ y encuadre centrado.
+- Reacciones de bielas y apoyos girados con sus componentes horizontal y vertical y el ángulo agudo φ.
+- Momentos como fuerza × brazo: cada carga repartida se sustituye por su resultante (flecha a trazos con su valor) y se multiplica por su brazo; las reacciones, por sus componentes con las distancias horizontal y vertical. Los brazos se acotan en el esquema.
+- Cajas de ecuaciones más compactas.
+
+**Leyes por tramos**
+- Leyes en s (de izquierda a derecha) o s' (de derecha a izquierda) con ΣF∥ = 0, ΣF⊥ = 0 y ΣM en la sección = 0.
+- En el esquema de cada tramo, la proyección de cada fuerza sobre la barra (∥, axil) y su perpendicular (⊥, cortante y flector) con el ángulo θ, en azul secundario (se puede ocultar), y los brazos acotados (s·cos θ, s/3·cos θ…).
+- Carga triangular como en clase: semejanza de triángulos, resultante base·y/2 a un tercio de la base y trapecio como rectángulo + triángulo; coordenada medida desde el inicio del tramo.
+- Las reacciones nulas no se dibujan; las bandas de las repartidas tienen los extremos paralelos a la dirección de la carga.
+
+**Diagramas**
+- N, V y Mf dibujados sobre la barra inclinada, con las ordenadas perpendiculares a ella, los vínculos en su posición real, ⊖/⊕ girados y tamaño que cabe en una pantalla Full HD.
+
+**Ejemplos y comprobaciones**
+- 9 ejemplos de vigas inclinadas, entre ellos uno con carga triangular y tres con la viga bajando hacia la derecha.
+- Revisado con casos simétricos (viga subiendo y bajando) y con vigas aleatorias: reacciones, leyes y diagramas cuadran.
 
 ### Novedades de la v.02
 
@@ -127,7 +158,7 @@ La v.01 recoge unas treinta iteraciones de trabajo, hechas a partir de las prueb
 
 ## Líneas futuras
 
-- **Pórticos y vigas inclinadas o quebradas:** lienzo con cuadrícula como en la aplicación de inercia, con nudos y barras, apoyos y articulaciones en cualquier nudo, ejes locales de cada barra y cargas referidas a la barra (perpendiculares, con un ángulo o proyectadas).
+- **Pórticos y vigas quebradas:** lienzo con cuadrícula como en la aplicación de inercia, con nudos y barras, apoyos y articulaciones en cualquier nudo, ejes locales de cada barra y cargas referidas a la barra (perpendiculares, con un ángulo o proyectadas).
 - **Cargas trapezoidales.**
 - **PDF del ejercicio** con el enunciado y la resolución, como en la aplicación de inercia.
 - **Idiomas:** gallego e inglés.
