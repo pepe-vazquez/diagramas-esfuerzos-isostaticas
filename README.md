@@ -6,29 +6,34 @@ Aplicación web interactiva para calcular y dibujar las reacciones, las leyes de
 
 La aplicación es un único archivo, `index.html`. No necesita instalación ni conexión a ningún servidor propio y funciona en cualquier navegador actual, en ordenador, tableta o móvil.
 
-Esta primera versión (v.01) trabaja con **vigas rectas horizontales**. Los pórticos se añadirán en versiones posteriores (ver «Líneas futuras»). Unidades: kN, m y kN·m.
+La versión actual (v.02) trabaja con **vigas rectas horizontales**. Los pórticos se añadirán en versiones posteriores (ver «Líneas futuras»). Unidades: kN, m y kN·m.
 
 ## Qué permite hacer
 
-- **Definir la viga** con su longitud, apoyos y cargas, en una tabla o directamente en el dibujo:
+- **Definir la estructura** con sus apoyos y cargas, en una lista o directamente en el dibujo:
   - Apoyos: móvil (también girado, con su ángulo), fijo, empotramiento, biela biarticulada inclinada y **articulación interna** (vigas Gerber). Se pueden colocar varias articulaciones.
   - Cargas: puntuales, repartidas uniformes y triangulares (creciente o decreciente), y momentos. Las cargas puntuales y repartidas pueden ser **inclinadas**: el ángulo α se mide desde la viga, de 0° a 180°, como en las bielas (90° es perpendicular a la viga), y el sentido se elige aparte.
-  - Apoyos y cargas se arrastran en el dibujo. Las cargas puntuales se giran con un tirador. Las cotas se editan con un clic o con la rueda del ratón.
+  - Apoyos y cargas se arrastran en el dibujo, siempre dentro de la viga. Las cargas puntuales, el apoyo móvil y la biela se giran con un tirador; la reacción del apoyo móvil es perpendicular a su plano de apoyo. Las cotas se editan con un clic (y después con la rueda del ratón).
+  - Para eliminar un apoyo o una carga, se arrastra a la **papelera** de la esquina inferior izquierda del dibujo.
+  - **Propuesta aleatoria:** carga al azar uno de los ejemplos para resolverlo.
   - Las cargas se nombran solas (P₁, P₂…, q₁, q₂…, M₁…). Las repartidas que se solapan se apilan.
 - **Diagramas «a ojo»:** con los botones N, V y Mf se superponen sobre la viga, en línea fina, para ver por dónde va cada diagrama mientras se mueven las cargas.
 - **Avisos de error:** la aplicación comprueba si la estructura es isostática, hiperestática o un mecanismo, y avisa de datos que faltan o están fuera de rango.
 - **Reacciones paso a paso**, con un esquema junto a cada ecuación:
   - Primero, una ecuación por cada articulación interna (momento nulo con las fuerzas del lado que tenga menos incógnitas). Después, ΣM en el punto con más incógnitas, ΣF<sub>y</sub> y ΣF<sub>x</sub>.
   - En los esquemas, las reacciones aún desconocidas van en rojo y las ya calculadas en azul, con su valor. En las ecuaciones se sustituyen los valores ya conocidos.
+  - El punto donde se toman momentos lo marca un **monigote verde** de pie sobre la viga, que mira hacia las fuerzas que considera.
+  - La figura **Criterio positivo de signos** (→ +, ↑ +, giro antihorario +) acompaña al sólido libre y a cada tramo.
   - Comprobación con ΣM en otro punto.
-  - Resumen de las reacciones con su sentido real y un esquema del sólido libre completo, con cargas, reacciones y cotas.
+  - Reacciones tras el cálculo y un esquema del sólido libre completo, con cargas, reacciones y cotas.
 - **Leyes de esfuerzos por tramos:**
   - Cada tramo se resuelve por el lado que tiene menos fuerzas. Si es el derecho, la variable x′ se mide desde el extremo derecho y entonces dMf/dx′ = V.
-  - Cada tramo muestra su intervalo, un esquema del trozo considerado (con la sección, N, V y Mf en su sentido positivo, la cota x y el intervalo), las leyes en forma simbólica y numérica, y una tabla de valores.
+  - Cada tramo muestra su intervalo, un esquema del tramo (con la sección, N, V y Mf en su sentido positivo al otro lado del corte, el monigote sobre la sección, la cota x, el intervalo y la resultante de cada repartida en su color), el equilibrio del tramo (ΣFx = 0, ΣFy = 0 y ΣM en la sección = 0), las leyes despejadas en forma simbólica y numérica, y una tabla de valores.
   - En los tramos con carga repartida, la tabla incluye los puntos ¼, ½ y ¾ y el punto con V = 0, donde el flector es máximo o mínimo.
-- **Diagramas de N, V y Mf** con los valores en los puntos singulares y los extremos. Al pasar el cursor se leen los esfuerzos en cada sección.
-- **Casos básicos que hay que saber:** 15 ejemplos, entre ellos biapoyadas, voladizos, vigas con voladizos, bielas, vigas Gerber, cargas triangulares y cargas inclinadas.
-- **La teoría en una página:** convenio de signos, tipos de apoyo y relaciones entre carga, cortante y flector.
+- **Diagramas de N, V y Mf**, con un esquema de la viga y sus cargas encima, alineado en x, y los valores (con unidades) en los puntos singulares y los extremos. Al pasar el cursor, un recuadro junto a él da los esfuerzos en cada sección; el cursor se imanta a los puntos singulares.
+- **15 ejemplos** para cargar, entre ellos biapoyadas, voladizos, vigas con voladizos, bielas, vigas Gerber, cargas triangulares y cargas inclinadas.
+- **Casos prácticos imprescindibles para la comprensión del tema:** biapoyada y voladizo con carga puntual y con carga repartida.
+- **Conceptos y procedimientos básicos:** método de resolución, apoyos y grado de vínculo, reacciones, convenio de signos, grados de libertad e isostatismo, y relaciones entre leyes de esfuerzos (ley de carga, ley de flectores y forma de V y Mf según el tipo de carga).
 - **Modo claro y oscuro.** La viga en curso se guarda en el navegador.
 
 Los resultados deben revisarse con la documentación de la materia disponible en el campus virtual y en el equipo de Teams.
@@ -59,7 +64,42 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 
 | Versión | Fecha | Novedades |
 |---|---|---|
-| v.01 | Diciembre 2026 | Primera versión publicada: vigas rectas horizontales isostáticas, con todo lo descrito en «Qué permite hacer» |
+| v.01 | Diciembre 2026 | Primera versión publicada: vigas rectas horizontales isostáticas |
+| v.02 | Diciembre 2026 | Resolución más didáctica (equilibrio del tramo, monigote, criterio de signos), mejoras de edición (papelera, apoyo móvil girable, propuesta aleatoria) y teoría reorganizada. Detalle abajo |
+
+### Novedades de la v.02
+
+**Reacciones**
+- Rótulos «ΣFy = 0 (suma de fuerzas verticales igual a cero)» y «ΣFx = 0 (…horizontales…)», como los de momentos; sin etiquetas sueltas bajo las ecuaciones.
+- El punto donde se toman momentos se marca con un monigote verde que mira hacia las fuerzas que considera (a la derecha, a la izquierda o a ambos lados).
+- Momentos aplicados rotulados con su referencia (M₁) en todos los esquemas.
+- Figura «Criterio positivo de signos» junto al diagrama de sólido libre.
+- «Reacciones tras el cálculo» en lugar de «con su sentido real».
+- Recuadro «Viga isostática» con incógnitas, ecuaciones y vínculos.
+
+**Leyes por tramos**
+- Equilibrio del tramo planteado antes de las leyes: ΣFx = 0, ΣFy = 0 y ΣM en la sección = 0 con N, V y Mf positivos; después, «Despejando:».
+- Esquema de cada tramo escalado al tramo, con N, V y Mf al otro lado de la línea de corte, el monigote sobre la sección mirando a los dos lados, la figura de criterio de signos, la cota x con punta de flecha y la resultante de cada repartida a trazos en su color, con su valor en función de x y su cota.
+- Texto explicativo a todo el ancho: los esfuerzos a un lado de la sección se equilibran con los del otro lado.
+
+**Diagramas**
+- Esquema de la viga con apoyos y cargas encima del diagrama de axiles, alineado en x.
+- Valores con unidades, recuadro de lectura junto al cursor e imán en los puntos singulares (con salto: valor a la izquierda | a la derecha).
+
+**Edición**
+- Papelera para eliminar apoyos y cargas arrastrándolos.
+- Apoyo móvil girable con tirador y campo α siempre visible; reacción perpendicular al plano de apoyo.
+- Botón «Propuesta aleatoria».
+- Cargas y apoyos siempre dentro de la viga, también al escribir o al usar la rueda en las listas.
+- La rueda solo cambia una cota después de hacer clic en ella.
+- Las cotas no se mueven al activar los diagramas a ojo.
+- Cargas triangulares siempre apiladas por encima de las uniformes.
+- Listas de vínculos y cargas más compactas («x» y «α» en negrita, números junto a su unidad).
+
+**Textos y teoría**
+- «Definición de la estructura», «Casos prácticos imprescindibles para la comprensión del tema» y «Conceptos y procedimientos básicos».
+- Conceptos reorganizados: método, apoyos, reacciones (con la figura de signos) y convenio en una fila; «Grados de libertad e isostatismo» y «Relaciones entre leyes de esfuerzos» a todo el ancho, con la tabla de cómo varían V y Mf según la carga (puntual, uniforme y triangular).
+- Puntas de flecha de los momentos centradas sobre el arco.
 
 ### Cómo se llegó a la v.01
 

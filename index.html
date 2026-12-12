@@ -45,7 +45,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 
 <style>
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
-.hd p.sub{color:var(--mut);margin:0;max-width:820px}
+.hd p.sub{color:var(--mut);margin:0;max-width:none}.hd .wrap>div{flex:1 1 auto;min-width:0}
 :root{--re:light-dark(#c2185b,#f48fb1);--q0:light-dark(#0b7285,#66d9e8);--q1:light-dark(#b35c00,#ffc078);--q2:light-dark(#495057,#ced4da);--cN:var(--v);--cV:var(--u);--cM:var(--p)}
 .stt{font-size:22px;margin:0 0 12px}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 16px;background:var(--panel);border-radius:12px}
@@ -66,7 +66,7 @@ svg text.m{font-family:'IBM Plex Mono',monospace;font-size:12.5px}
 svg text.mut{fill:var(--mut)}
 svg text.lt{font-family:'IBM Plex Mono',monospace;font-size:15.5px;font-weight:500}
 #sv{--k:1}#sv text{font-size:calc(13px*var(--k))}#sv text.lt{font-size:calc(15.5px*var(--k))}#sv .dm text{font-size:calc(13px*var(--k))}
-svg .qf{stroke:none;fill-opacity:.2}svg .qf.q0{fill:var(--q0)}svg .qf.q1{fill:var(--q1)}svg .qf.q2{fill:var(--q2)}svg .sel .qf,svg .drag:hover .qf{fill-opacity:.32}
+svg .qf{stroke:none;fill-opacity:.2}svg .qf.q0{fill:var(--q0)}#tipd{position:fixed;display:none;z-index:50;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:13px/1.45 'IBM Plex Mono',monospace;box-shadow:0 4px 14px rgba(0,0,0,.15);white-space:nowrap}svg .rq{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:5 3;fill:none}svg .rqf{fill:var(--ink)}svg text.rqt{fill:var(--ink);stroke:var(--bg);stroke-width:3px;paint-order:stroke}.rq.q0{stroke:var(--q0)}.rqf.q0,svg text.rqt.q0{fill:var(--q0)}.rq.q1{stroke:var(--q1)}.rqf.q1,svg text.rqt.q1{fill:var(--q1)}.rq.q2{stroke:var(--q2)}.rqf.q2,svg text.rqt.q2{fill:var(--q2)}svg .qf.qx{fill:var(--mut)}svg .ld.qx{stroke:var(--ink)}svg .ldf.qx,svg text.qx{fill:var(--ink)}svg .qf.q1{fill:var(--q1)}svg .qf.q2{fill:var(--q2)}svg .sel .qf,svg .drag:hover .qf{fill-opacity:.32}
 svg .ld.lp{stroke-width:3}svg .sel .ld.lp{stroke-width:3.6}svg .halo{stroke:var(--bg);stroke-width:8;fill:none}svg .haloF{fill:var(--bg);stroke:var(--bg);stroke-width:4}
 svg .beam{stroke:var(--fout);stroke-width:6;stroke-linecap:round}
 svg .sup{fill:var(--fin);stroke:var(--fins);stroke-width:1.6;stroke-linejoin:round}
@@ -137,7 +137,7 @@ svg .cota{cursor:pointer}svg .cota:hover text,svg .cota.on text{fill:var(--p);te
 .tr h3{margin:0 0 4px;font-size:16px}.tr h3 small{font-weight:400;color:var(--mut);font-family:'IBM Plex Mono',monospace;font-size:14px;margin-left:8px}
 .tr .hint{font-size:14px;color:var(--mut);margin:2px 0 6px}
 .trs{display:grid;gap:12px}
-.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:'h h' 's e' 't t';gap:6px 22px;align-items:start}.trh{grid-area:h}.trh .hint{margin:0}.tr .trsk{grid-area:s;max-width:none;align-self:start;margin-top:0}.treq{grid-area:e;align-self:start}.trt{margin:4px 0 6px;font-size:14px;font-weight:700}.tr h3.trn{font-size:18px;margin:0 0 2px}.trn .tri{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--ink);margin-left:10px}.trn .trd{font-size:13px;font-weight:400;color:var(--mut)}.trk{font-weight:400;color:var(--mut)}.trr{grid-area:t;overflow-x:auto}@media (max-width:860px){.tr{grid-template-columns:1fr;grid-template-areas:'h' 's' 'e' 't'}}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:'h h' 's e' 'x x' 't t';gap:6px 22px;align-items:start}.trh{grid-area:h}.trh .hint{margin:0}.tr .trsk{grid-area:s;max-width:none;align-self:start;margin-top:0}.trsk{position:relative;padding-right:78px}.trsg{position:absolute;right:0;top:0;width:76px;pointer-events:none}.trsg .conv{margin:0}.trsg svg{width:58px;height:55px}.treq{grid-area:e;align-self:start}.tr .trx{grid-area:x;margin:2px 0 6px;max-width:none}.trt{margin:4px 0 6px;font-size:14px;font-weight:700}.treqh{margin:4px 0 4px}.conv{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:2px 0 6px}.convt{font-size:11px;line-height:1.15;text-align:center;color:var(--mut)}.sgnrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.sgnrow h3{margin:0}.sgnbox .conv{flex-direction:row-reverse;gap:6px;margin:0}.sgnbox .convt{text-align:right}.sgnbox svg{width:62px;height:58px}.tr h3.trn{font-size:18px;margin:0 0 2px}.trn .tri{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--ink);margin-left:10px}.trn .trd{font-size:13px;font-weight:400;color:var(--mut)}.trk{font-weight:400;color:var(--mut)}.trr{grid-area:t;overflow-x:auto}@media (max-width:860px){.tr{grid-template-columns:1fr;grid-template-areas:'h' 's' 'e' 'x' 't'}}
 .tv th.mx,.tv td.mx{background:color-mix(in srgb,var(--cM) 10%,transparent);color:var(--cM);font-weight:600}
 .tv{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
 .tv th,.tv td{border-top:1px solid var(--line);padding:4px 6px;text-align:right}.tv th:first-child,.tv td:first-child{text-align:left;color:var(--mut);font-weight:400}
@@ -161,26 +161,33 @@ footer{color:var(--mut);font-size:13px}
 .hideres .rvd:not(.shown){filter:blur(10px);cursor:pointer}
 .hideres .rvd:not(.shown)::after{content:''}
 .rvnote{display:none;font-size:14px;color:var(--p);margin:6px 0 0}.hideres .rvnote{display:block}
+.svw{position:relative}#trash{position:absolute;left:6px;bottom:4px;color:var(--mut);opacity:.75;line-height:0;transition:transform .12s,color .12s}#trash.over{color:#c0392b;opacity:1;transform:scale(1.25)}
+svg .mpt circle,svg .mpt path{stroke:#2f9e23;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}svg .mpt .mpb{fill:#2f9e23;fill-opacity:.25}svg .mpt .mph{fill:var(--bg)}svg .mpt .mpe{fill:#2f9e23;stroke:none}svg .mpt .mpn{stroke-width:1.3}svg .mpt .mpl{stroke-width:1.2;stroke-dasharray:2 2}svg text.mptt{fill:#2f9e23}
+.th .thw{grid-column:1/-1}@media(min-width:1100px){.th .cols4{grid-template-columns:repeat(4,minmax(0,1fr))}}.relg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px 32px;align-items:start}.relt{width:100%;border-collapse:collapse;font-size:14px}.relt th,.relt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}.relt th{font-weight:700}
+#supl .row{gap:6px 5px;flex-wrap:nowrap}#supl .row select{max-width:162px;font-size:13.5px;padding:4px 2px 4px 4px}#supl .row input[type=number]{width:48px;padding:4px 4px}#supl .row .del{width:32px;min-height:32px}
+.sgnth .conv{margin-top:4px}.sgnth svg{width:84px;height:79px}.sgnth .convt{font-size:12px}
+#supl .row .ua{font-weight:700;color:var(--ink);font-size:15px;margin-left:10px}.row input[type=number]{text-align:right;-moz-appearance:textfield;appearance:textfield}.row input[type=number]::-webkit-inner-spin-button,.row input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.row .ul{font-weight:700;color:var(--ink);font-size:15px;font-style:italic}.row .ula{font-style:normal;margin-left:8px}
 </style>
 <header class="band hd" style="padding-bottom:8px"><div class="wrap">
-<div><h1>Diagramas de esfuerzos en estructuras isostáticas planas. <span class="ver">v.01</span></h1>
-<p class="sub">Dibuja la viga, coloca los apoyos y las cargas y sigue la resolución paso a paso: reacciones, comprobación, leyes por tramos y diagramas de axiles, cortantes y momentos flectores.</p></div>
+<div><h1>Diagramas de esfuerzos en estructuras isostáticas planas. <span class="ver">v.02</span></h1>
+<p class="sub">Define la estructura, coloca los apoyos y las cargas y sigue la resolución paso a paso: reacciones, comprobación, leyes por tramos y diagramas de axiles, cortantes y momentos flectores.</p></div>
 </div></header>
 
 <section class="band" style="padding-block:12px"><div class="wrap">
-<h2 class="stt">1. Definición de la viga.</h2>
+<h2 class="stt">1. Definición de la estructura.</h2>
 <div class="ctl">
 <label class="t" for="exs">Ejemplo</label>
 <select id="exs"><option value="">Cargar un ejemplo…</option></select>
-<label class="t" for="len">Longitud L</label>
-<span><input type="number" id="len" min="0.5" max="40" step="0.5" value="4"> <span class="lab">m</span></span>
+<input type="number" id="len" min="0.5" max="40" step="0.5" value="4" hidden aria-hidden="true">
+<button class="btn" id="rnd" type="button" title="Carga al azar uno de los ejemplos para resolverlo">🎲 Propuesta aleatoria</button>
 <button class="btn" id="clr" type="button">Vaciar</button>
 <label class="chk" style="margin-left:auto"><input type="checkbox" id="hide"> Ocultar resultados para resolver primero a mano</label>
 </div>
 <p class="rvnote">Los resultados están tapados. Pulsa sobre cada valor o diagrama para descubrirlo cuando ya lo hayas calculado.</p>
 <div class="grid1" style="margin-top:14px">
 <div class="fig"><div class="fhd"><h3>Viga, apoyos y cargas</h3><div class="ojo" role="group" aria-label="Diagramas a ojo sobre la viga"><span>Diagramas a ojo:</span><button type="button" data-ojo="N" class="cN" aria-pressed="false" title="Mostrar el axil en fino sobre la viga">N</button><button type="button" data-ojo="V" class="cV" aria-pressed="false" title="Mostrar el cortante en fino sobre la viga">V</button><button type="button" data-ojo="M" class="cM" aria-pressed="false" title="Mostrar el flector en fino sobre la viga">Mf</button></div></div>
-<svg id="sv" viewBox="0 0 960 250" role="img" aria-label="Viga con sus apoyos, cargas y cotas"></svg>
+<div class="svw"><svg id="sv" viewBox="0 0 960 250" role="img" aria-label="Viga con sus apoyos, cargas y cotas"></svg><div id="trash" aria-hidden="true" title="Arrastra aquí un apoyo o una carga para eliminarlo"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></div></div>
 <div id="pop" role="dialog" aria-label="Editar elemento" hidden></div>
 <p class="hint">Pulsa un apoyo o una carga para cambiarlo. Arrástralo para moverlo a lo largo de la viga (cada 0,1 m; con las flechas del teclado, 0,1 m y con Mayús, 1 m). Estira la carga repartida desde sus extremos. Pulsa una cota para cambiar su medida (o usa la rueda del ratón sobre ella). Arrastra un botón de la derecha hasta la viga para añadirlo donde lo sueltes. Supr borra lo seleccionado.</p>
 <div id="msgs"></div>
@@ -195,7 +202,7 @@ footer{color:var(--mut);font-size:13px}
 <section class="band" id="s2" style="padding-block:12px;border-top:1px solid var(--line)"><div class="wrap">
 <h2 class="stt">2. Reacciones.</h2>
 <div class="grid1" style="grid-template-columns:minmax(0,1fr)">
-<div class="fig"><h3>Diagrama de sólido libre · incógnitas supuestas positivas (x →, y ↑, momento antihorario)</h3>
+<div class="fig"><div class="sgnrow"><h3>Diagrama de sólido libre · incógnitas supuestas positivas (x →, y ↑, momento antihorario)</h3><div id="sgn" class="sgnbox"></div></div>
 <svg id="sfree" viewBox="0 0 960 230" role="img" aria-label="Diagrama de sólido libre"></svg></div>
 <div class="steps" id="reac"></div>
 </div>
@@ -211,18 +218,18 @@ footer{color:var(--mut);font-size:13px}
 <h2 class="stt">4. Diagramas de esfuerzos.</h2>
 <div class="fig rvd" id="dgfig"><h3>N, V y Mf con la misma escala horizontal que la viga · ⊖ arriba, ⊕ abajo · el flector queda del lado de la cara traccionada · pasa el cursor para leer valores</h3>
 <svg id="sd" viewBox="0 0 960 700" role="img" aria-label="Diagramas de axiles, cortantes y momentos flectores"></svg>
-<div class="rd" id="rd">&nbsp;</div></div>
+<div class="rd" id="rd" hidden>&nbsp;</div><div id="tipd" role="status" aria-live="polite"></div></div>
 </div></section>
 
 <section class="band" style="padding-block:12px;border-top:1px solid var(--line)"><div class="wrap">
-<h2 class="stt">5. Casos básicos que hay que saber.</h2>
-<p style="color:var(--mut);margin:0 0 10px">Son la base del diagrama de flectores «a ojo». Si tu viga coincide con uno de ellos, aparece marcado con los valores sustituidos.</p>
+<h2 class="stt">Casos prácticos imprescindibles para la comprensión del tema.</h2>
+<p style="color:var(--mut);margin:0 0 10px">Estos casos son la base para dibujar los diagramas «a ojo» y también para trazar e interpretar los diagramas que se obtienen tras el análisis y el cálculo. Si tu viga coincide con alguno de ellos, aparece marcado con sus valores sustituidos.</p>
 <div class="cases" id="cases"></div>
 </div></section>
 
 <section class="band th"><div class="wrap">
-<h2>La teoría en una página.</h2>
-<div class="cols">
+<h2>Conceptos y procedimientos básicos.</h2>
+<div class="cols cols4">
 <div><h3>Método de resolución.</h3>
 <ol><li>Diagrama de sólido libre: geometría, cotas, ángulos y todas las fuerzas.</li><li>Poner en evidencia las incógnitas (reacciones), supuestas positivas.</li><li>Cálculo de reacciones: ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, ΣM = 0, tomando momentos en el punto con más incógnitas.</li><li>Comprobación con otra ecuación de momentos.</li><li>Diagrama de flectores «a ojo».</li><li>Tramos: leyes N(x), V(x) y Mf(x).</li><li>Dibujo acotado de los esfuerzos con los valores significativos.</li></ol></div>
 <div><h3>Apoyos y grado de vínculo.</h3>
@@ -233,19 +240,24 @@ footer{color:var(--mut);font-size:13px}
 <tr><td><svg viewBox="0 0 64 40"><line x1="22" y1="20" x2="58" y2="20" class="beam" style="stroke-width:4"/><line x1="20" y1="6" x2="20" y2="34" class="sup"/><path d="M20 8l-6 5M20 15l-6 5M20 22l-6 5M20 29l-6 5" class="hat"/></svg></td><td><b>Empotramiento</b>: 3 incógnitas, fuerza y par (R<sub>x</sub>, R<sub>y</sub>, M).</td></tr>
 <tr><td><svg viewBox="0 0 64 40"><line x1="6" y1="20" x2="58" y2="20" class="beam" style="stroke-width:4"/><circle cx="32" cy="20" r="5" class="art"/></svg></td><td><b>Articulación interna</b>: no añade incógnitas, pero da una ecuación más: el momento flector en ella es cero. Permite las vigas Gerber.</td></tr>
 </tbody></table>
-<p style="margin-top:8px">Una viga en el plano tiene 3 grados de libertad. Con 3 incógnitas bien colocadas es <b>isostática</b> (cada articulación interna suma una ecuación y permite una incógnita más); con menos, o mal colocadas, es un <b>mecanismo</b>; con más, es <b>hiperestática</b> y la estática no basta.</p></div>
+</div>
+<div><h3>Reacciones.</h3>
+<p>Ejes x → e y ↑; en las ecuaciones de equilibrio el momento antihorario es positivo. Si una reacción sale negativa, su sentido real es el contrario al supuesto: se mantiene el signo en los cálculos.</p>
+<p>Una carga repartida se sustituye por su resultante, q·longitud, aplicada en el centro del tramo cargado, solo para calcular reacciones o momentos de un trozo completo.</p><div id="sgnth" class="sgnth"></div></div>
 <div><h3>Convenio de signos de los esfuerzos.</h3>
 <p>Con las fuerzas a la izquierda de la sección:</p>
 <div class="f">N = −ΣF<sub>x</sub> &nbsp;(N &gt; 0 tracción)<br>V = −ΣF<sub>y</sub> &nbsp;(F<sub>y</sub> &gt; 0 hacia arriba)<br>Mf = Σ momentos respecto a la sección, horario +</div>
 <p>Con las fuerzas a la derecha de la sección (x′ medida desde el extremo derecho): N = ΣF<sub>x</sub>, V = ΣF<sub>y</sub>, Mf = Σ momentos respecto a la sección, antihorario +; entonces dMf/dx′ = V. Se elige el lado con menos fuerzas.</p>
 <p>Mf &gt; 0 tracciona la fibra inferior. El diagrama de flectores se dibuja siempre por la cara traccionada; en los diagramas, ⊖ arriba y ⊕ abajo.</p></div>
-<div><h3>Relaciones entre leyes.</h3>
-<div class="f">dV/dx = q &nbsp;(q hacia abajo +)<br>dMf/dx = −V</div>
-<p>Donde V = 0 el flector tiene un máximo o un mínimo. Carga puntual: salto en V, cambio de pendiente en Mf. Momento aplicado: salto en Mf del valor del momento.</p>
-<p>Sin carga en el tramo: V constante y Mf recta. Carga uniforme: V recta y Mf parábola.</p></div>
-<div><h3>Reacciones.</h3>
-<p>Ejes x → e y ↑; en las ecuaciones de equilibrio el momento antihorario es positivo. Si una reacción sale negativa, su sentido real es el contrario al supuesto: se mantiene el signo en los cálculos.</p>
-<p>Una carga repartida se sustituye por su resultante, q·longitud, aplicada en el centro del tramo cargado, solo para calcular reacciones o momentos de un trozo completo.</p></div>
+<div class="thw"><h3>Grados de libertad e isostatismo.</h3><p>Una estructura en el plano tiene 3 grados de libertad: dos desplazamientos y un giro. Si sus vínculos, bien colocados, aportan tantas incógnitas como ecuaciones hay disponibles (las 3 de equilibrio más una por cada articulación interna), la estructura es <b>isostática</b>. Si tiene menos vínculos, o están mal colocados o mal condicionados, es un <b>mecanismo</b>. Si tiene más, es <b>hiperestática</b>. Hay que considerar siempre la combinación de vínculos externos e internos, como en las vigas Gerber. En una estructura hiperestática las ecuaciones de la estática ya no son suficientes para resolver el problema: en cursos más avanzados conocerás métodos complementarios que permiten obtener sus esfuerzos.</p></div>
+<div class="thw"><h3>Relaciones entre leyes de esfuerzos.</h3>
+<div class="relg"><div><div class="f">Ley de carga: &nbsp;q(x) = dV/dx &nbsp;(q hacia abajo +)<br>Ley de flectores: &nbsp;dMf/dx = −V</div>
+<p>La derivada de la ley de cortantes es la ley de carga, y la derivada de la ley de flectores, cambiada de signo, es la ley de cortantes. Por eso, donde V = 0 el flector tiene un máximo o un mínimo. Una carga puntual produce un salto en V y un cambio de pendiente (pico) en Mf. Un momento aplicado produce un salto en Mf del valor del momento y no cambia V.</p></div>
+<table class="relt"><thead><tr><th>Carga en el tramo</th><th>q(x)</th><th>V(x)</th><th>Mf(x)</th></tr></thead><tbody>
+<tr><td>Carga puntual (tramo sin carga repartida)</td><td>0</td><td>constante</td><td>recta (función de x)</td></tr>
+<tr><td>Uniformemente repartida</td><td>constante</td><td>recta (función de x)</td><td>parábola (función de x²)</td></tr>
+<tr><td>Triangular</td><td>recta (función de x)</td><td>parábola (función de x²)</td><td>cúbica (función de x³)</td></tr>
+</tbody></table></div></div>
 </div>
 </div></section>
 
@@ -399,9 +411,11 @@ function supSVG0(t,X,Y,L,beta){if(t==='biela'){const b=(beta||90)*Math.PI/180,le
  if(t==='movil'){g+=`<circle cx="${X-6}" cy="${Y+27}" r="3.5" class="sup"/><circle cx="${X+6}" cy="${Y+27}" r="3.5" class="sup"/><line x1="${X-17}" y1="${Y+32}" x2="${X+17}" y2="${Y+32}" class="sup"/>`}
  else{g+=`<line x1="${X-17}" y1="${Y+23}" x2="${X+17}" y2="${Y+23}" class="sup"/>`;for(let k=-14;k<=10;k+=6)g+=`<line x1="${X+k}" y1="${Y+23}" x2="${X+k-5}" y2="${Y+30}" class="hat"/>`}return g}
 function momSVG(X,Y,c,cls='ld',fcls='ldf',r=17){const ah=c>0;// antihorario: giro visual contrario a las agujas del reloj; abierto por abajo
- const a0=ah?55:125,a1=ah?-235:415,N=40,pt=a=>[X+r*Math.cos(a*Math.PI/180),Y+r*Math.sin(a*Math.PI/180)];const P=[];for(let k=0;k<=N;k++)P.push(pt(a0+(a1-a0)*k/N));
- const tip=P[N],pre=P[N-1],t=Math.atan2(tip[1]-pre[1],tip[0]-pre[0]),hs=8,h1=[tip[0]-hs*Math.cos(t-0.45),tip[1]-hs*Math.sin(t-0.45)],h2=[tip[0]-hs*Math.cos(t+0.45),tip[1]-hs*Math.sin(t+0.45)];
- return `<path d="M${P.slice(0,N-1).map(p=>r2(p[0])+' '+r2(p[1])).join('L')}" class="${cls}"/><path d="M${r2(tip[0])} ${r2(tip[1])}L${r2(h1[0])} ${r2(h1[1])}L${r2(h2[0])} ${r2(h2[1])}Z" class="${fcls}"/>`}
+ const a0=ah?55:125,a1=ah?-235:415,N=40,pt=a=>[X+r*Math.cos(a*Math.PI/180),Y+r*Math.sin(a*Math.PI/180)];
+ // punta centrada en el arco: la base de la punta se apoya sobre el propio trazo y el vértice queda en el final del arco
+ const hl=8,w=3.8,dA=2*Math.asin(Math.min(1,hl/(2*r)))*180/Math.PI*Math.sign(a1-a0),aB=a1-dA,tip=pt(a1),B=pt(aB),P=[];for(let k=0;k<=N;k++)P.push(pt(a0+(aB-a0)*k/N));
+ const ux=(tip[0]-B[0])/hl,uy=(tip[1]-B[1])/hl,h1=[B[0]-uy*w,B[1]+ux*w],h2=[B[0]+uy*w,B[1]-ux*w];
+ return `<path d="M${P.map(p=>r2(p[0])+' '+r2(p[1])).join('L')}" class="${cls}"/><path d="M${r2(tip[0])} ${r2(tip[1])}L${r2(h1[0])} ${r2(h1[1])}L${r2(h2[0])} ${r2(h2[1])}Z" class="${fcls}"/>`}
 function loadSVG(l,Y){const sel=SEL===l.id?' sel':'';let g=l._free?'<g>':`<g class="drag${sel}" data-ld="${l.id}">`;
  if(l.t==='P'){const[fxv,fyv]=comp(l);const m=Math.hypot(fxv,fyv)||1,dx=fxv/m,dy=-fyv/m,len=60,X=sx(+l.x);
   const nq=qOver(+l.x,l._free),top=nq?Y-4-(nq-1)*(QH+6)-QH-3:Y-5;
@@ -454,21 +468,21 @@ const ANG=l=>l.dir.length>1;
 function uiAng(l){const d=l.dir||'d',a=+l.a||0;const s=d[0]==='u'?'u':'d';let al=0;
  if(d==='r')al=90;else if(d==='l')al=-90;else if(d.length>1)al=(d[1]==='r'?1:-1)*(90-a);return{s,al:s==='d'?90+al:90-al}}
 function setAng(l,s,ab){ab=Math.max(0,Math.min(180,+ab||0));let al=s==='d'?ab-90:90-ab;if(Math.abs(al)<1e-9)l.dir=s;else if(Math.abs(al)>90-1e-9)l.dir=al>0?'r':'l';else{l.dir=s+(al>0?'r':'l');l.a=90-Math.abs(al)}}
-const angSel=l=>{const u=uiAng(l);return `<select data-id="${l.id}" data-k="sense" aria-label="Sentido"><option value="d"${u.s==='d'?' selected':''}>↓ abajo</option><option value="u"${u.s==='u'?' selected':''}>↑ arriba</option></select><span class="u" title="Ángulo que forma la carga con la viga, medido desde la viga hacia la derecha: 90° vertical; menos de 90° la línea sube hacia la derecha (/); más de 90° sube hacia la izquierda (\\)">α</span><input type="number" step="5" min="0" max="180" value="${+u.al.toFixed(2)}" data-id="${l.id}" data-k="al" style="width:64px" aria-label="Ángulo con la viga, de 0 a 180 grados" title="Ángulo con la viga: 90° vertical · menos de 90°: línea /  · más de 90°: línea \\"><span class="u">°</span>`};
+const angSel=l=>{const u=uiAng(l);return `<select data-id="${l.id}" data-k="sense" aria-label="Sentido"><option value="d"${u.s==='d'?' selected':''}>↓ abajo</option><option value="u"${u.s==='u'?' selected':''}>↑ arriba</option></select><span class="u ul ula" title="Ángulo que forma la carga con la viga, medido desde la viga hacia la derecha: 90° vertical; menos de 90° la línea sube hacia la derecha (/); más de 90° sube hacia la izquierda (\\)">α</span><input type="number" step="5" min="0" max="180" value="${+u.al.toFixed(2)}" data-id="${l.id}" data-k="al" style="width:64px" aria-label="Ángulo con la viga, de 0 a 180 grados" title="Ángulo con la viga: 90° vertical · menos de 90°: línea /  · más de 90°: línea \\"><span class="u">°</span>`};
 // texto simbólico de la componente de una carga puntual
 const symF=(l,c)=>ANG(l)?`${nmH(l.id)}·${c==='x'?'cos':'sen'} ${fx(+l.a)}°`:nmH(l.id);
 const unS=u=>`<span class="r">${sub(u.n)}</span>`;
 const symU=(u,c)=>u.k==='b'?`${unS(u)}·${c==='x'?'cos':'sen'} ${fx(u.beta)}°`:unS(u);
-function qLevels(){LV={};NLV=0;const qs=S.ld.filter(l=>l.t==='q'&&+l.x2>+l.x1).sort((a,b)=>(b.x2-b.x1)-(a.x2-a.x1)||a.x1-b.x1);const placed=[];
+function qLevels(){LV={};NLV=0;const tri=l=>(l.sh||'u')!=='u'?1:0,qs=S.ld.filter(l=>l.t==='q'&&+l.x2>+l.x1).sort((a,b)=>tri(a)-tri(b)||(b.x2-b.x1)-(a.x2-a.x1)||a.x1-b.x1);const placed=[];
  qs.forEach(q=>{const used=new Set(placed.filter(p=>+p.x1<+q.x2-1e-9&&+q.x1<+p.x2-1e-9).map(p=>LV[p.id]));let k=0;while(used.has(k))k++;LV[q.id]=k;placed.push(q);NLV=Math.max(NLV,k+1)})}
 const extraY=()=>Math.max(0,NLV-1)*(QH+6);
 function drawBeam(R){const sv=$('sv'),fw=$('sfree').getBoundingClientRect().width||$('sfree').parentNode.getBoundingClientRect().width,bw=sv.getBoundingClientRect().width;
  FS=bw>0&&fw>0?Math.max(1,Math.min(1.8,fw/bw)):1;sv.style.setProperty('--k',FS.toFixed(3));
- const nb=R.ok&&OJO.size?1:0,BH=26;
+ const nb=0,BH=26;// las cotas no se mueven al activar los diagramas a ojo
  const P=R.P,Y=Math.round(112+22*FS+extraY()+(pOverQ(false)?QH+6:0)),yc=Y+64+16*FS+nb*BH,H=yc+(P.length>2?24*FS:0)+22*FS;let g='';sv.setAttribute('viewBox',`0 0 ${W} ${Math.round(H)}`);
  g+=`<line x1="${sx(0)}" y1="${Y}" x2="${sx(S.L)}" y2="${Y}" class="beam"/>`;
  P.forEach((p,i)=>{g+=`<text x="${sx(p)}" y="${r2(Y+50+10*FS)}" text-anchor="middle" style="font-weight:700">${LET[i]||''}</text>`});
- S.sup.filter(s=>s.t!=='art').forEach(s=>{g+=`<g class="drag${SEL===s.id?' sel':''}" data-sup="${s.id}"><rect x="${sx(s.x)-26}" y="${Y-34}" width="52" height="90" fill="transparent"/>${supSVG(s.t,sx(s.x),Y,S.L,+s.b)}</g>`});
+ S.sup.filter(s=>s.t!=='art').forEach(s=>{g+=`<g class="drag${SEL===s.id?' sel':''}" data-sup="${s.id}"><rect x="${sx(s.x)-26}" y="${Y-34}" width="52" height="90" fill="transparent"/>${supSVG(s.t,sx(s.x),Y,S.L,+s.b)}${ANGS(s.t)?(()=>{const b=(+s.b||90)*Math.PI/180,d=s.t==='biela'?62:56,hx=sx(s.x)-Math.cos(b)*d,hy=Y+Math.sin(b)*d;return `<circle class="hdl rot" data-h="b" data-tx="${r2(sx(s.x))}" data-ty="${Y}" cx="${r2(hx)}" cy="${r2(hy)}" r="6"><title>Arrastra para girar el apoyo: la reacción es perpendicular al plano de apoyo</title></circle>`})():''}</g>`});
  S.ld.filter(l=>l.t==='q').forEach(l=>g+=loadSVG(l,Y));S.ld.filter(l=>l.t!=='q').forEach(l=>g+=loadSVG(l,Y));
  S.sup.filter(s=>s.t==='art').forEach(s=>{g+=`<g class="drag${SEL===s.id?' sel':''}" data-sup="${s.id}"><rect x="${sx(s.x)-14}" y="${Y-14}" width="28" height="28" fill="transparent"/>${supSVG('art',sx(s.x),Y)}</g>`});
  g+=ojoSVG(R,Y,70);
@@ -511,43 +525,56 @@ function fixFreeX(){return ''}
 
 /* ---------- Mensajes ---------- */
 function showMsgs(R){let h='';R.err.forEach(e=>h+=`<p class="msg err">${e}</p>`);R.warn.forEach(e=>h+=`<p class="msg wa">${e}</p>`);
- if(R.ok){const ss=S.sup.map(s=>SUPN[s.t].toLowerCase()+' en '+letterAt(R.P,s.x));const t=ss.length>1?ss.slice(0,-1).join(', ')+' y '+ss[ss.length-1]:ss[0];const nh=R.H.length;
-  h+=`<p class="msg ok"><b>Viga isostática.</b> ${R.U.length} incógnitas (${R.U.map(u=>sub(u.n)).join(', ')}) y ${nh?`${3+nh} ecuaciones (3 de equilibrio y ${nh} por ${nh>1?'las articulaciones internas, donde':'la articulación interna, donde'} Mf = 0)`:'3 ecuaciones de equilibrio'}: ${t}.</p>`}
+ if(R.ok){const ss=[...S.sup].sort((a,b)=>+a.x-+b.x).map(s=>SUPN[s.t].toLowerCase()+' en '+letterAt(R.P,s.x));const t=ss.length>1?ss.slice(0,-1).join(', ')+' y '+ss[ss.length-1]:ss[0];const nh=R.H.length;
+  h+=`<p class="msg ok"><b>Viga isostática.</b><br>${R.U.length} incógnitas: ${R.U.map(u=>sub(u.n)).join(', ')}. ${3+nh} ecuaciones: las 3 de equilibrio (ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, ΣM = 0)${nh?` más ${nh} por ${nh>1?'las articulaciones internas':'la articulación interna'} (Mf = 0)`:''}.<br>Vínculos: ${t}.</p>`}
  $('msgs').innerHTML=h;['s2','s3','s4'].forEach(id=>$(id).style.opacity=R.ok?1:.35)}
 function sub(n){return n.length>1?`${n[0]}<sub>${n.slice(1)}</sub>`:n}
 
 /* esquema pequeño del trozo que se considera en una ecuación de momentos: [lo, hi] y el punto xp */
-function sketch(R,lo,hi,xp,name,kn,real,cut){kn=kn||new Set();const L=+S.L,W=380,H=cut?180:real?(R.P.length>2?196:172):130,Y=62,X=x=>85+x/Math.max(L,1e-9)*220,a=Math.max(0,lo),b=Math.min(L,hi),full=lo<-1e8&&hi>1e8;
- const inS=x=>full?true:(x>lo+1e-9&&x<hi-1e-9);let g=`<line x1="${X(0)}" y1="${Y}" x2="${X(L)}" y2="${Y}" style="stroke:var(--line);stroke-width:3;stroke-dasharray:4 4"/><line x1="${X(a)}" y1="${Y}" x2="${X(b)}" y2="${Y}" class="beam" style="stroke-width:4.5"/>`;
+/* marca del punto donde se toman momentos: 'mono' (personita de pie en el punto), 'giro' (flecha de giro) o 'pin' (marcador) */
+let MPSTYLE='mono';
+function mpMark(x,Y,dir){if(MPSTYLE==='giro'){const r=11,a0=200,a1=-60,pt=a=>[x+r*Math.cos(a*Math.PI/180),Y-r*Math.sin(a*Math.PI/180)],p0=pt(a0),p1=pt(a1),t=pt(a1-28);
+  return `<g class="mpt"><circle cx="${x}" cy="${Y}" r="2.8" style="fill:#e0301e;stroke:none"/><path d="M${r2(p0[0])} ${r2(p0[1])}A${r} ${r} 0 1 1 ${r2(t[0])} ${r2(t[1])}"/><path d="M${r2(p1[0])} ${r2(p1[1])}L${r2(t[0]-4)} ${r2(t[1]-3.5)}L${r2(t[0]+3.5)} ${r2(t[1]+1)}Z" style="fill:#e0301e;stroke:none"/></g>`}
+ if(MPSTYLE==='pin')return `<g class="mpt"><path d="M${x} ${Y-3}C${x-3} ${Y-12} ${x-9} ${Y-16} ${x-9} ${Y-23}A9 9 0 1 1 ${x+9} ${Y-23}C${x+9} ${Y-16} ${x+3} ${Y-12} ${x} ${Y-3}Z" style="fill:#e0301e;stroke:none"/><circle cx="${x}" cy="${Y-23}" r="3.4" style="fill:var(--bg);stroke:none"/></g>`;
+ const f=Y-3,hy=f-24,d=dir||'b',side=k=>`<circle cx="${r2(x+2.6*k)}" cy="${hy-1}" r="1.1" class="mpe"/><path d="M${r2(x+5.6*k)} ${hy-0.5}l${2.6*k} 1.8l${-2.6*k} 0.6" class="mpn"/><path d="M${r2(x+10*k)} ${hy-1}h${9*k}" class="mpl"/><path d="M${r2(x+19*k)} ${hy-3.5}l${3*k} 2.5l${-3*k} 2.5" class="mpl"/>`;
+ return `<g class="mpt mono" transform="translate(${x} ${f}) scale(1.35) translate(${-x} ${-f})"><path d="M${x-6} ${f}L${x} ${f-16}L${x+6} ${f}Z" class="mpb"/><path d="M${x} ${f-16}V${hy+5.5}M${x-8} ${f-11}L${x} ${f-13}L${x+8} ${f-11}"/><circle cx="${x}" cy="${hy}" r="6" class="mph"/>${d==='r'?side(1):d==='l'?side(-1):side(1)+side(-1)}</g>`}
+const QG=36;
+function sketch(R,lo,hi,xp,name,kn,real,cut){kn=kn||new Set();const L=+S.L,W=380,H=cut?180:real?(R.P.length>2?196:172):130,Y=62,a=Math.max(0,lo),b=Math.min(L,hi),full=lo<-1e8&&hi>1e8,e0=cut?(cut.mir?Math.min(a,cut.a):a):0,e1=cut?(cut.mir?b:Math.max(b,cut.b)):L,X0=cut?(cut.mir?85:55):85,Wp=cut?(cut.mir?220:235):220,X=x=>X0+(x-e0)/Math.max(e1-e0,1e-9)*Wp;
+ const inS=x=>full?true:(x>lo+1e-9&&x<hi-1e-9);
+ // monigote del tramo: de pie sobre la carga más alta en la sección; las resultantes se dibujan por encima de él
+ let MFEET=Y-24,MLIFT=0;if(cut){R.Q.forEach(q=>{const xq=cut.xs;if(xq<q.x1-1e-9||xq>q.x2+1e-9)return;const lv=LV[q.l.id]||0,w=q.w0+q.k*(Math.min(Math.max(xq,q.x1),q.x2)-q.x1),h=20*w/Math.max(q.q,1e-9);MFEET=Math.min(MFEET,Y-3-lv*QG-h-3)});MLIFT=Y-MFEET+52}let g=`<line x1="${cut?X(e0)-(cut.mir&&e0>0?25:0):X(0)}" y1="${Y}" x2="${cut?X(e1)+(!cut.mir&&e1<L?25:0):X(L)}" y2="${Y}" style="stroke:var(--line);stroke-width:3;stroke-dasharray:4 4"/><line x1="${X(a)}" y1="${Y}" x2="${X(b)}" y2="${Y}" class="beam" style="stroke-width:4.5"/>`;
  R.H.forEach(h=>{if(h>=lo-1e-9&&h<=hi+1e-9)g+=`<circle cx="${X(h)}" cy="${Y}" r="4.5" class="art" style="stroke-width:1.8"/>`});
- R.Q.forEach(q=>{const A=Math.max(q.x1,a),B=Math.min(q.x2,b);if(B-A<1e-9)return;const c='q'+((LV[q.l.id]||0)%3),hq=20,w=x=>q.w0+q.k*(x-q.x1),h0=hq*w(A)/Math.max(q.q,1e-9),h1=hq*w(B)/Math.max(q.q,1e-9);
-  g+=`<path d="M${X(A)} ${Y-3}L${X(A)} ${r2(Y-3-h0)}L${X(B)} ${r2(Y-3-h1)}L${X(B)} ${Y-3}Z" class="qf ${c}"/><line x1="${X(A)}" y1="${r2(Y-3-h0)}" x2="${X(B)}" y2="${r2(Y-3-h1)}" class="ld ${c}" style="stroke-width:1.4"/><text x="${r2((X(A)+X(B))/2)}" y="${r2(Y-7-Math.max(h0,h1))}" text-anchor="middle" class="${c}" style="font-size:12px">${nmS(q.l.id)}${real?` = ${fx(+q.l.q)} kN/m${ANG(q.l)?' · '+fx(uiAng(q.l).al)+'°':''}`:''}</text>`});
+ R.Q.forEach(q=>{const A=Math.max(q.x1,a),B=Math.min(q.x2,b);if(B-A<1e-9)return;const lv=LV[q.l.id]||0,c='q'+(lv%3),hq=20,w=x=>q.w0+q.k*(x-q.x1),h0=hq*w(A)/Math.max(q.q,1e-9),h1=hq*w(B)/Math.max(q.q,1e-9),Yq=Y-lv*QG;
+  g+=`<path d="M${X(A)} ${Yq-3}L${X(A)} ${r2(Yq-3-h0)}L${X(B)} ${r2(Yq-3-h1)}L${X(B)} ${Yq-3}Z" class="qf ${c}"/>${lv?`<line x1="${X(A)}" y1="${Yq-3}" x2="${X(B)}" y2="${Yq-3}" class="ld ${c}" style="stroke-width:1"/>`:''}<line x1="${X(A)}" y1="${r2(Yq-3-h0)}" x2="${X(B)}" y2="${r2(Yq-3-h1)}" class="ld ${c}" style="stroke-width:1.4"/>${cut?'':`<text x="${r2((X(A)+X(B))/2)}" y="${r2(Yq-7-Math.max(h0,h1))}" text-anchor="middle" class="${c}" style="font-size:12px">${nmS(q.l.id)}${real?` = ${fx(+q.l.q)} kN/m${ANG(q.l)?' · '+fx(uiAng(q.l).al)+'°':''}`:''}</text>`}`});
  const boxes=[];R.F.forEach(f=>{if(!inS(f.x))return;const m=Math.hypot(f.fx,f.fy)||1,dx=f.fx/m,dy=-f.fy/m,tip=[X(f.x),dy>0?Y-4:Y+4];g+=arrow(tip[0]-dx*34,tip[1]-dy*34,tip[0],tip[1],'ld','ldf',7);
   const tx=`${nmS(f.l.id)}${real?` = ${fx(+f.l.P)} kN${ANG(f.l)?' · '+fx(uiAng(f.l).al)+'°':''}`:''}`,wd=(real?(`P1 = ${fx(+f.l.P)} kN${ANG(f.l)?' · '+fx(uiAng(f.l).al)+'°':''}`).length:2)*6.4,tx0=tip[0]-dx*34;
   let anc=Math.abs(dx)<.05?'middle':dx<0?'end':'start',lx=Math.abs(dx)<.05?tx0:tx0+(dx<0?-3:3);if(lx+wd/2>W-4&&anc==='middle'){anc='end';lx=tx0+4}if(anc==='start'&&lx+wd>W-2){anc='end';lx=tx0-3}
   const x0=anc==='middle'?lx-wd/2:anc==='end'?lx-wd:lx;let ly=Math.min(tip[1]-dy*34,tip[1])-4;while(boxes.some(b=>x0<b[1]+4&&x0+wd>b[0]-4&&Math.abs(ly-b[2])<14))ly-=15;boxes.push([x0,x0+wd,ly]);
   g+=`<text x="${r2(lx)}" y="${r2(ly)}" text-anchor="${anc}" style="font-size:12px">${tx}</text>`});
- R.C.forEach(c=>{if(inS(c.x))g+=momSVG(X(c.x),Y,c.c,'ld','ldf',10)+(real?`<text x="${r2(X(c.x))}" y="${Y-18}" text-anchor="middle" style="font-size:12px">${nmS(c.l.id)} = ${fx(Math.abs(+c.l.M))} kN·m</text>`:'')});
+ R.C.forEach(c=>{if(inS(c.x))g+=momSVG(X(c.x),Y,c.c,'ld','ldf',10)+`<text x="${r2(X(c.x))}" y="${Y-18}" text-anchor="middle" style="font-size:12px">${nmS(c.l.id)}${real?` = ${fx(Math.abs(+c.l.M))} kN·m`:''}</text>`});
+ if(cut&&cut.res)cut.res.forEach((r,i,A_)=>{const nR=A_.length,L0=Math.max(40,(NLV-1)*QG+38,MLIFT),Lr=L0+18*i,yTop=Y-4-L0-18*(nR-1)-24,px=X(r.x),dx=r.dx*(r.up?-1:1),dy=r.dy*(r.up?-1:1),up=dy<0,tip=up?[px+dx*Lr,Y-4+dy*Lr]:[px,Y-4],tl=up?[px,Y-4]:[tip[0]-dx*Lr,tip[1]-dy*Lr],tw=r.t.replace(/<[^>]+>/g,'').length*6.6,lxr=Math.min(Math.max(up?tip[0]:tl[0],4+tw/2),W-4-tw/2);
+  g+=arrow(tl[0],tl[1],tip[0],tip[1],'rq '+(r.c||''),'rqf '+(r.c||''),7)+`<text x="${r2(lxr)}" y="${r2(Math.min(tl[1],tip[1])-4)}" text-anchor="middle" class="rqt ${r.c||''}" style="font-size:12px;font-weight:700">${r.t}</text>`;
+  if(r.d&&!A_.slice(0,i).some(o=>o.d===r.d&&Math.abs(o.x-r.x)<1e-9)){const nd=A_.slice(0,i).filter((o,j)=>o.d&&!A_.slice(0,j).some(p=>p.d===o.d&&Math.abs(p.x-o.x)<1e-9)).length,yd=yTop-16*nd,xc=X(cut.xs);g+=`<g class="dm"><line x1="${px}" y1="${yd}" x2="${xc}" y2="${yd}"/>`+[px,xc].map(x=>`<circle cx="${x}" cy="${yd}" r="2.6" class="tk"/>`).join('')+`<text x="${r2((px+xc)/2)}" y="${yd-4}" text-anchor="middle" style="font-size:12px">${r.d}</text></g>`}});
  if(cut){const xs=X(cut.xs),m=cut.mir?-1:1;
-  g+=`<line x1="${xs}" y1="${Y-22}" x2="${xs}" y2="${Y+22}" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3"/>`;
-  g+=arrow(xs,Y,xs+30*m,Y,'iN','iNf',7)+`<text x="${xs+33*m}" y="${Y+4}" text-anchor="${m>0?'start':'end'}" class="iNt" style="font-size:12px;font-weight:700">N</text>`;
-  g+=(m>0?arrow(xs+8*m,Y+24,xs+8*m,Y+3,'iV','iVf',7):arrow(xs+8*m,Y+3,xs+8*m,Y+24,'iV','iVf',7))+`<text x="${xs+14*m}" y="${Y+22}" text-anchor="${m>0?'start':'end'}" class="iVt" style="font-size:12px;font-weight:700">V</text>`;
-  g+=momSVG(xs,Y,m,'iM','iMf',14)+`<text x="${xs}" y="${Y-20}" text-anchor="middle" class="iMt" style="font-size:12px;font-weight:700">Mf</text>`;
+  g+=`<line x1="${xs}" y1="${Y-22}" x2="${xs}" y2="${Y+22}" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3"/>`;g+=mpMark(xs,MFEET+3,'b');
+  const o=xs+18*m;g+=arrow(o,Y,o+30*m,Y,'iN','iNf',7)+`<text x="${o+33*m}" y="${Y+4}" text-anchor="${m>0?'start':'end'}" class="iNt" style="font-size:12px;font-weight:700">N</text>`;
+  g+=(m>0?arrow(o+8*m,Y+24,o+8*m,Y+3,'iV','iVf',7):arrow(o+8*m,Y+3,o+8*m,Y+24,'iV','iVf',7))+`<text x="${o+14*m}" y="${Y+22}" text-anchor="${m>0?'start':'end'}" class="iVt" style="font-size:12px;font-weight:700">V</text>`;
+  g+=`<g transform="rotate(${90*m} ${o} ${Y})">`+momSVG(o,Y,m,'iM','iMf',14)+'</g>'+`<text x="${o+6*m}" y="${Y-19}" text-anchor="${m>0?'start':'end'}" class="iMt" style="font-size:12px;font-weight:700">Mf</text>`;
   const y1=Y+58,y2=Y+86,x0=cut.mir?X(L):X(0),xa=X(cut.a),xb=X(cut.b),xn=cut.mir?"x'":'x';
-  g+=`<line x1="${x0}" y1="${y1-6}" x2="${x0}" y2="${y1+6}" style="stroke:var(--ink);stroke-width:1.2"/>`+arrow(x0,y1,xs,y1,'ld','ldf',7)+`<text x="${r2((x0+xs)/2)}" y="${y1-5}" text-anchor="middle" style="font-size:13px;font-style:italic;font-weight:700">${xn}</text><text x="${x0}" y="${y1+18}" text-anchor="middle" style="font-size:11px" class="mut">origen (${cut.mir?LET[R.P.length-1]:LET[0]})</text>`;
+  g+=`<g class="dm"><line x1="${x0}" y1="${y1-8}" x2="${x0}" y2="${y1+8}" style="stroke:var(--ink);stroke-width:1.1"/><line x1="${x0}" y1="${y1}" x2="${xs-(xs>x0?6:-6)}" y2="${y1}"/><circle cx="${x0}" cy="${y1}" r="2.6" class="tk"/><path d="M${xs} ${y1}L${xs-(xs>x0?9:-9)} ${y1-3.6}L${xs-(xs>x0?9:-9)} ${y1+3.6}Z" class="tk"/><text x="${r2((x0+xs)/2)}" y="${y1-5}" text-anchor="middle" style="font-size:13px;font-style:italic;font-weight:700">${xn}</text></g><text x="${x0}" y="${y1+18}" text-anchor="middle" style="font-size:11px" class="mut">origen (${cut.mir?LET[R.P.length-1]:LET[0]})</text>`;
   const ia=cut.mir?L-cut.b:cut.a,ib=cut.mir?L-cut.a:cut.b;
-  g+=`<line x1="${xa}" y1="${y2}" x2="${xb}" y2="${y2}" style="stroke:var(--ink);stroke-width:3"/>`+[xa,xb].map(x=>`<line x1="${x}" y1="${y2-7}" x2="${x}" y2="${y2+7}" style="stroke:var(--ink);stroke-width:2"/>`).join('')+`<text x="${xa-4}" y="${y2+4}" text-anchor="end" style="font-size:14px;font-weight:700">${cut.nA}</text><text x="${xb+4}" y="${y2+4}" style="font-size:14px;font-weight:700">${cut.nB}</text><text x="${r2((xa+xb)/2)}" y="${y2+22}" text-anchor="middle" style="font-size:15px;font-weight:700;fill:var(--ink)">${fx(ia)} ≤ ${xn} ≤ ${fx(ib)}</text>`}
- if(real&&!cut){const yc=Y+86,P=R.P;g+=`<g class="cs" style="font-size:12px">`;const dim=(a,b,y)=>{g+=`<line x1="${X(a)}" y1="${y}" x2="${X(b)}" y2="${y}" style="stroke:var(--mut);stroke-width:1"/><text x="${r2((X(a)+X(b))/2)}" y="${y-4}" text-anchor="middle" style="fill:var(--mut)" dy="-2">${(+(b-a)).toFixed(1).replace('.',',')}</text>`;[a,b].forEach(x=>g+=`<circle cx="${X(x)}" cy="${y}" r="2.2" style="fill:var(--mut)"/>`)};
+  g+=`<line x1="${xa}" y1="${y2}" x2="${xb}" y2="${y2}" style="stroke:var(--ink);stroke-width:3"/>`+[xa,xb].map(x=>`<circle cx="${x}" cy="${y2}" r="3.6" style="fill:var(--ink)"/>`).join('')+`<text x="${xa-4}" y="${y2+4}" text-anchor="end" style="font-size:14px;font-weight:700">${cut.nA}</text><text x="${xb+4}" y="${y2+4}" style="font-size:14px;font-weight:700">${cut.nB}</text><text x="${r2((xa+xb)/2)}" y="${y2+22}" text-anchor="middle" style="font-size:15px;font-weight:700;fill:var(--ink)">${fx(ia)} ≤ ${xn} ≤ ${fx(ib)}</text>`}
+ if(real&&!cut){const yc=Y+86,P=R.P;g+=`<g class="cs" style="font-size:12px">`;const dim=(a,b,y)=>{g+=`<line x1="${X(a)}" y1="${y}" x2="${X(b)}" y2="${y}" style="stroke:var(--mut);stroke-width:1"/><text x="${r2((X(a)+X(b))/2)}" y="${y-4}" text-anchor="middle" style="fill:var(--mut)" dy="-2">${(+(b-a)).toFixed(1).replace('.',',')}</text>`;[a,b].forEach(x=>g+=`<circle cx="${X(x)}" cy="${y}" r="2.6" style="fill:var(--ink)"/>`)};
   for(let i=0;i<P.length-1;i++)if(P[i+1]-P[i]>1e-6)dim(P[i],P[i+1],yc);if(P.length>2)dim(P[0],P[P.length-1],yc+24);
   P.forEach((x,i)=>g+=`<text x="${X(x)}" y="${Y+62}" text-anchor="middle" style="font-size:12px;font-weight:700">${LET[i]||''}</text>`);g+='</g>'}
- const lab=(x,y,t,anc='start',cl='re')=>`<text x="${r2(x)}" y="${r2(y)}" text-anchor="${anc}" class="${cl}" style="font-size:13px">${t}</text>`;
- R.U.forEach(u=>{if(!inS(u.x))return;if(real&&Math.abs(u.v)<1e-9)return;const k=real||kn.has(u),A=k?'rk':'re',F=k?'rkf':'ref',x=X(u.x),ng=real&&u.v<0,nm=`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>${k?' = '+fx(real?Math.abs(u.v):u.v):''}`;
+ const lab=(x,y,t,anc='start',cl='re')=>`<text x="${r2(x)}" y="${r2(y)}" text-anchor="${anc}" class="${cl==='ld'?'':cl}" style="font-size:13px">${t}</text>`;
+ R.U.forEach(u=>{if(!inS(u.x))return;if(real&&Math.abs(u.v)<1e-9)return;const k=real||kn.has(u),A=cut?'ld':k?'rk':'re',F=cut?'ldf':k?'rkf':'ref',x=X(u.x),ng=real&&u.v<0,nm=`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>${k?' = '+fx(real?Math.abs(u.v):u.v):''}`;
   if(u.k==='y')g+=(ng?arrow(x,Y+4,x,Y+40,A,F,7):arrow(x,Y+40,x,Y+4,A,F,7))+lab(x+5,Y+40,nm,'start',A);
   else if(u.k==='x')g+=(ng?arrow(x+2,Y+18,x-34,Y+18,A,F,7):arrow(x-34,Y+18,x+2,Y+18,A,F,7))+lab(x-4,Y+34,nm,'end',A);
-  else if(u.k==='m')g+=momSVG(x,Y,ng?-1:1,A,F,15)+lab(x,Y-24,nm,'middle',A);
+  else if(u.k==='m')g+=momSVG(x,Y,ng?-1:1,A,F,15)+(xp!==null&&Math.abs(u.x-xp)<1e-6?lab(x-17,Y-17,nm,'end',A):lab(x,Y-24,nm,'middle',A));
   else{const be=u.beta*Math.PI/180,dx=Math.cos(be),dy=-Math.sin(be);g+=(ng?arrow(x,Y+4,x-dx*40,Y+4-dy*40,A,F,7):arrow(x-dx*40,Y+4-dy*40,x,Y+4,A,F,7))+lab(x-dx*40+(dx>0?-3:3),Y+4-dy*40+12,nm,dx>0?'end':'start',A)}});
- if(xp!==null){const P0=X(xp);g+=`<circle cx="${P0}" cy="${Y}" r="5" style="fill:none;stroke:var(--p);stroke-width:2"/><text x="${P0}" y="${Y+60}" text-anchor="middle" style="font-size:14px;font-weight:700;fill:var(--p)">${name}</text>`}
- const tp=real?Math.min(2,...boxes.map(b=>b[2]-16)):2;return `<svg class="sk" viewBox="0 ${tp} ${W} ${H-tp+2}" role="img" aria-label="Esquema del trozo considerado">${g}</svg>`}
+ if(xp!==null){const P0=X(xp);g+=mpMark(P0,Y,Math.abs(xp-a)<1e-6?'r':Math.abs(xp-b)<1e-6?'l':'b')+`<text x="${P0}" y="${Y+60}" text-anchor="middle" class="mptt" style="font-size:14px;font-weight:700">${name}</text>`}
+ let tp=real?Math.min(2,...boxes.map(b=>b[2]-16)):2;tp=Math.min(tp,Y-(NLV-1)*QG-50);if(cut)tp=Math.min(tp,MFEET-54);if(cut&&cut.res&&cut.res.length){const n=cut.res.length,L0=Math.max(40,(NLV-1)*QG+38,MLIFT);tp=Math.min(tp,Y-4-L0-18*(n-1)-24-16*(n-1)-18)}return `<svg class="sk" viewBox="0 ${tp} ${W} ${H-tp+2}" role="img" aria-label="Esquema del trozo considerado">${g}</svg>`}
 /* texto de la resultante de una repartida (componente c) en el trozo [a,b]: simbólico y numérico */
 function qTxt(q,a,b,c){const A=Math.max(a,q.x1),B=Math.min(b,q.x2),ln=B-A,full=Math.abs(A-q.x1)<1e-9&&Math.abs(B-q.x2)<1e-9,cm=Math.abs(c==='y'?q.cy:q.cx);
  if(!q.tri||full){const tail=q.tri?'/2':'';return{y:`${symF(q.l,c)}·${fx(ln)}${tail}`,n:`${fx(cm*q.q)}·${fx(ln)}${tail}`}}
@@ -566,7 +593,7 @@ function reacSteps(R){if(!R.ok){$('reac').innerHTML='<div class="step"><p>Corrig
  const solveLine=(us)=>{const nw=us.filter(u=>!known.has(u));if(nw.length!==1)return '';const u=nw[0];known.add(u);return `<div class="eq res">${unR(u.n)} = <span class="rv">${fx(u.v)} ${unit(u)}</span></div>`};
  // términos {v: valor con signo, n: texto numérico, y: texto simbólico}
  const two=(ts)=>{const f=k=>ts.map((t,i)=>{const ng=t.sy!==undefined?t.sy<0:t.v<0;return(ng?(i?' − ':'−'):(i?' + ':''))+t[k]}).join('')||'0';const A=f('y'),B=f('n');return A===B?[A]:[A,B]};
- const eqLines=(lhs,ts)=>{const L=two(ts);return `<div class="eq">${lhs} = 0: &nbsp;<span class="rv">${L[0]} = 0</span></div>`+(L[1]?`<div class="eq">${lhs.replace(/^Σ/,'&nbsp;')} &nbsp;&nbsp;&nbsp;&nbsp;<span class="rv">${L[1]} = 0</span></div>`:'')};
+ const eqLines=(lhs,ts)=>{const L=two(ts);return `<div class="eq">${lhs} = 0: &nbsp;<span class="rv">${L[0]} = 0</span></div>`+(L[1]?`<div class="eq"><span style="visibility:hidden" aria-hidden="true">${lhs} = 0: </span>&nbsp;<span class="rv">${L[1]} = 0</span></div>`:'')};
  // momentos respecto a xp de las fuerzas que están entre lo y hi (sin incluir los extremos que son articulación)
  const momT=(xp,lo,hi)=>{const T=[],us=[],d=x=>fx(Math.abs(x-xp)),inS=x=>x>lo+1e-9&&x<hi-1e-9;
   R.F.forEach(f=>{if(inS(f.x)&&Math.abs(f.fy)>1e-12&&Math.abs(f.x-xp)>1e-9)T.push({v:f.fy*(f.x-xp),n:`${fx(Math.abs(f.fy))}·${d(f.x)}`,y:`${symF(f.l,'y')}·${d(f.x)}`})});
@@ -589,12 +616,12 @@ function reacSteps(R){if(!R.ok){$('reac').innerHTML='<div class="step"><p>Corrig
  R.F.forEach(f=>{if(Math.abs(f.fy)>1e-12)yT.push({v:f.fy,n:fx(Math.abs(f.fy)),y:symF(f.l,'y')})});
  R.Q.forEach(q=>{if(Math.abs(q.cy)<1e-12)return;const t=qTxt(q,-1e9,1e9,'y');yT.push({v:q.cy,n:t.n,y:t.y})});
  const kn=[...known].filter(u=>tFy(u)),kn2=new Set(known);
- h+=`<div class="step sk2"><div><h3>Suma de fuerzas verticales.</h3>${eqLines('ΣF<sub>y</sub>',yT)}${kn.length?`<p>Con ${kn.map(u=>sub(u.n)+' = '+fx(u.v)).join(', ')} ya conocido:</p>`:''}${solveLine(R.U.filter(u=>tFy(u)))}</div>${sketch(R,-1e9,1e9,null,'',kn2)}</div>`;
+ h+=`<div class="step sk2"><div><h3>ΣF<sub>y</sub> = 0 (suma de fuerzas verticales igual a cero).</h3>${eqLines('ΣF<sub>y</sub>',yT)}${kn.length?`<p>Con ${kn.map(u=>sub(u.n)+' = '+fx(u.v)).join(', ')} ya conocido:</p>`:''}${solveLine(R.U.filter(u=>tFy(u)))}</div>${sketch(R,-1e9,1e9,null,'',kn2)}</div>`;
  // ΣFx
  const xT=[];R.U.forEach(u=>{const t=tFx(u);if(t)xT.push({v:t[0]<0&&u.k!=='b'?-1:1,n:known.has(u)?(u.k==='b'?`${kv(u)}·cos ${ang(u)}`:kv(u)):t[1],y:t[1]})});
  R.F.forEach(f=>{if(Math.abs(f.fx)>1e-12)xT.push({v:f.fx,n:fx(Math.abs(f.fx)),y:symF(f.l,'x')})});
  R.Q.forEach(q=>{if(Math.abs(q.cx)<1e-12)return;const t=qTxt(q,-1e9,1e9,'x');xT.push({v:q.cx,n:t.n,y:t.y})});
- const kn3=new Set(known);h+=`<div class="step sk2"><div><h3>Suma de fuerzas horizontales.</h3>${eqLines('ΣF<sub>x</sub>',xT)}${solveLine(R.U.filter(u=>tFx(u)))}${R.F.some(f=>Math.abs(f.fx)>1e-12&&ANG(f.l))||R.Q.some(q=>ANG(q.l))?'<p>Las cargas inclinadas se proyectan sobre la viga y su perpendicular con el ángulo agudo que forman con la viga: F<sub>x</sub> = F·cos α (paralela a la viga), F<sub>y</sub> = F·sen α (perpendicular). El signo de cada componente lo da el sentido de la carga.</p>':''}</div>${sketch(R,-1e9,1e9,null,'',kn3)}</div>`;
+ const kn3=new Set(known);h+=`<div class="step sk2"><div><h3>ΣF<sub>x</sub> = 0 (suma de fuerzas horizontales igual a cero).</h3>${eqLines('ΣF<sub>x</sub>',xT)}${solveLine(R.U.filter(u=>tFx(u)))}${R.F.some(f=>Math.abs(f.fx)>1e-12&&ANG(f.l))||R.Q.some(q=>ANG(q.l))?'<p>Las cargas inclinadas se proyectan sobre la viga y su perpendicular con el ángulo agudo que forman con la viga: F<sub>x</sub> = F·cos α (paralela a la viga), F<sub>y</sub> = F·sen α (perpendicular). El signo de cada componente lo da el sentido de la carga.</p>':''}</div>${sketch(R,-1e9,1e9,null,'',kn3)}</div>`;
  const rest=R.U.filter(u=>!known.has(u));
  if(rest.length)h+=`<div class="step"><h3>Resolviendo el sistema de las tres ecuaciones.</h3><p>Ninguna ecuación tiene una sola incógnita: se resuelven juntas.</p>${rest.map(u=>`<div class="eq res">${unR(u.n)} = <span class="rv">${fx(u.v)} ${unit(u)}</span></div>`).join('')}</div>`;
  // Comprobación
@@ -605,16 +632,17 @@ function reacSteps(R){if(!R.ok){$('reac').innerHTML='<div class="step"><p>Corrig
  R.Q.forEach(q=>{if(Math.abs(q.cy)<1e-12)return;const r=qR(q,q.x1,q.x2),d=r.xc-xc,v=q.cy*r.R*d;sum+=v;const t=qTxt(q,-1e9,1e9,'y');if(Math.abs(d)>1e-9)cT.push({v,n:`${t.n}·${fx(Math.abs(d))}`,y:`${t.y}·${fx(Math.abs(d))}`})});
  R.PC.forEach(c=>{sum+=c.c;cT.push({v:c.c,sy:c.kind==='re'?1:undefined,n:c.kind==='re'?`<span class="r">${c.c<0?'('+fx(c.c)+')':fx(c.c)}</span>`:fx(Math.abs(c.c)),y:c.kind==='re'?unS(c.um):nmH(c.l.id)})});
  const okc=Math.abs(sum)<1e-6*Math.max(1,...cT.map(t=>Math.abs(t.v)));const CL=two(cT);
- h+=`<div class="step sk2"><div><h3>Comprobación: ΣM<sub>${C}</sub> = 0.</h3><p>Con todas las fuerzas, incluidas las reacciones ya calculadas (con su signo${R.U.some(u=>u.k==='b')?'; la de la biela, por su componente vertical':''}), la suma de momentos en cualquier otro punto debe ser cero.</p><div class="eq">ΣM<sub>${C}</sub> = <span class="rv">${CL[0]}</span></div><div class="eq">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = <span class="rv">${CL[1]||CL[0]} = ${fx(sum)}</span> ${okc?'<span class="rv" style="color:var(--ok)">✓</span>':'<span style="color:var(--bad)">✗</span>'}</div></div>${sketch(R,-BIG,BIG,xc,C,new Set(R.U))}</div>`;
+ h+=`<div class="step sk2"><div><h3>Comprobación: ΣM<sub>${C}</sub> = 0.</h3><p>Con todas las fuerzas, incluidas las reacciones ya calculadas (con su signo${R.U.some(u=>u.k==='b')?'; '+(R.U.some(u=>u.k==='b'&&u.s.t==='biela')?'la de la biela':'la del apoyo móvil girado')+', por su componente vertical':''}), la suma de momentos en cualquier otro punto debe ser cero.</p><div class="eq">ΣM<sub>${C}</sub> = <span class="rv">${CL[0]}</span></div><div class="eq">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; = <span class="rv">${CL[1]||CL[0]} = ${fx(sum)}</span> ${okc?'<span class="rv" style="color:var(--ok)">✓</span>':'<span style="color:var(--bad)">✗</span>'}</div></div>${sketch(R,-BIG,BIG,xc,C,new Set(R.U))}</div>`;
  h=h.slice(0,h0)+h.slice(h0).replace(/<span class="r">([\s\S]*?)<\/span>/g,'$1');
  // Sentido real
- h+=`<div class="step sk2"><div><h3>Reacciones con su sentido real.</h3>${R.U.map(u=>{const neg=u.v<-1e-9;let d;
+ h+=`<div class="step sk2"><div><h3>Reacciones tras el cálculo.</h3>${R.U.map(u=>{const neg=u.v<-1e-9;let d;
   if(u.k==='x')d=neg?'hacia la izquierda ←':'hacia la derecha →';else if(u.k==='y')d=neg?'hacia abajo ↓':'hacia arriba ↑';else if(u.k==='m')d=neg?'horario ↻':'antihorario ↺';
   else d=(u.s.t==='movil'?(neg?'en sentido contrario al supuesto':'en el sentido supuesto'):neg?'en sentido contrario al supuesto: la biela tira de la viga (tracción)':'en el sentido supuesto: la biela empuja a la viga (compresión)')+` · R<sub>x</sub> = ${fx(u.v*u.cx)}, R<sub>y</sub> = ${fx(u.v*u.cy)}`;
   return `<div class="eq">${unR(u.n)} = <span class="rv">${fx(u.v)} ${unit(u)} · ${Math.abs(u.v)<1e-9?'nula':d}</span></div>`}).join('')}${R.U.some(u=>u.v<-1e-9)?'<p>Una reacción negativa tiene sentido contrario al supuesto. En los cálculos se mantiene con su signo.</p>':''}</div>${sketch(R,-1e9,1e9,null,'',null,true)}</div>`;
  $('reac').innerHTML=h}
 
 /* ---------- Leyes por tramos ---------- */
+const CONV=`<span class="conv"><svg viewBox="0 0 74 70" width="66" height="62" role="img" aria-label="Criterio positivo de signos: hacia la derecha, hacia arriba y giro antihorario"><g style="stroke:var(--ink);stroke-width:1.8;fill:none;stroke-linecap:round"><path d="M20 64V12"/><path d="M8 50H58"/><path d="M50.3 63.3A29 29 0 0 0 42 8.3"/><circle cx="38" cy="32" r="7.5"/><path d="M34 32h8M38 28v8"/></g><g style="fill:var(--ink)"><path d="M20 4l-4.5 9h9z"/><path d="M66 50l-9-4.5v9z"/><path d="M33 8.4L41.9 3.9L42 12.7Z"/></g></svg><span class="convt">Criterio positivo<br>de signos</span></span>`;
 function tramos(R){if(!R.ok){$('tramos').innerHTML='';return[]}
  const P=R.P,out=[];let h='';
  // suma coef·(x − x0)^n a un polinomio en potencias de x
@@ -664,25 +692,40 @@ function tramos(R){if(!R.ok){$('tramos').innerHTML='';return[]}
   const law=(kind===2?`Tramo con carga triangular: V es función de ${X_}² (parábola) y Mf función de ${X_}³ (cúbica).`:kind===1?`Tramo con carga repartida: V es función de ${X_} (recta) y Mf función de ${X_}² (parábola).`:`Tramo con carga puntual: V es constante y Mf función de ${X_} (recta).`)+(nLin?` La carga repartida inclinada tiene componente a lo largo de la viga: N varía ${kind===2?'como una parábola':'linealmente'}.`:'');
   const simp=(t,p)=>t.length>1&&p!==joinT(t)?` = ${p}`:'';
   const row=(lab,cl,k)=>`<tr><td class="${cl}">${lab}</td>${ev.map((e,i)=>`<td class="rv${pts[i].mx?' mx':''}">${fx(e[k])}</td>`).join('')}</tr>`;
-  const xs=a+0.6*(b-a),cutO=mir?{a:L-b,b:L-a,xs:L-xs,nA:nB,nB:nA,mir:true}:{a,b,xs,nA,nB};
-  h+=`<div class="tr"><div class="trh"><h3 class="trn">Tramo ${nA}${nB} <span class="tri">${fx(a)} ≤ ${X_} ≤ ${fx(b)} m</span>${mir?'<span class="trd"> · desde la derecha</span>':''}</h3></div><div class="trsk">${mir?sketch(R,L-xs,1e9,null,'',null,true,cutO):sketch(R,-1e9,xs,null,'',null,true,cutO)}<p class="hint">${mir?`Hay menos fuerzas a la derecha, así que se toman las de la derecha: menos operaciones. x' se mide desde ${LET[P.length-1]} hacia la izquierda. Con las fuerzas de la derecha: N = ΣF<sub>x</sub>, V = ΣF<sub>y</sub> y Mf = momento antihorario respecto a la sección; ahora dMf/dx' = V. N, V y Mf se dibujan en su sentido positivo.`:'Se corta en una sección a distancia x del origen y se toman las fuerzas de la izquierda. N, V y Mf se dibujan en su sentido positivo.'}</p></div>
-  <div class="treq"><h4 class="trt">Leyes de esfuerzos por tramo. <span class="trk">${law}</span></h4><div class="eq"><span class="cN">N</span> = <span class="rv">${NS.length?symJ(NS)+' = ':''}${joinT(Nt)}${simp(Nt,poly(nC))}</span></div>
+  const xs=a+0.6*(b-a),res=[],toO=v=>mir?L-v:v;
+  RR.Q.forEach(q=>{if(q.x1>a+1e-9)return;const o=R.Q.find(o=>o.l===q.l)||q,nm=nmS(q.l.id),Ls=fx(q.len),base={dx:o.cx,dy:-o.cy,c:'q'+((LV[q.l.id]||0)%3)};
+   if(q.x2<=a+1e-9){const{xc}=qR(q,q.x1,q.x2);res.push({...base,x:toO(xc),t:`${nm}·${Ls}${q.tri?'/2':''} = ${fx(q.q*q.len*(q.tri?.5:1))}`});return}
+   const u=xm(q.x1),uu=xs-q.x1,uh=u===X_?`${X_}/2`:`${u}/2`,u3=u===X_?`${X_}/3`:`${u}/3`;
+   const tU=`${nm}·${u} = ${fx(q.q)}·${u}`,tT=`${nm}·${u}²/(2·${Ls}) = ${fx(q.q)}·${u}²/${fx(2*q.len)}`;
+   if(q.sh==='u')res.push({...base,x:toO(q.x1+uu/2),t:tU,d:uh});
+   else if(q.sh==='tr')res.push({...base,x:toO(q.x1+2*uu/3),t:tT,d:u3});
+   else{res.push({...base,x:toO(q.x1+uu/2),t:tU,d:uh});res.push({...base,x:toO(q.x1+2*uu/3),up:true,t:tT,d:u3})}});
+  const cutO=mir?{a:L-b,b:L-a,xs:L-xs,nA:nB,nB:nA,mir:true,res}:{a,b,xs,nA,nB,res};
+  h+=`<div class="tr"><div class="trh"><h3 class="trn">Tramo ${nA}${nB} <span class="tri">${fx(a)} ≤ ${X_} ≤ ${fx(b)} m</span>${mir?'<span class="trd"> · desde la derecha</span>':''}</h3></div><div class="trsk"><div class="trsg">${CONV}</div>${mir?sketch(R,L-xs,1e9,null,'',null,true,cutO):sketch(R,-1e9,xs,null,'',null,true,cutO)}</div><p class="hint trx">${mir?`Hay menos fuerzas a la derecha, así que se toma el tramo de la derecha: menos operaciones. x' se mide desde ${LET[P.length-1]} hacia la izquierda.`:'Se corta en una sección a distancia x del origen y se toma el tramo de la izquierda.'}<br><b>Equilibrio del tramo:</b> las fuerzas exteriores (puntuales en negro; cada repartida y su resultante en su color) se equilibran con los esfuerzos de la sección, dibujados en su sentido positivo: <span class="cN">N</span>, <span class="cV">V</span> y <span class="cM">Mf</span>. ΣF<sub>x</sub> = 0 da <span class="cN">N</span>, ΣF<sub>y</sub> = 0 da <span class="cV">V</span> y ΣM = 0 en el punto de la sección da <span class="cM">Mf</span>. Los esfuerzos a un lado de la sección se equilibran con los esfuerzos al otro lado, para que se mantenga el equilibrio estático, objetivo final del análisis estructural.${mir?" Con las fuerzas de la derecha: N = ΣF<sub>x</sub>, V = ΣF<sub>y</sub>, Mf = momento antihorario respecto a la sección, y dMf/dx' = V.":''}</p>
+  <div class="treq"><h4 class="trt">Leyes de esfuerzos por tramo. <span class="trk">${law}</span></h4><p class="hint treqh">Equilibrio del tramo ${mir?'de la derecha':'de la izquierda'} con N, V y Mf dibujados positivos en la sección; momentos respecto a la sección.</p>${(()=>{const ng=ts=>ts.map(t=>[-t[0],t[1]]),sg=mir?-1:1,eqL=(lhs,ts,sym)=>`<div class="eq eqq">${lhs} = 0: &nbsp;<span class="rv">${ts.length?symJ(ts)+(sg>0?' + ':' − '):(sg>0?'':'−')}${sym} = 0</span></div>`;
+   return eqL('ΣF<sub>x</sub>',mir?NS:ng(NS),'<span class="cN">N</span>')+eqL('ΣF<sub>y</sub>',mir?VS:ng(VS),'<span class="cV">V</span>')+eqL('ΣM<sub>sección</sub>',mir?MS:ng(MS),'<span class="cM">Mf</span>')})()}<p class="hint treqh">Despejando:</p><div class="eq"><span class="cN">N</span> = <span class="rv">${NS.length?symJ(NS)+' = ':''}${joinT(Nt)}${simp(Nt,poly(nC))}</span></div>
   <div class="eq"><span class="cV">V</span> = <span class="rv">${VS.length?symJ(VS)+' = ':''}${joinT(Vt)}${simp(Vt,poly(vC))}</span></div>
   <div class="eq"><span class="cM">Mf</span> = <span class="rv">${MS.length?symJ(MS):'0'}</span></div>${MS.length?`<div class="eq">&nbsp;&nbsp;&nbsp;= <span class="rv">${joinT(Mt)}${simp(Mt,poly(mC))}</span></div>`:''}</div>
   <div class="trr"><table class="tv"><thead><tr><th></th>${pts.map(p=>`<th${p.mx?' class="mx"':''}>${p.h}</th>`).join('')}</tr></thead><tbody>
   ${row('N (kN)','cN','N')}${row('V (kN)','cV','V')}${row('Mf (kN·m)','cM','M')}</tbody></table>${ext}</div></div>`}
- $('tramos').innerHTML=h;return out}
+ $('tramos').innerHTML=h.replace(/<span class="r">([\s\S]*?)<\/span>/g,'$1');return out}
 
 /* ---------- Diagramas ---------- */
 const DH=170,DG=[{k:'N',t:'N',u:'kN',c:'var(--cN)'},{k:'V',t:'V',u:'kN',c:'var(--cV)'},{k:'M',t:'Mf',u:'kN·m',c:'var(--cM)'}];
 function diagrams(R,ext){const sv=$('sd');if(!R.ok){sv.innerHTML='';return}
  const P=R.P;let g='';
- let top=24;DG.forEach((d,j)=>{
+ // esquema idealizado de la viga con sus cargas, alineado en x con los diagramas
+ {const Yb=Math.round(96+extraY()+(pOverQ(true)?QH+6:0));let b=`<g class="gsup">${S.sup.filter(s=>s.t!=='art').map(s=>supSVG(s.t,sx(s.x),Yb,S.L,+s.b)).join('')}</g><line x1="${sx(0)}" y1="${Yb}" x2="${sx(S.L)}" y2="${Yb}" class="beam"/>`;
+  S.ld.filter(l=>l.t==='q').forEach(l=>b+=loadSVG({...l,_free:true},Yb));S.ld.filter(l=>l.t!=='q').forEach(l=>b+=loadSVG({...l,_free:true},Yb));
+  S.sup.filter(s=>s.t==='art').forEach(s=>b+=supSVG('art',sx(s.x),Yb));
+  P.forEach((p,i)=>b+=`<text x="${sx(p)+(i===P.length-1?-12:12)}" y="${Yb+22}" text-anchor="middle" style="font-weight:700">${LET[i]||''}</text>`);
+  g+=`<g style="pointer-events:none">${b}</g>`;var top=Yb+70}
+ DG.forEach((d,j)=>{
   // muestras
   const segs=[];let mx=0;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];if(b-a<1e-6)continue;const pts=[];const n=48;for(let k=0;k<=n;k++){const x=a+(b-a)*k/n,e=eff(R,x,k===0?1:k===n?-1:1);pts.push([x,e[d.k]]);mx=Math.max(mx,Math.abs(e[d.k]))}segs.push(pts)}
   const hh=mx>1e-9?DH:44,base=top+hh/2;top+=hh+30;
   const sc=mx>1e-9?(hh/2-18)/mx:0,Yv=v=>base+v*sc;// positivo abajo
-  g+=`<text x="16" y="${base+5}" style="font-weight:700;fill:${d.c}">${d.t}</text><text x="48" y="${base-8}" class="mut">⊖</text><text x="48" y="${base+18}" class="mut">⊕</text><text x="16" y="${base+22}" class="mut" style="font-size:11.5px">${d.u}</text>${mx>1e-9?'':`<text x="${sx(S.L)+8}" y="${base+4}" class="m mut">${d.t} = 0</text>`}`;
+  g+=`<text x="16" y="${base+5}" style="font-weight:700;fill:${d.c}">${d.t}</text><text x="48" y="${base-8}" class="mut">⊖</text><text x="48" y="${base+18}" class="mut">⊕</text><text x="16" y="${base+22}" class="mut" style="font-size:11.5px">${d.u}</text>${mx>1e-9?'':`<text x="${sx(S.L)}" y="${base-8}" text-anchor="end" class="m mut">${d.t} = 0 ${d.u}</text>`}`;
   g+=`<g class="gsup">${S.sup.map(s=>supSVG(s.t,sx(s.x),base,S.L,+s.b)).join('')}</g>`;// vínculos de referencia, solo contorno
   g+=`<line x1="${sx(0)}" y1="${base}" x2="${sx(S.L)}" y2="${base}" style="stroke:var(--ink);stroke-width:1.4"/>`;
   segs.forEach(pts=>{let poly=`M${sx(pts[0][0])} ${base}`;pts.forEach(p=>poly+=`L${r2(sx(p[0]))} ${r2(Yv(p[1]))}`);poly+=`L${sx(pts[pts.length-1][0])} ${base}Z`;
@@ -696,8 +739,8 @@ function diagrams(R,ext){const sv=$('sd');if(!R.ok){sv.innerHTML='';return}
   const used=[];labs.forEach(L=>{if(Math.abs(L.v)<1e-9&&!L.ext)return;const X=sx(L.x),Y=Yv(L.v);
    if(used.some(u=>Math.abs(u.X-X)<40&&Math.abs(u.v-L.v)<1e-6))return;
    let ty=L.v>0?Y+16:Y-7;let tx=X+(L.side===1?4:L.side===-1?-4:0);const anc=L.side===1?'start':L.side===-1?'end':'middle';
-   used.forEach(u=>{if(Math.abs(u.X-tx)<46&&Math.abs(u.ty-ty)<14)ty+=L.v>0?14:-14});
-   used.push({X,v:L.v,ty,tx});g+=`<text x="${r2(tx)}" y="${r2(ty)}" text-anchor="${anc}" class="m" style="fill:${d.c};font-weight:500">${fx(L.v)}</text>`;
+   used.forEach(u=>{if(Math.abs(u.X-tx)<72&&Math.abs(u.ty-ty)<14)ty+=L.v>0?14:-14});
+   used.push({X,v:L.v,ty,tx});g+=`<text x="${r2(tx)}" y="${r2(ty)}" text-anchor="${anc}" class="m" style="fill:${d.c};font-weight:500">${fx(L.v)}<tspan style="font-size:.82em"> ${d.u}</tspan></text>`;
    if(L.ext)g+=`<circle cx="${X}" cy="${Y}" r="3.5" style="fill:${d.c}"/><line x1="${X}" y1="${base}" x2="${X}" y2="${Y}" style="stroke:${d.c};stroke-dasharray:3 3"/>`});
  });
  // letras y guías
@@ -749,11 +792,11 @@ document.querySelectorAll('[data-add]').forEach(b=>{const t=b.dataset.add;b.inne
 
 /* ---------- Editor ---------- */
 function numIn(o,k,step,w){return `<input type="number" step="${step}" value="${o[k]}" data-id="${o.id}" data-k="${k}" style="${w?'width:'+w+'px':''}">`}
-function rowSup(s,P){return `<span class="nm">${letterAt(P,s.x)}</span><select data-id="${s.id}" data-k="t">${Object.keys(SUPN).map(k=>`<option value="${k}"${s.t===k?' selected':''}>${SUPN[k]}</option>`).join('')}</select><span class="u">x</span>${numIn(s,'x',SNAP)}<span class="u">m</span>${s.t==='biela'||(s.t==='movil'&&(s._pop||Math.abs((+s.b||90)-90)>1e-9))?`<span class="u">ángulo</span>${numIn(s,'b',5,64)}<span class="u">°</span>`:''}<button class="del" data-del="${s.id}" type="button" aria-label="Quitar apoyo" title="Quitar">✕</button>`}
+function rowSup(s,P){return `<span class="nm">${letterAt(P,s.x)}</span><select data-id="${s.id}" data-k="t">${Object.keys(SUPN).map(k=>`<option value="${k}"${s.t===k?' selected':''}>${SUPN[k]}</option>`).join('')}</select><span class="u ul">x</span>${numIn(s,'x',SNAP)}<span class="u">m</span>${ANGS(s.t)?`<span class="u ua" title="Ángulo del vínculo">α</span>${numIn(s,'b',5,50)}<span class="u">°</span>`:''}<button class="del" data-del="${s.id}" type="button" aria-label="Quitar apoyo" title="Quitar">✕</button>`}
 function rowLd(l){let h='';
-  if(l.t==='P')h+=`<span class="nm">${nmH(l.id)}</span>${numIn(l,'P',0.5,70)}<span class="u">kN</span>${angSel(l)}<span class="u">x</span>${numIn(l,'x',SNAP,70)}<span class="u">m</span>`;
+  if(l.t==='P')h+=`<span class="nm">${nmH(l.id)}</span>${numIn(l,'P',0.5,70)}<span class="u">kN</span>${angSel(l)}<span class="u ul">x</span>${numIn(l,'x',SNAP,70)}<span class="u">m</span>`;
   else if(l.t==='q')h+=`<span class="nm qn q${(LV[l.id]||0)%3}">${nmH(l.id)}</span><select data-id="${l.id}" data-k="sh" aria-label="Forma"><option value="u"${(l.sh||'u')==='u'?' selected':''}>▭ uniforme</option><option value="tr"${l.sh==='tr'?' selected':''}>◢ triangular, crece →</option><option value="tl"${l.sh==='tl'?' selected':''}>◣ triangular, decrece →</option></select>${numIn(l,'q',0.5,70)}<span class="u">kN/m</span>${angSel(l)}<span class="u">desde</span>${numIn(l,'x1',SNAP,66)}<span class="u">hasta</span>${numIn(l,'x2',SNAP,66)}<span class="u">m</span>`;
-  else h+=`<span class="nm">${nmH(l.id)}</span>${numIn(l,'M',0.5,70)}<span class="u">kN·m</span><select data-id="${l.id}" data-k="s" aria-label="Sentido"><option value="ah"${l.s!=='h'?' selected':''}>↺ antihorario</option><option value="h"${l.s==='h'?' selected':''}>↻ horario</option></select><span class="u">x</span>${numIn(l,'x',SNAP,70)}<span class="u">m</span>`;
+  else h+=`<span class="nm">${nmH(l.id)}</span>${numIn(l,'M',0.5,70)}<span class="u">kN·m</span><select data-id="${l.id}" data-k="s" aria-label="Sentido"><option value="ah"${l.s!=='h'?' selected':''}>↺ antihorario</option><option value="h"${l.s==='h'?' selected':''}>↻ horario</option></select><span class="u ul">x</span>${numIn(l,'x',SNAP,70)}<span class="u">m</span>`;
   return h+`<button class="del" data-del="${l.id}" type="button" aria-label="Quitar carga" title="Quitar">✕</button>`}
 function editor(){const P=points();
  $('supl').innerHTML=S.sup.length?S.sup.map(s=>`<div class="row${SEL===s.id?' sel':''}" data-row="${s.id}">${rowSup(s,P)}</div>`).join(''):'<p class="lab" style="margin:0">Sin apoyos.</p>';
@@ -782,7 +825,7 @@ function addItem(t,x){const L=+S.L,id=nid();
  else S.ld.push({id,t,M:5,s:'ah',x:x??r1(L/2)});
  SEL=id;save();render(true)}
 function delItem(id){S.sup=S.sup.filter(s=>s.id!==id);S.ld=S.ld.filter(l=>l.id!==id);if(SEL===id)SEL=null;if(POP===id)closePop();save();render(true)}
-document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.id)return;const o=findObj(+t.dataset.id);if(!o)return;const k=t.dataset.k;o[k]=t.tagName==='SELECT'?t.value:parseFloat(t.value);if(t.tagName==='SELECT'){if(k==='t'&&ANGS(o.t)&&!o.b)o.b=90;if(k==='dir'&&o.dir.length>1&&!(+o.a))o.a=60;if(k==='sense'){const u=uiAng({dir:o.dir,a:o.a});setAng(o,o.sense,u.al)}editor()}if(k==='al'&&isFinite(o.al)){setAng(o,uiAng({dir:o.dir,a:o.a}).s,o.al)}save();render(false);if(t.closest('#pop'))editorValues();else popValues()});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.id)return;const o=findObj(+t.dataset.id);if(!o)return;const k=t.dataset.k;o[k]=t.tagName==='SELECT'?t.value:parseFloat(t.value);if(t.tagName==='SELECT'){if(k==='t'&&ANGS(o.t)&&!o.b)o.b=90;if(k==='dir'&&o.dir.length>1&&!(+o.a))o.a=60;if(k==='sense'){const u=uiAng({dir:o.dir,a:o.a});setAng(o,o.sense,u.al)}editor()}if(k==='al'&&isFinite(o.al)){setAng(o,uiAng({dir:o.dir,a:o.a}).s,o.al)}if((k==='x'||k==='x1'||k==='x2')&&clampLoads()){t.value=o[k];document.querySelectorAll(`input[data-id="${o.id}"]`).forEach(i=>{if(i!==t&&i.dataset.k in o)i.value=o[i.dataset.k]})}save();render(false);if(t.closest('#pop'))editorValues();else popValues()});
 document.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){delItem(+d.dataset.del);return}
  const st=e.target.closest('[data-settype]');if(st&&POP){const o=findObj(POP);o.t=st.dataset.settype;if(ANGS(o.t)&&!o.b)o.b=90;save();render(true);return}
  if(e.target.closest('[data-popclose]')){closePop();return}
@@ -808,6 +851,13 @@ const r1=v=>Math.round(v/SNAP)*SNAP;
 function setL(v){const old=+S.L;S.L=v;
  // los elementos que estaban en el extremo derecho se quedan en el extremo
  S.sup.forEach(s=>{if(Math.abs(s.x-old)<1e-6)s.x=v});S.ld.forEach(l=>{if(l.t==='q'){if(Math.abs(l.x2-old)<1e-6)l.x2=v}else if(Math.abs(l.x-old)<1e-6)l.x=v})}
+// las cargas no pueden salirse de la viga: se ajustan al terminar de escribir (change), no mientras se escribe
+function clampLoads(){const L=+S.L;if(!(L>0))return false;let ch=false;const c=(v,a,b)=>Math.min(b,Math.max(a,v));
+ S.ld.forEach(l=>{if(l.t==='q'){let a=+l.x1,b=+l.x2;if(!isFinite(a)||!isFinite(b))return;const len=Math.max(0.1,Math.abs(b-a));a=c(a,0,L);b=c(b,0,L);if(b-a<0.1-1e-9){if(b>=L-1e-9){b=L;a=Math.max(0,L-len)}else b=Math.min(L,a+len)}
+   if(a!==+l.x1||b!==+l.x2){l.x1=+a.toFixed(6);l.x2=+b.toFixed(6);ch=true}}
+  else{const x=+l.x;if(!isFinite(x))return;const y=c(x,0,L);if(y!==x){l.x=+y.toFixed(6);ch=true}}});
+ S.sup.forEach(o=>{const x=+o.x;if(!isFinite(x))return;const y=c(x,0,L);if(y!==x){o.x=+y.toFixed(6);ch=true}});return ch}
+document.addEventListener('change',e=>{if(e.target.tagName!=='INPUT')return;if(clampLoads()){save();render(true)}});
 $('len').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!(v>0))return;setL(v);save();render(true)});
 /* cambiar una cota: lo que está a su derecha se desplaza y la viga crece o encoge */
 function setCota(k,v){if(!(v>0))return false;const P=points();
@@ -822,10 +872,12 @@ function cotaVal(k){const P=points();return k==='L'?+S.L:P[+k]-P[+k-1]}
   ed.style.left=(r.left-fr.left+r.width/2-42)+'px';ed.style.top=(r.top-fr.top-4)+'px';el.classList.add('on');ed.focus();ed.select()};
  ed.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();close(true)}else if(e.key==='Escape'){e.preventDefault();close(false)}});
  ed.addEventListener('blur',()=>close(true));
- $('sv').addEventListener('wheel',e=>{const c=e.target.closest('[data-cota]');if(!c)return;e.preventDefault();const k=c.dataset.cota,st=(e.shiftKey?1:SNAP)*(e.deltaY<0?1:-1);if(setCota(k,Math.round((cotaVal(k)+st)*1e6)/1e6)){save();render(true)}},{passive:false})})();
+ // la rueda solo cambia la cota después de hacer clic en ella (con el cuadro de edición abierto); sin clic, la página se desplaza
+ ed.addEventListener('wheel',e=>{if(K===null)return;e.preventDefault();const st=(e.shiftKey?1:SNAP)*(e.deltaY<0?1:-1),v=parseFloat(String(ed.value).replace(',','.'))||0;ed.value=+Math.max(SNAP,Math.round((v+st)*1e6)/1e6).toFixed(4)},{passive:false})})();
 $('clr').addEventListener('click',()=>{S={L:+S.L||4,sup:[],ld:[]};save();render(true)});
 $('exs').innerHTML+=EX.map((e,i)=>`<option value="${i}">${esc(e.n)}</option>`).join('');
 $('exs').addEventListener('change',e=>{const i=e.target.value;if(i==='')return;S=fromEx(EX[+i]);SEL=null;save();render(true);e.target.value=''});
+let LASTRND=-1;$('rnd').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*EX.length)}while(EX.length>1&&i===LASTRND);LASTRND=i;S=fromEx(EX[i]);SEL=null;closePop();save();render(true)});
 $('hide').addEventListener('change',e=>{document.body.classList.toggle('hideres',e.target.checked);document.querySelectorAll('.shown').forEach(n=>n.classList.remove('shown'))});
 
 /* ---------- Arrastrar en la viga ---------- */
@@ -837,26 +889,31 @@ $('hide').addEventListener('change',e=>{document.body.classList.toggle('hideres'
   drag={o,mode:h?'h'+h.dataset.h:'move',tip:h&&h.dataset.tx?[+h.dataset.tx,+h.dataset.ty]:null,x0:ix(toX(ev)),cx:ev.clientX,cy:ev.clientY,moved:false,s:o.t==='q'?[+o.x1,+o.x2]:+o.x};sv.setPointerCapture(ev.pointerId);ev.preventDefault();render(true)});
  sv.addEventListener('pointermove',ev=>{if(!drag)return;if(!drag.moved&&Math.hypot(ev.clientX-drag.cx,ev.clientY-drag.cy)<4)return;drag.moved=true;const L=+S.L,dx=ix(toX(ev))-drag.x0,o=drag.o;
   if(drag.mode==='hr'){const p=toP(ev),vx=p.x-drag.tip[0],vy=p.y-drag.tip[1];if(Math.hypot(vx,vy)>8){const fx_=-vx,fy_=vy;const be=Math.round(Math.atan2(Math.abs(fx_),Math.abs(fy_))*180/Math.PI/5)*5;{const sS=fy_<0?'d':'u',aV=fx_<0?-be:be;setAng(o,sS,sS==='d'?90+aV:90-aV)}}}
+  else if(drag.mode==='hb'){const p=toP(ev),vx=p.x-drag.tip[0],vy=p.y-drag.tip[1];if(Math.hypot(vx,vy)>8){let be=Math.atan2(vy,-vx)*180/Math.PI;be=Math.max(5,Math.min(175,Math.round(be/5)*5));o.b=be}}
   else if(drag.mode==='h1'){o.x1=+Math.max(0,Math.min(drag.s[1]-SNAP,r1(drag.s[0]+dx))).toFixed(6)}
   else if(drag.mode==='h2'){o.x2=+Math.min(L,Math.max(drag.s[0]+SNAP,r1(drag.s[1]+dx))).toFixed(6)}
   else if(o.t==='q'){const len=drag.s[1]-drag.s[0];let a=r1(drag.s[0]+dx);a=Math.max(0,Math.min(L-len,a));o.x1=+a.toFixed(6);o.x2=+(a+len).toFixed(6)}else{o.x=+Math.max(0,Math.min(L,r1(drag.s+dx))).toFixed(6)}
+  {const tr=$('trash');if(tr&&drag.mode==='move'){const r=tr.getBoundingClientRect(),m=8;drag.trash=ev.clientX>r.left-m&&ev.clientX<r.right+m&&ev.clientY>r.top-m&&ev.clientY<r.bottom+m;tr.classList.toggle('over',drag.trash)}}
   render(false);editorValues()});
- const end=()=>{if(!drag)return;const d=drag;drag=null;save();render(true);if(!d.moved)openPop(d.o.id)};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end)})();
+ const end=()=>{if(!drag)return;const d=drag;drag=null;const tr=$('trash');if(tr)tr.classList.remove('over');if(d.moved&&d.trash){if(d.o.t==='q'){d.o.x1=d.s[0];d.o.x2=d.s[1]}else d.o.x=d.s;delItem(d.o.id);return}save();render(true);if(!d.moved)openPop(d.o.id)};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end)})();
 const valOf=(o,k)=>k==='al'?+uiAng(o).al.toFixed(2):o[k];
 function popValues(){document.querySelectorAll('#pop input[data-k]').forEach(i=>{const o=findObj(+i.dataset.id);if(o&&document.activeElement!==i)i.value=valOf(o,i.dataset.k)})}
 function editorValues(){popValues();document.querySelectorAll('#supl input[data-k],#ldl input[data-k]').forEach(i=>{const o=findObj(+i.dataset.id);if(o&&document.activeElement!==i)i.value=valOf(o,i.dataset.k)})}
 
 /* ---------- Lectura con el cursor ---------- */
 let LASTR=null;
-(()=>{const sv=$('sd');sv.addEventListener('pointermove',ev=>{if(!LASTR||!LASTR.ok)return;const pt=sv.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const X=pt.matrixTransform(sv.getScreenCTM().inverse()).x;const x=ix(X);if(x<0||x>S.L){$('rd').innerHTML='&nbsp;';return}
-  const e=eff(LASTR,x,1),c=$('cur');if(c){c.setAttribute('x1',X);c.setAttribute('x2',X);c.style.display=''}
-  $('rd').innerHTML=`x = ${fx(x)} m · <span class="cN">N = ${fx(e.N)} kN</span> · <span class="cV">V = ${fx(e.V)} kN</span> · <span class="cM">Mf = ${fx(e.M)} kN·m</span>`});
- sv.addEventListener('pointerleave',()=>{const c=$('cur');if(c)c.style.display='none';$('rd').innerHTML='&nbsp;'})})();
+let LASTEXT=[];
+(()=>{const sv=$('sd');sv.addEventListener('pointermove',ev=>{if(!LASTR||!LASTR.ok)return;const pt=sv.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;const ctm=sv.getScreenCTM();let X=pt.matrixTransform(ctm.inverse()).x;let x=ix(X),snap=false;
+  {const tol=10/(ctm.a||1);let best=null;[...LASTR.P,...LASTEXT.map(e=>e.x)].forEach(p=>{const d=Math.abs(sx(p)-X);if(d<tol&&(!best||d<best.d))best={p,d}});if(best){x=best.p;X=sx(x);snap=true}else{x=Math.round(x*20)/20;X=sx(x)}}const tp=$('tipd');if(x<0||x>S.L){$('rd').innerHTML='&nbsp;';tp.style.display='none';return}
+  const e=eff(LASTR,x,1),eL=eff(LASTR,x,-1),c=$('cur');const jv=k=>snap&&x>1e-9&&x<S.L-1e-9&&Math.abs(eL[k]-e[k])>1e-6?`${fx(eL[k])} | ${fx(e[k])}`:fx(x<=1e-9?e[k]:x>=S.L-1e-9?eL[k]:e[k]);if(c){c.setAttribute('x1',X);c.setAttribute('x2',X);c.style.display=''}
+  $('rd').innerHTML=`x = ${fx(x)} m · <span class="cN">N = ${fx(e.N)} kN</span> · <span class="cV">V = ${fx(e.V)} kN</span> · <span class="cM">Mf = ${fx(e.M)} kN·m</span>`;
+  const jump=['N','V','M'].some(k=>jv(k).includes('|'));tp.innerHTML=`<b>x = ${fx(x)} m</b>${snap?' ●':''}<br><span class="cN">N = ${jv('N')} kN</span><br><span class="cV">V = ${jv('V')} kN</span><br><span class="cM">Mf = ${jv('M')} kN·m</span>${jump?'<br><small class="mut">izquierda | derecha</small>':''}`;tp.style.display='block';const w=tp.offsetWidth,h=tp.offsetHeight;let lx=ev.clientX+16,ly=ev.clientY+16;if(lx+w>innerWidth-8)lx=ev.clientX-16-w;if(ly+h>innerHeight-8)ly=ev.clientY-16-h;tp.style.left=lx+'px';tp.style.top=ly+'px'});
+ sv.addEventListener('pointerleave',()=>{const c=$('cur');if(c)c.style.display='none';$('tipd').style.display='none';$('rd').innerHTML='&nbsp;'})})();
 
 /* ---------- Render ---------- */
-function render(full){const R=analyze();LASTR=R;qLevels();loadNames();if(full)editor();drawBeam(R);
+function render(full){if($('sgn')&&!$('sgn').innerHTML)$('sgn').innerHTML=CONV;if($('sgnth')&&!$('sgnth').innerHTML)$('sgnth').innerHTML=CONV;const R=analyze();LASTR=R;qLevels();loadNames();if(full)editor();drawBeam(R);
  if(R.ok){drawFree(R);$('sfree').insertAdjacentHTML('beforeend',fixFreeX(R))}else $('sfree').innerHTML='';
- showMsgs(R);reacSteps(R);const ext=tramos(R);diagrams(R,ext);cases(R)}
+ showMsgs(R);reacSteps(R);const ext=tramos(R);LASTEXT=ext;diagrams(R,ext);cases(R)}
 render(true);
 {let rt=0,lw=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{if(innerWidth!==lw){lw=innerWidth;render(false)}},150)})}
 
