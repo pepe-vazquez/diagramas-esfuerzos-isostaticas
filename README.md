@@ -14,7 +14,9 @@ La versión actual (v.02) trabaja con **vigas rectas horizontales**. Los pórtic
   - Apoyos: móvil (también girado, con su ángulo), fijo, empotramiento, biela biarticulada inclinada y **articulación interna** (vigas Gerber). Se pueden colocar varias articulaciones.
   - Cargas: puntuales, repartidas uniformes y triangulares (creciente o decreciente), y momentos. Las cargas puntuales y repartidas pueden ser **inclinadas**: el ángulo α se mide desde la viga, de 0° a 180°, como en las bielas (90° es perpendicular a la viga), y el sentido se elige aparte.
   - Apoyos y cargas se arrastran en el dibujo, siempre dentro de la viga. Las cargas puntuales, el apoyo móvil y la biela se giran con un tirador; la reacción del apoyo móvil es perpendicular a su plano de apoyo. Las cotas se editan con un clic (y después con la rueda del ratón).
-  - Para eliminar un apoyo o una carga, se arrastra a la **papelera** de la esquina inferior izquierda del dibujo.
+  - Para eliminar un apoyo o una carga, se pulsa ✕ en su fila de la lista o la tecla Supr con el elemento seleccionado.
+  - **Deshacer y rehacer** con Ctrl+Z y Ctrl+Y (o Ctrl+Mayús+Z), o con los botones de la barra del dibujo. Cubre añadir, borrar, mover, girar y editar apoyos y cargas, cambiar cotas, cargar ejemplos y vaciar.
+  - **Vista del dibujo:** botones − y + para alejar y acercar, arrastrar el fondo para desplazar y «Encuadrar» para volver a ver toda la estructura.
   - **Propuesta aleatoria:** carga al azar uno de los ejemplos para resolverlo.
   - Las cargas se nombran solas (P₁, P₂…, q₁, q₂…, M₁…). Las repartidas que se solapan se apilan.
 - **Diagramas «a ojo»:** con los botones N, V y Mf se superponen sobre la viga, en línea fina, para ver por dónde va cada diagrama mientras se mueven las cargas.
@@ -65,7 +67,7 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 | Versión | Fecha | Novedades |
 |---|---|---|
 | v.01 | Diciembre 2026 | Primera versión publicada: vigas rectas horizontales isostáticas |
-| v.02 | Diciembre 2026 | Resolución más didáctica (equilibrio del tramo, monigote, criterio de signos), mejoras de edición (papelera, apoyo móvil girable, propuesta aleatoria) y teoría reorganizada. Detalle abajo |
+| v.02 | Diciembre 2026 | Resolución más didáctica (equilibrio del tramo, monigote, criterio de signos), mejoras de edición (apoyo móvil girable, propuesta aleatoria, deshacer y rehacer, zoom y encuadre) y teoría reorganizada. Detalle abajo |
 
 ### Novedades de la v.02
 
@@ -87,7 +89,6 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 - Valores con unidades, recuadro de lectura junto al cursor e imán en los puntos singulares (con salto: valor a la izquierda | a la derecha).
 
 **Edición**
-- Papelera para eliminar apoyos y cargas arrastrándolos.
 - Apoyo móvil girable con tirador y campo α siempre visible; reacción perpendicular al plano de apoyo.
 - Botón «Propuesta aleatoria».
 - Cargas y apoyos siempre dentro de la viga, también al escribir o al usar la rueda en las listas.
@@ -100,6 +101,12 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 - «Definición de la estructura», «Casos prácticos imprescindibles para la comprensión del tema» y «Conceptos y procedimientos básicos».
 - Conceptos reorganizados: método, apoyos, reacciones (con la figura de signos) y convenio en una fila; «Grados de libertad e isostatismo» y «Relaciones entre leyes de esfuerzos» a todo el ancho, con la tabla de cómo varían V y Mf según la carga (puntual, uniforme y triangular).
 - Puntas de flecha de los momentos centradas sobre el arco.
+
+**Actualización menor de la v.02**
+- Deshacer y rehacer (Ctrl+Z, Ctrl+Y o Ctrl+Mayús+Z, y botones).
+- Barra del dibujo en la misma línea que el título, como en la app de inercia: Deshacer, Rehacer, −, + y Encuadrar; a la derecha, los diagramas a ojo N, V y Mf. Arrastrando el fondo se desplaza la vista.
+- Elemento seleccionado más visible: halo y recuadro en el dibujo, y su fila resaltada en la lista.
+- Se retira la papelera; para borrar, ✕ en la lista o Supr.
 
 ### Cómo se llegó a la v.01
 

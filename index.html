@@ -83,7 +83,7 @@ svg .ref{fill:var(--re);stroke:none}svg .rk{stroke:var(--p);stroke-width:2;fill:
 svg text.re{fill:var(--re);stroke:var(--bg)}
 svg .dm{stroke:var(--mut);stroke-width:.9}
 svg .drag{cursor:grab}svg .drag:hover .ld,svg .drag:hover .sup{stroke:var(--p)}svg .drag:hover .ldf,svg .drag:hover text.lt{fill:var(--p)}
-svg .sel .ld,svg .sel .sup{stroke:var(--p)}svg .sel .ldf,svg .sel text.lt{fill:var(--p)}svg .sel .ld{stroke-width:2.6}
+svg .sel .ld,svg .sel .sup{stroke:var(--p)}svg .sel .ldf,svg .sel text.lt{fill:var(--p)}svg .sel .ld{stroke-width:3}svg .drag.sel{filter:drop-shadow(0 0 2.5px color-mix(in srgb,var(--p) 90%,transparent)) drop-shadow(0 0 7px color-mix(in srgb,var(--p) 55%,transparent))}svg .sel .sup{stroke-width:2.6}svg .drag.sel>rect[fill="transparent"]{fill:color-mix(in srgb,var(--p) 10%,transparent);stroke:var(--p);stroke-width:1.2;stroke-dasharray:5 4;rx:8}
 svg .drag .ld.q0{stroke:var(--q0)}svg .drag .ldf.q0,svg .drag text.q0{fill:var(--q0)}svg .drag .ld.q1{stroke:var(--q1)}svg .drag .ldf.q1,svg .drag text.q1{fill:var(--q1)}svg .drag .ld.q2{stroke:var(--q2)}svg .drag .ldf.q2,svg .drag text.q2{fill:var(--q2)}
 svg .drag:hover .ld.q0,svg .drag:hover .ld.q1,svg .drag:hover .ld.q2{stroke-width:2.6}
 svg .drag:hover text.q0,svg .sel text.q0{fill:var(--q0)}svg .drag:hover text.q1,svg .sel text.q1{fill:var(--q1)}svg .drag:hover text.q2,svg .sel text.q2{fill:var(--q2)}
@@ -99,7 +99,7 @@ svg .cota{cursor:pointer}svg .cota:hover text,svg .cota.on text{fill:var(--p);te
 .box h3{margin:0 0 8px;font-size:16px}
 .rows{display:grid;gap:8px}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px;border-radius:10px;background:var(--panel)}
-.row.sel{outline:2px solid var(--p)}
+.row.sel{outline:2.5px solid var(--p);background:color-mix(in srgb,var(--p) 13%,var(--panel));box-shadow:inset 5px 0 0 var(--p)}.row.sel .nm{color:var(--p)}
 .row .nm{font-weight:700;min-width:22px}
 .row .u{font-size:13px;color:var(--mut)}
 .row select{min-height:38px;padding:4px 8px;font-size:15px}
@@ -161,14 +161,14 @@ footer{color:var(--mut);font-size:13px}
 .hideres .rvd:not(.shown){filter:blur(10px);cursor:pointer}
 .hideres .rvd:not(.shown)::after{content:''}
 .rvnote{display:none;font-size:14px;color:var(--p);margin:6px 0 0}.hideres .rvnote{display:block}
-.svw{position:relative}#trash{position:absolute;left:6px;bottom:4px;color:var(--mut);opacity:.75;line-height:0;transition:transform .12s,color .12s}#trash.over{color:#c0392b;opacity:1;transform:scale(1.25)}
+.svw{position:relative}
 svg .mpt circle,svg .mpt path{stroke:#2f9e23;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}svg .mpt .mpb{fill:#2f9e23;fill-opacity:.25}svg .mpt .mph{fill:var(--bg)}svg .mpt .mpe{fill:#2f9e23;stroke:none}svg .mpt .mpn{stroke-width:1.3}svg .mpt .mpl{stroke-width:1.2;stroke-dasharray:2 2}svg text.mptt{fill:#2f9e23}
 .th .thw{grid-column:1/-1}@media(min-width:1100px){.th .cols4{grid-template-columns:repeat(4,minmax(0,1fr))}}.relg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:12px 32px;align-items:start}.relt{width:100%;border-collapse:collapse;font-size:14px}.relt th,.relt td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}.relt th{font-weight:700}
 #supl .row{gap:6px 5px;flex-wrap:nowrap}#supl .row select{max-width:162px;font-size:13.5px;padding:4px 2px 4px 4px}#supl .row input[type=number]{width:48px;padding:4px 4px}#supl .row .del{width:32px;min-height:32px}
 .sgnth .conv{margin-top:4px}.sgnth svg{width:84px;height:79px}.sgnth .convt{font-size:12px}
 #supl .row .ua{font-weight:700;color:var(--ink);font-size:15px;margin-left:10px}.row input[type=number]{text-align:right;-moz-appearance:textfield;appearance:textfield}.row input[type=number]::-webkit-inner-spin-button,.row input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .row .ul{font-weight:700;color:var(--ink);font-size:15px;font-style:italic}.row .ula{font-style:normal;margin-left:8px}
-</style>
+.btn:disabled{opacity:.4;cursor:default}.fhd .bbar{margin:0 auto 0 8px}.bbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:center;-webkit-user-select:none;user-select:none}.bbar button{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;font-size:14px}.bbar #bzo,.bbar #bzi{font-size:20px;min-width:36px;justify-content:center}.bbar button:hover:not(:disabled){border-color:var(--p)}.bbar button:disabled{opacity:.45;cursor:default}.bbar .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#sv.pan{cursor:grabbing}</style>
 <header class="band hd" style="padding-bottom:8px"><div class="wrap">
 <div><h1>Diagramas de esfuerzos en estructuras isostáticas planas. <span class="ver">v.02</span></h1>
 <p class="sub">Define la estructura, coloca los apoyos y las cargas y sigue la resolución paso a paso: reacciones, comprobación, leyes por tramos y diagramas de axiles, cortantes y momentos flectores.</p></div>
@@ -186,10 +186,10 @@ svg .mpt circle,svg .mpt path{stroke:#2f9e23;stroke-width:1.8;fill:none;stroke-l
 </div>
 <p class="rvnote">Los resultados están tapados. Pulsa sobre cada valor o diagrama para descubrirlo cuando ya lo hayas calculado.</p>
 <div class="grid1" style="margin-top:14px">
-<div class="fig"><div class="fhd"><h3>Viga, apoyos y cargas</h3><div class="ojo" role="group" aria-label="Diagramas a ojo sobre la viga"><span>Diagramas a ojo:</span><button type="button" data-ojo="N" class="cN" aria-pressed="false" title="Mostrar el axil en fino sobre la viga">N</button><button type="button" data-ojo="V" class="cV" aria-pressed="false" title="Mostrar el cortante en fino sobre la viga">V</button><button type="button" data-ojo="M" class="cM" aria-pressed="false" title="Mostrar el flector en fino sobre la viga">Mf</button></div></div>
-<div class="svw"><svg id="sv" viewBox="0 0 960 250" role="img" aria-label="Viga con sus apoyos, cargas y cotas"></svg><div id="trash" aria-hidden="true" title="Arrastra aquí un apoyo o una carga para eliminarlo"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></div></div>
+<div class="fig"><div class="fhd"><h3>Viga, apoyos y cargas</h3><div class="bbar" role="toolbar" aria-label="Vista y edición"><button id="undo" type="button" title="Deshacer (Ctrl+Z)"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Deshacer</span></button><button id="redo" type="button" title="Rehacer (Ctrl+Y)"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>Rehacer</span></button><button id="bzo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="bzi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="bfit" type="button" title="Ver toda la estructura">Encuadrar</button></div><div class="ojo" role="group" aria-label="Diagramas a ojo sobre la viga"><span>Diagramas a ojo:</span><button type="button" data-ojo="N" class="cN" aria-pressed="false" title="Mostrar el axil en fino sobre la viga">N</button><button type="button" data-ojo="V" class="cV" aria-pressed="false" title="Mostrar el cortante en fino sobre la viga">V</button><button type="button" data-ojo="M" class="cM" aria-pressed="false" title="Mostrar el flector en fino sobre la viga">Mf</button></div></div>
+<div class="svw"><svg id="sv" viewBox="0 0 960 250" role="img" aria-label="Viga con sus apoyos, cargas y cotas"></svg></div>
 <div id="pop" role="dialog" aria-label="Editar elemento" hidden></div>
-<p class="hint">Pulsa un apoyo o una carga para cambiarlo. Arrástralo para moverlo a lo largo de la viga (cada 0,1 m; con las flechas del teclado, 0,1 m y con Mayús, 1 m). Estira la carga repartida desde sus extremos. Pulsa una cota para cambiar su medida (o usa la rueda del ratón sobre ella). Arrastra un botón de la derecha hasta la viga para añadirlo donde lo sueltes. Supr borra lo seleccionado.</p>
+<p class="hint">Pulsa un apoyo o una carga para cambiarlo. Arrástralo para moverlo a lo largo de la viga (cada 0,1 m; con las flechas del teclado, 0,1 m y con Mayús, 1 m). Estira la carga repartida desde sus extremos. Pulsa una cota para cambiar su medida (escribiéndola o con la rueda del ratón). Arrastra un botón de la derecha hasta la viga para añadirlo donde lo sueltes. Supr borra lo seleccionado; Ctrl+Z deshace y Ctrl+Y rehace. Con − y + se aleja o se acerca la vista, arrastrando el fondo se desplaza, y «Encuadrar» vuelve a mostrar toda la estructura.</p>
 <div id="msgs"></div>
 </div>
 <div class="side">
@@ -303,7 +303,15 @@ const EX=[
 ];
 function fromEx(e){return{L:e.L,sup:e.sup.map(([t,x,b])=>({id:nid(),t,x,b:b??90})),ld:e.ld.map(o=>({id:nid(),...o}))}}
 let S;try{S=JSON.parse(localStorage.getItem(STORE));if(!S||!S.sup)throw 0;S.sup.forEach(s=>s.id=nid());S.ld.forEach(l=>l.id=nid())}catch(_){S=fromEx(EX[0])}
-const save=()=>{try{localStorage.setItem(STORE,JSON.stringify(S))}catch(_){}};
+/* historial para deshacer y rehacer: cada cambio guardado deja la estructura anterior en la pila.
+   Mientras se escribe en un mismo campo, los cambios seguidos cuentan como uno solo. */
+let HIST=[],REDO=[],HLAST=JSON.stringify(S),HT=0,HEL=null;
+const save=()=>{const j=JSON.stringify(S);if(j!==HLAST){const now=Date.now(),ae=document.activeElement,typing=ae&&ae.matches&&ae.matches('input,textarea');
+  if(!(typing&&ae===HEL&&now-HT<1500&&HIST.length)){HIST.push(HLAST);if(HIST.length>200)HIST.shift()}REDO=[];HLAST=j;HT=now;HEL=typing?ae:null;undoBtns()}
+ try{localStorage.setItem(STORE,j)}catch(_){}};
+function undoBtns(){const u=document.getElementById('undo'),r=document.getElementById('redo');if(u)u.disabled=!HIST.length;if(r)r.disabled=!REDO.length}
+function histGo(back){const A=back?HIST:REDO,B=back?REDO:HIST;if(!A.length)return;B.push(HLAST);HLAST=A.pop();S=JSON.parse(HLAST);HEL=null;HT=0;
+ if(typeof closePop==='function')closePop();SEL=null;try{localStorage.setItem(STORE,HLAST)}catch(_){}undoBtns();render(true)}
 let SEL=null;
 
 /* ---------- Geometría: puntos con letra ---------- */
@@ -476,10 +484,15 @@ const symU=(u,c)=>u.k==='b'?`${unS(u)}·${c==='x'?'cos':'sen'} ${fx(u.beta)}°`:
 function qLevels(){LV={};NLV=0;const tri=l=>(l.sh||'u')!=='u'?1:0,qs=S.ld.filter(l=>l.t==='q'&&+l.x2>+l.x1).sort((a,b)=>tri(a)-tri(b)||(b.x2-b.x1)-(a.x2-a.x1)||a.x1-b.x1);const placed=[];
  qs.forEach(q=>{const used=new Set(placed.filter(p=>+p.x1<+q.x2-1e-9&&+q.x1<+p.x2-1e-9).map(p=>LV[p.id]));let k=0;while(used.has(k))k++;LV[q.id]=k;placed.push(q);NLV=Math.max(NLV,k+1)})}
 const extraY=()=>Math.max(0,NLV-1)*(QH+6);
+/* vista del lienzo: zoom (k) y desplazamiento (dx, dy, en unidades del dibujo) sobre el encuadre de toda la estructura */
+let VIEW={k:1,dx:0,dy:0},VH=250;
+function applyView(){const sv=$('sv'),k=VIEW.k,w=W/k,h=VH/k;sv.setAttribute('viewBox',`${((W-w)/2+VIEW.dx).toFixed(2)} ${((VH-h)/2+VIEW.dy).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)}`);
+ const f=$('bfit');if(f)f.disabled=k===1&&!VIEW.dx&&!VIEW.dy}
+function zoomView(f){VIEW.k=Math.max(0.4,Math.min(6,VIEW.k*f));if(Math.abs(VIEW.k-1)<1e-6)VIEW.k=1;applyView()}
 function drawBeam(R){const sv=$('sv'),fw=$('sfree').getBoundingClientRect().width||$('sfree').parentNode.getBoundingClientRect().width,bw=sv.getBoundingClientRect().width;
  FS=bw>0&&fw>0?Math.max(1,Math.min(1.8,fw/bw)):1;sv.style.setProperty('--k',FS.toFixed(3));
  const nb=0,BH=26;// las cotas no se mueven al activar los diagramas a ojo
- const P=R.P,Y=Math.round(112+22*FS+extraY()+(pOverQ(false)?QH+6:0)),yc=Y+64+16*FS+nb*BH,H=yc+(P.length>2?24*FS:0)+22*FS;let g='';sv.setAttribute('viewBox',`0 0 ${W} ${Math.round(H)}`);
+ const P=R.P,Y=Math.round(112+22*FS+extraY()+(pOverQ(false)?QH+6:0)),yc=Y+64+16*FS+nb*BH,H=yc+(P.length>2?24*FS:0)+22*FS;let g='';VH=Math.round(H);applyView();
  g+=`<line x1="${sx(0)}" y1="${Y}" x2="${sx(S.L)}" y2="${Y}" class="beam"/>`;
  P.forEach((p,i)=>{g+=`<text x="${sx(p)}" y="${r2(Y+50+10*FS)}" text-anchor="middle" style="font-weight:700">${LET[i]||''}</text>`});
  S.sup.filter(s=>s.t!=='art').forEach(s=>{g+=`<g class="drag${SEL===s.id?' sel':''}" data-sup="${s.id}"><rect x="${sx(s.x)-26}" y="${Y-34}" width="52" height="90" fill="transparent"/>${supSVG(s.t,sx(s.x),Y,S.L,+s.b)}${ANGS(s.t)?(()=>{const b=(+s.b||90)*Math.PI/180,d=s.t==='biela'?62:56,hx=sx(s.x)-Math.cos(b)*d,hy=Y+Math.sin(b)*d;return `<circle class="hdl rot" data-h="b" data-tx="${r2(sx(s.x))}" data-ty="${Y}" cx="${r2(hx)}" cy="${r2(hy)}" r="6"><title>Arrastra para girar el apoyo: la reacción es perpendicular al plano de apoyo</title></circle>`})():''}</g>`});
@@ -832,7 +845,11 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(
  const a=e.target.closest('[data-add]');if(a){if(e.detail===0)addItem(a.dataset.add);return}
  const rv=e.target.closest('.rv,.rvd');if(rv&&document.body.classList.contains('hideres')){rv.classList.add('shown')}});
 document.addEventListener('pointerdown',e=>{const pop=$('pop');if(POP&&!pop.contains(e.target)&&!e.target.closest('#sv'))closePop()});
-document.addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;
+document.addEventListener('keydown',e=>{
+ // Ctrl+Z deshace y Ctrl+Y o Ctrl+Mayús+Z rehace; dentro de un campo de texto se deja el deshacer propio del navegador
+ if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.target.closest('input,textarea')){const k=e.key.toLowerCase();
+  if(k==='z'&&!e.shiftKey){e.preventDefault();histGo(true);return}if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();histGo(false);return}}
+ if(e.target.closest('input,select,textarea'))return;
  if(e.key==='Escape'){closePop();SEL=null;render(true);return}
  if(!SEL)return;const o=findObj(SEL);if(!o)return;
  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();delItem(SEL);return}
@@ -874,6 +891,8 @@ function cotaVal(k){const P=points();return k==='L'?+S.L:P[+k]-P[+k-1]}
  ed.addEventListener('blur',()=>close(true));
  // la rueda solo cambia la cota después de hacer clic en ella (con el cuadro de edición abierto); sin clic, la página se desplaza
  ed.addEventListener('wheel',e=>{if(K===null)return;e.preventDefault();const st=(e.shiftKey?1:SNAP)*(e.deltaY<0?1:-1),v=parseFloat(String(ed.value).replace(',','.'))||0;ed.value=+Math.max(SNAP,Math.round((v+st)*1e6)/1e6).toFixed(4)},{passive:false})})();
+$('bzi').addEventListener('click',()=>zoomView(1.25));$('bzo').addEventListener('click',()=>zoomView(1/1.25));$('bfit').addEventListener('click',()=>{VIEW={k:1,dx:0,dy:0};applyView()});
+$('undo').addEventListener('click',()=>histGo(true));$('redo').addEventListener('click',()=>histGo(false));undoBtns();
 $('clr').addEventListener('click',()=>{S={L:+S.L||4,sup:[],ld:[]};save();render(true)});
 $('exs').innerHTML+=EX.map((e,i)=>`<option value="${i}">${esc(e.n)}</option>`).join('');
 $('exs').addEventListener('change',e=>{const i=e.target.value;if(i==='')return;S=fromEx(EX[+i]);SEL=null;save();render(true);e.target.value=''});
@@ -884,18 +903,18 @@ $('hide').addEventListener('change',e=>{document.body.classList.toggle('hideres'
 (()=>{const sv=$('sv');let drag=null;
  const toP=ev=>{const pt=sv.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(sv.getScreenCTM().inverse())},toX=ev=>toP(ev).x;
  sv.addEventListener('pointerdown',ev=>{const ct=ev.target.closest('[data-cota]');if(ct){ev.preventDefault();closePop();openCota(ct.dataset.cota,ct);return}
-  const g=ev.target.closest('[data-sup],[data-ld]');if(!g){if(SEL||POP){SEL=null;closePop();render(true)}return}const id=+(g.dataset.sup||g.dataset.ld);const o=findObj(id);if(!o)return;
+  const g=ev.target.closest('[data-sup],[data-ld]');if(!g){if(SEL||POP){SEL=null;closePop();render(true)}drag={mode:'pan',cx:ev.clientX,cy:ev.clientY,v0:{...VIEW},moved:false};sv.setPointerCapture(ev.pointerId);return}const id=+(g.dataset.sup||g.dataset.ld);const o=findObj(id);if(!o)return;
   const h=ev.target.closest('.hdl');SEL=id;closePop();
   drag={o,mode:h?'h'+h.dataset.h:'move',tip:h&&h.dataset.tx?[+h.dataset.tx,+h.dataset.ty]:null,x0:ix(toX(ev)),cx:ev.clientX,cy:ev.clientY,moved:false,s:o.t==='q'?[+o.x1,+o.x2]:+o.x};sv.setPointerCapture(ev.pointerId);ev.preventDefault();render(true)});
- sv.addEventListener('pointermove',ev=>{if(!drag)return;if(!drag.moved&&Math.hypot(ev.clientX-drag.cx,ev.clientY-drag.cy)<4)return;drag.moved=true;const L=+S.L,dx=ix(toX(ev))-drag.x0,o=drag.o;
+ sv.addEventListener('pointermove',ev=>{if(!drag)return;if(!drag.moved&&Math.hypot(ev.clientX-drag.cx,ev.clientY-drag.cy)<4)return;drag.moved=true;
+  if(drag.mode==='pan'){const u=W/VIEW.k/(sv.getBoundingClientRect().width||1);VIEW.dx=drag.v0.dx-(ev.clientX-drag.cx)*u;VIEW.dy=drag.v0.dy-(ev.clientY-drag.cy)*u;sv.classList.add('pan');applyView();return}const L=+S.L,dx=ix(toX(ev))-drag.x0,o=drag.o;
   if(drag.mode==='hr'){const p=toP(ev),vx=p.x-drag.tip[0],vy=p.y-drag.tip[1];if(Math.hypot(vx,vy)>8){const fx_=-vx,fy_=vy;const be=Math.round(Math.atan2(Math.abs(fx_),Math.abs(fy_))*180/Math.PI/5)*5;{const sS=fy_<0?'d':'u',aV=fx_<0?-be:be;setAng(o,sS,sS==='d'?90+aV:90-aV)}}}
   else if(drag.mode==='hb'){const p=toP(ev),vx=p.x-drag.tip[0],vy=p.y-drag.tip[1];if(Math.hypot(vx,vy)>8){let be=Math.atan2(vy,-vx)*180/Math.PI;be=Math.max(5,Math.min(175,Math.round(be/5)*5));o.b=be}}
   else if(drag.mode==='h1'){o.x1=+Math.max(0,Math.min(drag.s[1]-SNAP,r1(drag.s[0]+dx))).toFixed(6)}
   else if(drag.mode==='h2'){o.x2=+Math.min(L,Math.max(drag.s[0]+SNAP,r1(drag.s[1]+dx))).toFixed(6)}
   else if(o.t==='q'){const len=drag.s[1]-drag.s[0];let a=r1(drag.s[0]+dx);a=Math.max(0,Math.min(L-len,a));o.x1=+a.toFixed(6);o.x2=+(a+len).toFixed(6)}else{o.x=+Math.max(0,Math.min(L,r1(drag.s+dx))).toFixed(6)}
-  {const tr=$('trash');if(tr&&drag.mode==='move'){const r=tr.getBoundingClientRect(),m=8;drag.trash=ev.clientX>r.left-m&&ev.clientX<r.right+m&&ev.clientY>r.top-m&&ev.clientY<r.bottom+m;tr.classList.toggle('over',drag.trash)}}
   render(false);editorValues()});
- const end=()=>{if(!drag)return;const d=drag;drag=null;const tr=$('trash');if(tr)tr.classList.remove('over');if(d.moved&&d.trash){if(d.o.t==='q'){d.o.x1=d.s[0];d.o.x2=d.s[1]}else d.o.x=d.s;delItem(d.o.id);return}save();render(true);if(!d.moved)openPop(d.o.id)};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end)})();
+ const end=()=>{if(!drag)return;const d=drag;drag=null;if(d.mode==='pan'){sv.classList.remove('pan');return}save();render(true);if(!d.moved)openPop(d.o.id)};sv.addEventListener('pointerup',end);sv.addEventListener('pointercancel',end)})();
 const valOf=(o,k)=>k==='al'?+uiAng(o).al.toFixed(2):o[k];
 function popValues(){document.querySelectorAll('#pop input[data-k]').forEach(i=>{const o=findObj(+i.dataset.id);if(o&&document.activeElement!==i)i.value=valOf(o,i.dataset.k)})}
 function editorValues(){popValues();document.querySelectorAll('#supl input[data-k],#ldl input[data-k]').forEach(i=>{const o=findObj(+i.dataset.id);if(o&&document.activeElement!==i)i.value=valOf(o,i.dataset.k)})}
