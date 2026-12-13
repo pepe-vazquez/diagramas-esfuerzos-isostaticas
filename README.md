@@ -6,7 +6,7 @@ Aplicación web interactiva para calcular y dibujar las reacciones, las leyes de
 
 La aplicación es un único archivo, `index.html`. No necesita instalación ni conexión a ningún servidor propio y funciona en cualquier navegador actual, en ordenador, tableta o móvil.
 
-La versión actual (v.03) trabaja con **vigas rectas horizontales e inclinadas** (subiendo o bajando hacia la derecha). Los pórticos se añadirán en versiones posteriores (ver «Líneas futuras»). Unidades: kN, m y kN·m.
+La versión actual (v.03.2) trabaja con **vigas rectas horizontales e inclinadas** (subiendo o bajando hacia la derecha). Los pórticos se añadirán en versiones posteriores (ver «Líneas futuras»). Unidades: kN, m y kN·m.
 
 ## Qué permite hacer
 
@@ -71,6 +71,14 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 | v.02 | Diciembre 2026 | Resolución más didáctica (equilibrio del tramo, monigote, criterio de signos), mejoras de edición (apoyo móvil girable, propuesta aleatoria, deshacer y rehacer, zoom y encuadre) y teoría reorganizada. Detalle abajo |
 | v.03 | Diciembre 2026 | Vigas inclinadas: geometría por nodos, cargas y vínculos en ejes globales o locales, reacciones con fuerza × brazo y resultantes, leyes en s y s', proyecciones sobre la barra y diagramas sobre la barra inclinada. Detalle abajo |
 | v.03.1 | Diciembre 2026 | Corrección para iPhone/iPad (textos y cotas desplazados en los esquemas inclinados) y revisión de visualización en móvil, tableta y escritorio. Detalle abajo |
+| v.03.2 | Diciembre 2026 | ΣM con las reacciones perpendiculares a la barra por su brazo medido sobre la barra (R·s), sin descomponer, y textos explicativos más claros. Detalle abajo |
+
+### Novedades de la v.03.2
+
+- En ΣM, una reacción perpendicular a la barra (por ejemplo, la de un apoyo móvil girado perpendicular a una viga inclinada) se multiplica directamente por su brazo, que es la distancia medida a lo largo de la barra (R·s). Ya no se descompone en componentes horizontal y vertical. El esquema acota esa distancia sobre la barra y la comprobación la usa igual.
+- Una reacción paralela a la barra pasa por el punto de momentos y no genera momento. Las reacciones con otra dirección se siguen descomponiendo en horizontal y vertical.
+- Textos más claros: «Las fuerzas que pasan por el punto C no generan momento» y, en el análisis por tramos de la viga inclinada, «las componentes paralelas a la barra generan esfuerzo axil (N), y las perpendiculares, cortante (V) y flector (Mf)».
+- Más separación entre las cotas de brazo apiladas en los esquemas de ΣM.
 
 ### Novedades de la v.03.1
 
