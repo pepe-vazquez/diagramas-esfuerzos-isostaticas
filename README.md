@@ -70,6 +70,14 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 | v.01 | Diciembre 2026 | Primera versión publicada: vigas rectas horizontales isostáticas |
 | v.02 | Diciembre 2026 | Resolución más didáctica (equilibrio del tramo, monigote, criterio de signos), mejoras de edición (apoyo móvil girable, propuesta aleatoria, deshacer y rehacer, zoom y encuadre) y teoría reorganizada. Detalle abajo |
 | v.03 | Diciembre 2026 | Vigas inclinadas: geometría por nodos, cargas y vínculos en ejes globales o locales, reacciones con fuerza × brazo y resultantes, leyes en s y s', proyecciones sobre la barra y diagramas sobre la barra inclinada. Detalle abajo |
+| v.03.1 | Diciembre 2026 | Corrección para iPhone/iPad (textos y cotas desplazados en los esquemas inclinados) y revisión de visualización en móvil, tableta y escritorio. Detalle abajo |
+
+### Novedades de la v.03.1
+
+- En iPhone y iPad (Safari y Chrome usan el mismo motor), los textos y cotas de los esquemas de la viga inclinada y de los diagramas salían desplazados. Ahora se colocan con un método que todos los navegadores interpretan igual.
+- Esquemas que no recortan rótulos (resultantes, reacciones) y rótulos de cargas, valores de diagramas y ángulo θ que ya no se pisan.
+- En móvil: tablas de valores con desplazamiento horizontal, esquema de cada tramo a todo el ancho y recuadro de semejanza en vertical.
+- Revisado simulando iPhone SE, iPhone 14 Pro Max (vertical y apaisado), Pixel 7 (vertical y apaisado), iPad Mini, Windows (1366×768 y 1920×1080) y macOS Retina, en claro y oscuro.
 
 ### Novedades de la v.03
 
