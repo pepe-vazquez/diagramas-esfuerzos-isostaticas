@@ -36,7 +36,7 @@ La versión actual (v.04) trabaja con **vigas rectas horizontales e inclinadas**
 - **Vigas inclinadas** (desde la v.03): ver «Novedades de la v.03».
 - **Vigas quebradas, pórticos y estructuras de barras** (desde la v.04): ver «Novedades de la v.04».
 - **31 ejemplos** para cargar, entre ellos biapoyadas, voladizos, vigas con voladizos, bielas, vigas Gerber, cargas triangulares, cargas inclinadas, vigas inclinadas (también bajando hacia la derecha), vigas quebradas, un arco triarticulado y una escalera.
-- **Problemas de examen:** grupo de ejemplos con problemas de examen resueltos en clase. Al cargarlos aparece el enunciado y la solución, para comparar.
+- **Problemas de examen:** grupo de ejemplos con problemas de examen. Al cargarlos aparece lo que se pide en el problema.
 - **Casos prácticos imprescindibles para la comprensión del tema:** biapoyada y voladizo con carga puntual y con carga repartida.
 - **Conceptos y procedimientos básicos:** método de resolución, apoyos y grado de vínculo, reacciones, convenio de signos, grados de libertad e isostatismo, y relaciones entre leyes de esfuerzos (ley de carga, ley de flectores y forma de V y Mf según el tipo de carga).
 - **Modo claro y oscuro.** La viga en curso se guarda en el navegador.
@@ -91,6 +91,7 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 - En los esquemas, las reacciones aún desconocidas van en rojo, y las ya calculadas, en azul con su valor, como en las vigas rectas.
 - Leyes de N, V y Mf por barra y tramo, cortando por la parte con menos fuerzas. El esquema de cada tramo dibuja todas las barras y fuerzas de ese lado, con resultantes, brazos y la sección con el monigote.
 - Diagramas de N, V y Mf sobre cada barra, y diagramas «a ojo» superpuestos en el dibujo.
+- **Barras que no trabajan:** una barra recta, articulada en sus dos extremos, sin cargas a lo largo de ella y con axil nulo se marca con dos pequeños trazos inclinados, en el dibujo y en el diagrama de axiles.
 - Lectura de valores en los diagramas: al pasar el cursor, se imanta a la barra más cercana (y a sus extremos y puntos con carga), marca la sección en los tres diagramas y un recuadro da la barra, la distancia s desde su origen y N, V y Mf. Funciona también con el zoom.
 - **Vista de los diagramas** (en toda la aplicación, también en vigas rectas e inclinadas): botones − y + o la rueda del ratón para alejar y acercar (con el zoom, se arrastra para desplazar), «Encuadrar» para ver todos los diagramas en la pantalla (y volver a ellos) y «Ajustar al ancho» para verlos al ancho máximo de la ventana. Estos botones quedan siempre a la vista mientras se recorren los diagramas.
 - Avisos: estructura hiperestática o mecanismo, barras que se cruzan sin nudo, barras superpuestas, momento puntual en una articulación y repartida global paralela a su barra (sin efecto).
@@ -98,8 +99,8 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 - Nuevo apartado de teoría «Equilibrio de la rebanada», con un esquema de los esfuerzos positivos en las dos caras y cómo se aplica al recorrer un tramo de izquierda a derecha o de derecha a izquierda.
 
 **Ejemplos y comprobaciones**
-- Ejemplos de vigas quebradas, arco triarticulado y escalera, y el grupo **Problemas de examen**, con el enunciado y la solución del cuaderno de clase en un recuadro. El recuadro desaparece si se cambia la estructura.
-- Verificado con unas 1.500 estructuras aleatorias por dos métodos de cálculo independientes (equilibrio global, de cada barra y de cada nudo; relación dMf/ds = −V; flector nulo en las articulaciones) y con los problemas de examen.
+- Ejemplos de vigas quebradas, arco triarticulado y escalera, y el grupo **Problemas de examen**, con lo que se pide en cada problema en un recuadro. El recuadro desaparece si se cambia la estructura.
+- Verificado con unas 1.500 estructuras aleatorias por dos métodos de cálculo independientes (equilibrio global, de cada barra y de cada nudo; relación dMf/ds = −V; flector nulo en las articulaciones) y con problemas de examen.
 
 ### Novedades de la v.03.2
 
