@@ -1,12 +1,12 @@
 # Diagramas de esfuerzos en estructuras isostáticas planas
 
-Aplicación web interactiva para calcular y dibujar las reacciones, las leyes de esfuerzos y los diagramas de axiles (N), cortantes (V) y momentos flectores (Mf) de estructuras isostáticas planas. Muestra la resolución paso a paso, para que el estudiantado pueda comprobar un ejercicio resuelto a mano. Se ha preparado como herramienta de aprendizaje para la materia **Fundamentos Físicos para la Arquitectura 1** de la Escuela Técnica Superior de Arquitectura de A Coruña (Universidade da Coruña).
+Aplicación web interactiva para calcular y dibujar las reacciones, las leyes de esfuerzos y los diagramas de axiles (N), cortantes (V) y momentos flectores (Mf) de estructuras isostáticas planas: vigas, vigas quebradas, pórticos y estructuras de barras. Muestra la resolución paso a paso, para que el estudiantado pueda comprobar un ejercicio resuelto a mano. Se ha preparado como herramienta de aprendizaje para la materia **Fundamentos Físicos para la Arquitectura 1** de la Escuela Técnica Superior de Arquitectura de A Coruña (Universidade da Coruña).
 
 **Abrir la aplicación:** https://pepe-vazquez.github.io/diagramas-esfuerzos-isostaticas/
 
 La aplicación es un único archivo, `index.html`. No necesita instalación ni conexión a ningún servidor propio y funciona en cualquier navegador actual, en ordenador, tableta o móvil.
 
-La versión actual (v.03.2) trabaja con **vigas rectas horizontales e inclinadas** (subiendo o bajando hacia la derecha). Los pórticos se añadirán en versiones posteriores (ver «Líneas futuras»). Unidades: kN, m y kN·m.
+La versión actual (v.04) trabaja con **vigas rectas horizontales e inclinadas**, **vigas quebradas**, **pórticos** y **estructuras de barras** (ramificadas, con contornos cerrados, articulaciones completas o parciales y bielas), siempre que sean isostáticas y de barras rectas. Unidades: kN, m y kN·m.
 
 ## Qué permite hacer
 
@@ -34,7 +34,9 @@ La versión actual (v.03.2) trabaja con **vigas rectas horizontales e inclinadas
   - En los tramos con carga repartida, la tabla incluye los puntos ¼, ½ y ¾ y el punto con V = 0, donde el flector es máximo o mínimo.
 - **Diagramas de N, V y Mf**, con un esquema de la viga y sus cargas encima, alineado en x, y los valores (con unidades) en los puntos singulares y los extremos. Al pasar el cursor, un recuadro junto a él da los esfuerzos en cada sección; el cursor se imanta a los puntos singulares.
 - **Vigas inclinadas** (desde la v.03): ver «Novedades de la v.03».
-- **24 ejemplos** para cargar, entre ellos biapoyadas, voladizos, vigas con voladizos, bielas, vigas Gerber, cargas triangulares, cargas inclinadas y vigas inclinadas (también bajando hacia la derecha).
+- **Vigas quebradas, pórticos y estructuras de barras** (desde la v.04): ver «Novedades de la v.04».
+- **31 ejemplos** para cargar, entre ellos biapoyadas, voladizos, vigas con voladizos, bielas, vigas Gerber, cargas triangulares, cargas inclinadas, vigas inclinadas (también bajando hacia la derecha), vigas quebradas, un arco triarticulado y una escalera.
+- **Problemas de examen:** grupo de ejemplos con problemas de examen resueltos en clase. Al cargarlos aparece el enunciado y la solución, para comparar.
 - **Casos prácticos imprescindibles para la comprensión del tema:** biapoyada y voladizo con carga puntual y con carga repartida.
 - **Conceptos y procedimientos básicos:** método de resolución, apoyos y grado de vínculo, reacciones, convenio de signos, grados de libertad e isostatismo, y relaciones entre leyes de esfuerzos (ley de carga, ley de flectores y forma de V y Mf según el tipo de carga).
 - **Modo claro y oscuro.** La viga en curso se guarda en el navegador.
@@ -72,6 +74,28 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 | v.03 | Diciembre 2026 | Vigas inclinadas: geometría por nodos, cargas y vínculos en ejes globales o locales, reacciones con fuerza × brazo y resultantes, leyes en s y s', proyecciones sobre la barra y diagramas sobre la barra inclinada. Detalle abajo |
 | v.03.1 | Diciembre 2026 | Corrección para iPhone/iPad (textos y cotas desplazados en los esquemas inclinados) y revisión de visualización en móvil, tableta y escritorio. Detalle abajo |
 | v.03.2 | Diciembre 2026 | ΣM con las reacciones perpendiculares a la barra por su brazo medido sobre la barra (R·s), sin descomponer, y textos explicativos más claros. Detalle abajo |
+| v.04 | Diciembre 2026 | Vigas quebradas, pórticos y estructuras de barras: dibujo por nudos y barras, articulaciones completas y parciales, reacciones, leyes por barra y diagramas sobre cada barra; avisos de estructuras mal definidas; problemas de examen. Detalle abajo |
+
+### Novedades de la v.04
+
+**Geometría y edición**
+- Vigas quebradas, pórticos y estructuras de barras: se dibujan por nudos y barras. Se pueden añadir barras desde cualquier nudo, terminar una barra en un nudo existente y formar contornos cerrados.
+- Cada nudo puede ser rígido o articulado, y también **articulado solo para algunas de sus barras**. Doble clic sobre una barra cerca de un nudo articula ese extremo; otro doble clic lo vuelve rígido. Una barra articulada en sus dos extremos y sin cargas trabaja como biela.
+- Ventana flotante para cada nudo, vínculo, carga y barra: coordenadas globales o locales, longitud y ángulo de la barra, distancias a los puntos vecinos y candados para fijar nudos, vínculos y cotas.
+- Cotas globales y a lo largo de cada barra, editables con un clic. El ángulo de las barras inclinadas se dibuja junto a su nudo más bajo.
+- Cargas en ejes globales (repartidas por metro de proyección) o locales de cada barra. Las repartidas pueden recorrer varias barras. La altura de su banda depende de su valor.
+- Listas de nudos y cargas en el orden en que se recorre la estructura, con iconos.
+
+**Cálculo y resolución**
+- Reacciones con fuerza × distancia mínima, resultantes de las repartidas y brazos acotados. En cada ecuación de articulación solo se dibuja el trozo usado, con el monigote verde en el punto de momentos.
+- Leyes de N, V y Mf por barra y tramo, cortando por la parte con menos fuerzas. El esquema de cada tramo dibuja todas las barras y fuerzas de ese lado, con resultantes, brazos y la sección con el monigote.
+- Diagramas de N, V y Mf sobre cada barra, y diagramas «a ojo» superpuestos en el dibujo.
+- Avisos: estructura hiperestática o mecanismo, barras que se cruzan sin nudo, barras superpuestas, momento puntual en una articulación y repartida global paralela a su barra (sin efecto).
+- Nuevo apartado de teoría «Qué resuelve esta aplicación y sus límites».
+
+**Ejemplos y comprobaciones**
+- Ejemplos de vigas quebradas, arco triarticulado y escalera, y el grupo **Problemas de examen**, con el enunciado y la solución del cuaderno de clase en un recuadro. El recuadro desaparece si se cambia la estructura.
+- Verificado con unas 1.500 estructuras aleatorias por dos métodos de cálculo independientes (equilibrio global, de cada barra y de cada nudo; relación dMf/ds = −V; flector nulo en las articulaciones) y con los problemas de examen.
 
 ### Novedades de la v.03.2
 
@@ -174,7 +198,8 @@ La v.01 recoge unas treinta iteraciones de trabajo, hechas a partir de las prueb
 
 ## Líneas futuras
 
-- **Pórticos y vigas quebradas:** lienzo con cuadrícula como en la aplicación de inercia, con nudos y barras, apoyos y articulaciones en cualquier nudo, ejes locales de cada barra y cargas referidas a la barra (perpendiculares, con un ángulo o proyectadas).
+- **Barras curvas y arcos.**
+- **Más problemas de examen** en el grupo de ejemplos.
 - **Cargas trapezoidales.**
 - **PDF del ejercicio** con el enunciado y la resolución, como en la aplicación de inercia.
 - **Idiomas:** gallego e inglés.
