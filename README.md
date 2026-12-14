@@ -32,7 +32,7 @@ La versión actual (v.04) trabaja con **vigas rectas horizontales e inclinadas**
   - Cada tramo se resuelve por el lado que tiene menos fuerzas. Si es el derecho, la variable x′ se mide desde el extremo derecho y entonces dMf/dx′ = V.
   - Cada tramo muestra su intervalo, un esquema del tramo (con la sección, N, V y Mf en su sentido positivo al otro lado del corte, el monigote sobre la sección, la cota x, el intervalo y la resultante de cada repartida en su color), el equilibrio del tramo (ΣFx = 0, ΣFy = 0 y ΣM en la sección = 0), las leyes despejadas en forma simbólica y numérica, y una tabla de valores.
   - En los tramos con carga repartida, la tabla incluye los puntos ¼, ½ y ¾ y el punto con V = 0, donde el flector es máximo o mínimo.
-- **Diagramas de N, V y Mf**, con un esquema de la viga y sus cargas encima, alineado en x, y los valores (con unidades) en los puntos singulares y los extremos. Al pasar el cursor, un recuadro junto a él da los esfuerzos en cada sección; el cursor se imanta a los puntos singulares.
+- **Diagramas de N, V y Mf**, con un esquema de la viga y sus cargas encima, alineado en x, y los valores (con unidades) en los puntos singulares y los extremos. Al pasar el cursor, un recuadro junto a él da los esfuerzos en cada sección; el cursor se imanta a los puntos singulares. Botones −, +, «Encuadrar» y «Ajustar al ancho» para la vista de los diagramas.
 - **Vigas inclinadas** (desde la v.03): ver «Novedades de la v.03».
 - **Vigas quebradas, pórticos y estructuras de barras** (desde la v.04): ver «Novedades de la v.04».
 - **31 ejemplos** para cargar, entre ellos biapoyadas, voladizos, vigas con voladizos, bielas, vigas Gerber, cargas triangulares, cargas inclinadas, vigas inclinadas (también bajando hacia la derecha), vigas quebradas, un arco triarticulado y una escalera.
@@ -87,11 +87,15 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 - Listas de nudos y cargas en el orden en que se recorre la estructura, con iconos.
 
 **Cálculo y resolución**
-- Reacciones con fuerza × distancia mínima, resultantes de las repartidas y brazos acotados. En cada ecuación de articulación solo se dibuja el trozo usado, con el monigote verde en el punto de momentos.
+- Reacciones con fuerza × distancia mínima, resultantes de las repartidas y brazos acotados. En cada ecuación de articulación solo se dibuja el trozo usado. El monigote verde se coloca perpendicular a la barra en el punto de momentos y, en un extremo, mira hacia el interior de la barra.
+- En los esquemas, las reacciones aún desconocidas van en rojo, y las ya calculadas, en azul con su valor, como en las vigas rectas.
 - Leyes de N, V y Mf por barra y tramo, cortando por la parte con menos fuerzas. El esquema de cada tramo dibuja todas las barras y fuerzas de ese lado, con resultantes, brazos y la sección con el monigote.
 - Diagramas de N, V y Mf sobre cada barra, y diagramas «a ojo» superpuestos en el dibujo.
+- Lectura de valores en los diagramas: al pasar el cursor, se imanta a la barra más cercana (y a sus extremos y puntos con carga), marca la sección en los tres diagramas y un recuadro da la barra, la distancia s desde su origen y N, V y Mf. Funciona también con el zoom.
+- **Vista de los diagramas** (en toda la aplicación, también en vigas rectas e inclinadas): botones − y + o la rueda del ratón para alejar y acercar (con el zoom, se arrastra para desplazar), «Encuadrar» para ver todos los diagramas en la pantalla (y volver a ellos) y «Ajustar al ancho» para verlos al ancho máximo de la ventana. Estos botones quedan siempre a la vista mientras se recorren los diagramas.
 - Avisos: estructura hiperestática o mecanismo, barras que se cruzan sin nudo, barras superpuestas, momento puntual en una articulación y repartida global paralela a su barra (sin efecto).
 - Nuevo apartado de teoría «Qué resuelve esta aplicación y sus límites».
+- Nuevo apartado de teoría «Equilibrio de la rebanada», con un esquema de los esfuerzos positivos en las dos caras y cómo se aplica al recorrer un tramo de izquierda a derecha o de derecha a izquierda.
 
 **Ejemplos y comprobaciones**
 - Ejemplos de vigas quebradas, arco triarticulado y escalera, y el grupo **Problemas de examen**, con el enunciado y la solución del cuaderno de clase en un recuadro. El recuadro desaparece si se cambia la estructura.
@@ -198,7 +202,6 @@ La v.01 recoge unas treinta iteraciones de trabajo, hechas a partir de las prueb
 
 ## Líneas futuras
 
-- **Barras curvas y arcos.**
 - **Más problemas de examen** en el grupo de ejemplos.
 - **Cargas trapezoidales.**
 - **PDF del ejercicio** con el enunciado y la resolución, como en la aplicación de inercia.
