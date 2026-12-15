@@ -6,7 +6,7 @@ Aplicación web interactiva para calcular y dibujar las reacciones, las leyes de
 
 La aplicación es un único archivo, `index.html`. No necesita instalación ni conexión a ningún servidor propio y funciona en cualquier navegador actual, en ordenador, tableta o móvil.
 
-La versión actual (v.04) trabaja con **vigas rectas horizontales e inclinadas**, **vigas quebradas**, **pórticos** y **estructuras de barras** (ramificadas, con contornos cerrados, articulaciones completas o parciales y bielas), siempre que sean isostáticas y de barras rectas. Unidades: kN, m y kN·m.
+La versión actual (v.05) trabaja con **vigas rectas horizontales e inclinadas**, **vigas quebradas**, **pórticos** y **estructuras de barras** (ramificadas, con contornos cerrados, articulaciones completas o parciales y bielas), siempre que sean isostáticas y de barras rectas. Unidades: kN, m y kN·m.
 
 ## Qué permite hacer
 
@@ -35,7 +35,8 @@ La versión actual (v.04) trabaja con **vigas rectas horizontales e inclinadas**
 - **Diagramas de N, V y Mf**, con un esquema de la viga y sus cargas encima, alineado en x, y los valores (con unidades) en los puntos singulares y los extremos. Al pasar el cursor, un recuadro junto a él da los esfuerzos en cada sección; el cursor se imanta a los puntos singulares. Botones −, +, «Encuadrar» y «Ajustar al ancho» para la vista de los diagramas.
 - **Vigas inclinadas** (desde la v.03): ver «Novedades de la v.03».
 - **Vigas quebradas, pórticos y estructuras de barras** (desde la v.04): ver «Novedades de la v.04».
-- **31 ejemplos** para cargar, entre ellos biapoyadas, voladizos, vigas con voladizos, bielas, vigas Gerber, cargas triangulares, cargas inclinadas, vigas inclinadas (también bajando hacia la derecha), vigas quebradas, un arco triarticulado y una escalera.
+- **Exámenes históricos, deslizaderas y vínculo genérico** (desde la v.05): ver «Novedades de la v.05».
+- **52 ejemplos** para cargar, en un menú por familias (vigas, vigas quebradas, pórticos, estructuras compuestas y exámenes) con un esquema pequeño de cada estructura, entre ellos biapoyadas, voladizos, vigas con voladizos, bielas, vigas Gerber, cargas triangulares, cargas inclinadas, vigas inclinadas (también bajando hacia la derecha), vigas quebradas, un arco triarticulado y una escalera.
 - **Problemas de examen:** grupo de ejemplos con problemas de examen. Al cargarlos aparece lo que se pide en el problema.
 - **Casos prácticos imprescindibles para la comprensión del tema:** biapoyada y voladizo con carga puntual y con carga repartida.
 - **Conceptos y procedimientos básicos:** método de resolución, apoyos y grado de vínculo, reacciones, convenio de signos, grados de libertad e isostatismo, y relaciones entre leyes de esfuerzos (ley de carga, ley de flectores y forma de V y Mf según el tipo de carga).
@@ -75,6 +76,18 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 | v.03.1 | Diciembre 2026 | Corrección para iPhone/iPad (textos y cotas desplazados en los esquemas inclinados) y revisión de visualización en móvil, tableta y escritorio. Detalle abajo |
 | v.03.2 | Diciembre 2026 | ΣM con las reacciones perpendiculares a la barra por su brazo medido sobre la barra (R·s), sin descomponer, y textos explicativos más claros. Detalle abajo |
 | v.04 | Diciembre 2026 | Vigas quebradas, pórticos y estructuras de barras: dibujo por nudos y barras, articulaciones completas y parciales, reacciones, leyes por barra y diagramas sobre cada barra; avisos de estructuras mal definidas; problemas de examen. Detalle abajo |
+| v.05 | Diciembre 2026 | Exámenes históricos resueltos, menú de ejemplos por familias con esquemas, deslizadera entre barras (con o sin giro), vínculo genérico configurable, barras alineadas y botones para ver u ocultar cargas y cotas. Detalle abajo |
+
+### Novedades de la v.05
+
+- **Exámenes históricos:** 19 problemas de examen (de 1984 a 2024) comprobados y resueltos, ordenados por tipo (vigas quebradas, pórticos y estructuras compuestas) y por año. Al cargarlos aparece lo que se pide.
+- **Menú de ejemplos por familias:** al pulsar «Cargar un ejemplo…» aparecen las familias (vigas, vigas quebradas, pórticos, estructuras compuestas y exámenes) y, a su derecha, los ejemplos de cada una con un esquema pequeño de la estructura. En el móvil se navega por niveles.
+- **Deslizadera entre barras:** en la ventana del nudo, la unión puede ser «Deslizadera». Una barra desliza a lo largo de otra, que hace de guía recta: solo se transmite la fuerza perpendicular a la guía, y también el momento si la deslizadera no deja girar. Se dibuja con dos trazos paralelos a la guía y, si gira, una articulación. Doble clic sobre la barra que llega, cerca del nudo, permite o impide el giro. Solo puede deslizar una barra si las otras están en línea.
+- **Barras alineadas:** un nudo puede quedarse en la recta que une los extremos de dos de sus barras; al mover esos extremos, las barras siguen en línea.
+- **Unión del nudo en una sola fila:** Rígida, Articulada, un botón por barra para articular solo esa barra, y Deslizadera.
+- **Vínculo genérico:** apoyo con el suelo en ejes globales o locales en el que se activa por separado la restricción en x′, en y′ y del giro.
+- **Ver cargas y cotas:** junto a «Encuadrar», dos botones muestran u ocultan las cargas y las cotas del dibujo.
+- Los nudos rígidos interiores se dibujan en gris suave.
 
 ### Novedades de la v.04
 
