@@ -161,6 +161,8 @@ svg .cota{cursor:pointer}svg .cota:hover text,svg .cota.on text{fill:var(--p);te
 .ojo .cN{color:var(--cN)}.ojo .cV{color:var(--cV)}.ojo .cM{color:var(--cM)}
 .step.sk2{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:8px 22px;align-items:center}.step.sk2>div{align-self:center}.step svg.sk{width:100%;height:auto;display:block;align-self:center;justify-self:center}.step.sk2.big{grid-template-columns:minmax(0,1fr) minmax(320px,620px)}@media (max-width:860px){.step.sk2{grid-template-columns:1fr}}svg .iN{stroke:var(--cN);stroke-width:2;fill:none}svg .iNf{fill:var(--cN)}svg .iV{stroke:var(--cV);stroke-width:2;fill:none}svg .iVf{fill:var(--cV)}svg .iM{stroke:var(--cM);stroke-width:2;fill:none}svg .iMf{fill:var(--cM)}svg .iNt{fill:var(--cN)}svg .iVt{fill:var(--cV)}svg .iMt{fill:var(--cM)}svg text.mut{fill:var(--mut)}.trsk{max-width:520px;margin:4px 0 8px}.trsk svg.sk{width:100%;height:auto;display:block}.trsk .hint{margin:2px 0 0}
 .step p{margin:4px 0;color:var(--mut)}
+#trcf{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:31;max-width:min(560px,92%);background:var(--card,#fff);border:1px solid var(--p,#6a4fc9);border-left:5px solid var(--p,#6a4fc9);border-radius:8px;padding:8px 12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;flex-wrap:wrap;gap:8px;align-items:center}#trcf .btn{min-height:32px;padding:0 14px}#verzb[hidden]{display:none}
+svg .trax{stroke:var(--mut);stroke-width:1;stroke-dasharray:2 3}svg .traxl{font-size:13px;font-style:italic;fill:var(--mut)}svg .trarc{fill:none;stroke:var(--mut);stroke-width:1.2}svg .trarl{font-size:10.5px;fill:var(--mut)}svg .trleg{stroke-width:1;stroke-dasharray:2 2;opacity:.75}svg .trlegl{font-size:10.5px}.trfig{display:grid;grid-template-columns:1.35fr 1fr;gap:6px;align-items:center}.trfig>p{grid-column:1/-1}.trcut{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.trcut .btn.on{background:var(--cN);color:#fff;border-color:var(--cN)}.trt{border-collapse:collapse;margin-top:6px}.trt th,.trt td{padding:3px 14px;border-bottom:1px solid var(--line);text-align:left}.trt td.m{font-family:'IBM Plex Mono',monospace;text-align:right}.step .warn{color:#c0392b}
 #reac .step{padding:8px 14px}#reac .step h3{margin:0 0 3px}#reac .step p{margin:2px 0}#reac .eq{padding:4px 12px;margin:4px 0;line-height:1.6}#reac .step.sk2{gap:4px 22px}#reac .step.sk2 svg.sk.skt{max-height:330px}
 .eq{font-family:'IBM Plex Mono',monospace;font-size:14.5px;background:var(--panel);border-radius:8px;padding:8px 12px;margin:6px 0;overflow-x:auto;line-height:1.75;white-space:nowrap}
 .eq .r{color:var(--re);font-weight:500}
@@ -169,7 +171,7 @@ svg .cota{cursor:pointer}svg .cota:hover text,svg .cota.on text{fill:var(--p);te
 .tr h3{margin:0 0 4px;font-size:16px}.tr h3 small{font-weight:400;color:var(--mut);font-family:'IBM Plex Mono',monospace;font-size:14px;margin-left:8px}
 .tr .hint{font-size:14px;color:var(--mut);margin:2px 0 6px}
 .trs{display:grid;gap:12px}
-.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:'h h' 's e' 'x x' 't t';gap:6px 22px;align-items:start}.trh{grid-area:h}.trh .hint{margin:0}.tr .trsk{grid-area:s;max-width:none;align-self:start;margin-top:0}.trsk{position:relative;padding-right:78px}.trsg{position:absolute;right:0;top:0;width:76px;pointer-events:none}.trsg .conv{margin:0}.trsg svg{width:58px;height:55px}.treq{grid-area:e;align-self:start}.tr .trx{grid-area:x;margin:2px 0 6px;max-width:none}.trt{margin:4px 0 6px;font-size:14px;font-weight:700}.treqh{margin:4px 0 4px}.conv{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:2px 0 6px}.convt{font-size:11px;line-height:1.15;text-align:center;color:var(--mut)}.sgnrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.sgnrow h3{margin:0}.sgnbox .conv{flex-direction:row-reverse;gap:6px;margin:0}.sgnbox .convt{text-align:right}.sgnbox svg{width:62px;height:58px}.tr h3.trn{font-size:18px;margin:0 0 2px}.trn .tri{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--ink);margin-left:10px}.trn .trd{font-size:13px;font-weight:400;color:var(--mut)}.trk{font-weight:400;color:var(--mut)}.trr{grid-area:t;overflow-x:auto}@media (max-width:860px){.tr{grid-template-columns:1fr;grid-template-areas:'h' 's' 'e' 'x' 't'}}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);grid-template-areas:'h h' 's e' 'x x' 't t';gap:6px 22px;align-items:start}.trh{grid-area:h}.trh .hint{margin:0}.tr .trsk{grid-area:s;max-width:none;align-self:start;margin-top:0}.trsk{position:relative;padding-right:78px}.trsg{position:absolute;right:0;top:0;width:76px;pointer-events:none}.trsg .conv{margin:0}.trsg svg{width:58px;height:55px}.treq{grid-area:e;align-self:start}.tr .trx{grid-area:x;margin:2px 0 6px;max-width:none}.treq .eq{white-space:normal;overflow-wrap:break-word}.trt{margin:4px 0 6px;font-size:14px;font-weight:700}.treqh{margin:4px 0 4px}.conv{display:inline-flex;flex-direction:column;align-items:center;gap:2px;margin:2px 0 6px}.convt{font-size:11px;line-height:1.15;text-align:center;color:var(--mut)}.sgnrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.sgnrow h3{margin:0}.sgnbox .conv{flex-direction:row-reverse;gap:6px;margin:0}.sgnbox .convt{text-align:right}.sgnbox svg{width:62px;height:58px}.tr h3.trn{font-size:18px;margin:0 0 2px}.trn .tri{font-family:'IBM Plex Mono',monospace;font-weight:700;color:var(--ink);margin-left:10px}.trn .trd{font-size:13px;font-weight:400;color:var(--mut)}.trk{font-weight:400;color:var(--mut)}.trr{grid-area:t;overflow-x:auto}@media (max-width:860px){.tr{grid-template-columns:1fr;grid-template-areas:'h' 's' 'e' 'x' 't'}}
 .tv th.mx,.tv td.mx{background:color-mix(in srgb,var(--cM) 10%,transparent);color:var(--cM);font-weight:600}
 .tvw{overflow-x:auto;max-width:100%}.tv{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
 .tv th,.tv td{border-top:1px solid var(--line);padding:4px 6px;text-align:right}.tv th:first-child,.tv td:first-child{text-align:left;color:var(--mut);font-weight:400}
@@ -204,7 +206,7 @@ input[type=number][data-k="bu"]{width:74px!important;min-width:74px;flex:none}#s
 .btn:disabled{opacity:.4;cursor:default}.nodeh{cursor:move}.nodeh .nodc{fill:color-mix(in srgb,var(--p) 14%,var(--bg));stroke:var(--p);stroke-width:1.6;opacity:.75}.nodeh:hover .nodc{opacity:1;fill:color-mix(in srgb,var(--p) 35%,var(--bg))}.dm .ext.pj{stroke-dasharray:2 4;opacity:.7}#sv .dm line,#sv .dm circle{pointer-events:none}.nod{border:1px solid var(--line);border-radius:10px;padding:2px 4px;margin:0 0 6px}.nod .row{margin:2px 0}.nod .nrow{background:transparent}.nod .vrow{margin-left:22px}.nk{margin-left:auto;font-size:12px;opacity:.75}svg .nud{fill:var(--ink);fill-opacity:.4;stroke:var(--bg);stroke-width:1.5}.bbar .vw{display:flex;align-items:center;gap:6px;margin-left:8px;font-size:13px;color:var(--mut)}.bbar .vw button{all:unset;cursor:pointer;font:inherit;font-weight:400;padding:3px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink)}.bbar .vw button[aria-pressed=false]{color:var(--mut);opacity:.55;text-decoration:line-through}.bbar .vw button:hover{border-color:var(--p)}.bbar .vw button:focus-visible{outline:2px solid var(--p);outline-offset:2px}#sv.noLd [data-ld]{display:none}#sv.noDim .dm,#sv.noDim .cota,#sv.noDim .qang,#sv.noDim .dx,#sv.noDim .dxarc,#sv.noDim .dmu{display:none}.projs{display:flex;flex-wrap:wrap;gap:4px 10px;margin:6px 0 0}.pjh{width:100%;margin:0;font-size:12.5px;font-weight:600;color:var(--mut)}figure.pj{margin:0;width:184px}figure.pj svg{width:184px;height:168px;display:block}figure.pj figcaption{font-size:12px;line-height:1.35;color:var(--ink)}.pj .pjb{stroke:var(--beam,#1e3a6e);stroke-width:5;opacity:.35;stroke-linecap:round}.pj .pjn{stroke:var(--mut);stroke-width:1;stroke-dasharray:2 3}.pj .pjf{font-size:13px;font-weight:700}.pj .pjk{font-size:13px;fill:var(--mut)}.pj .dcl,.pj .dcl{stroke:var(--mut);stroke-width:1;stroke-dasharray:3 3}.pj .dca{stroke:var(--cN);stroke-width:1.4;stroke-dasharray:4 3}.pj .dcf{fill:var(--cN)}.pj .dcp{stroke:var(--cV);stroke-width:1.4;stroke-dasharray:4 3}.pj .dcpf{fill:var(--cV)}.pj .dcarc{fill:none;stroke:var(--cV);stroke-width:1.2}.pj .dcarc2{fill:none;stroke:var(--cN);stroke-width:1.2}.pj text{font-size:13px}.pj .dct{fill:var(--cV);font-weight:700}.pj .dct2{fill:var(--cN);font-weight:700}.pj .dcn{fill:var(--mut);font-size:10.5px}svg .rgd{stroke:var(--p);stroke-width:1;stroke-dasharray:2 3;opacity:.55;pointer-events:none}svg .drag:not(.sel) .rgd{display:none}.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;background:var(--bg);color:var(--mut);padding:0 10px;height:30px;font:inherit;font-size:13px;cursor:pointer}.seg button+button{border-left:1px solid var(--line)}.seg button.on{background:var(--p);color:#fff;font-weight:600}.seg button:not(.on):hover{color:var(--p)}.perp{min-width:30px;height:30px;padding:0 6px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:16px;line-height:1}.perp:hover{border-color:var(--p);color:var(--p)}#bhelp{display:inline-flex;align-items:center;gap:6px}#bhelp .ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.help{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 16px;margin:8px 0 4px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:color-mix(in srgb,var(--p) 4%,var(--bg));font-size:13.5px}.help[hidden]{display:none}.help h4{margin:0 0 3px;font-size:13.5px;color:var(--p)}.help ul{margin:0;padding-left:16px}.help li{margin:1px 0;line-height:1.35}#bhelp[aria-expanded=true]{border-color:var(--p);color:var(--p)}#sv.meas .hdl.rot,#sv.meas .rgd,#sv.meas .endh{display:none}#sv .lock{cursor:pointer}#sv .lock .bd{fill:var(--bg);stroke:var(--mut);stroke-width:1.4}#sv .lock .sh{fill:none;stroke:var(--mut);stroke-width:1.4;stroke-linecap:round}#sv .lock:hover .bd,#sv .lock:hover .sh{stroke:var(--p)}#sv .lock.on .bd{fill:var(--p);stroke:var(--p)}#sv .lock.on .sh{stroke:var(--p)}#sv .lock.imp{cursor:default;opacity:.55}#sv .lock.pl:not(.on):not(.imp){opacity:.45}#sv .lock.pl:hover{opacity:1}#sv .lock.imp .bd{fill:var(--mut)}#sv .cota.lkd text{fill:var(--p);font-weight:700}#sv .cota.lkd{cursor:not-allowed}#sv .lock.fl{animation:lkf .5s 2}@keyframes lkf{50%{opacity:.2}}.treq.tz{align-self:center;padding:14px 16px;border:1px dashed var(--line);border-radius:10px;background:color-mix(in srgb,var(--p) 5%,var(--bg))}.treq.tz p{margin:6px 0 0}.treq.tz .tzr{font-weight:600}.fhd .bbar{margin:0 auto 0 8px}.bbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px;align-items:center;-webkit-user-select:none;user-select:none}.bbar button{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;font-size:14px}.bbar #bzo,.bbar #bzi{font-size:20px;min-width:36px;justify-content:center}.bbar #dzo,.bbar #dzi{font-size:20px;min-width:36px;justify-content:center}.rebsvg{width:100%;max-width:380px;height:auto;display:block;margin:auto}.dgbar{position:sticky;top:118px;z-index:6;justify-content:flex-end;margin:0 0 4px;padding:4px 0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(2px)}.dgbar button[aria-pressed=true]{border-color:var(--p);background:var(--selbg)}#sd.dgw{max-height:none}#sd.dgz{cursor:grab}#sd.dgz:active{cursor:grabbing}.bbar button:hover:not(:disabled){border-color:var(--p)}.bbar button:disabled{opacity:.45;cursor:default}.bbar .ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#sv.pan{cursor:grabbing}@media (max-width:600px){.trsk{padding-right:0}.trsg{position:static;width:auto;display:flex;justify-content:flex-end;margin-bottom:-8px}.trsg .conv{display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.15}.trsg svg{width:40px;height:38px}.semj{flex-direction:column;align-items:stretch}.semjs{width:100%;max-width:280px;align-self:center}}
 </style>
 <header class="band hd" style="padding-bottom:8px"><div class="wrap">
-<div><h1>Diagramas de esfuerzos en estructuras isostáticas planas. <span class="ver">v.05</span></h1>
+<div><h1>Diagramas de esfuerzos en estructuras isostáticas planas. <span class="ver">v.06.2</span></h1>
 <p class="sub">Define la estructura, coloca los apoyos y las cargas y sigue la resolución paso a paso: reacciones, comprobación, leyes por tramos y diagramas de axiles, cortantes y momentos flectores.</p></div>
 </div></header>
 
@@ -220,7 +222,7 @@ input[type=number][data-k="bu"]{width:74px!important;min-width:74px;flex:none}#s
 </div>
 <p class="rvnote">Los resultados están tapados. Pulsa sobre cada valor o diagrama para descubrirlo cuando ya lo hayas calculado.</p>
 <div class="grid1" style="margin-top:14px">
-<div class="fig"><div class="fhd"><h3>Viga, apoyos y cargas</h3><div class="bbar" role="toolbar" aria-label="Vista y edición"><button id="undo" type="button" title="Deshacer (Ctrl+Z)"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Deshacer</span></button><button id="redo" type="button" title="Rehacer (Ctrl+Y)"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>Rehacer</span></button><button id="bzo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="bzi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="bfit" type="button" title="Ver toda la estructura">Encuadrar</button><div class="vw" role="group" aria-label="Qué se ve en el dibujo"><span>Ver:</span><button type="button" data-ver="ld" aria-pressed="true" title="Mostrar u ocultar las cargas en el dibujo">Cargas</button><button type="button" data-ver="dim" aria-pressed="true" title="Mostrar u ocultar las cotas y los ángulos">Cotas</button></div></div><div class="ojo" role="group" aria-label="Diagramas a ojo sobre la viga"><span>Diagramas a ojo:</span><button type="button" data-ojo="N" class="cN" aria-pressed="false" title="Mostrar el axil en fino sobre la viga">N</button><button type="button" data-ojo="V" class="cV" aria-pressed="false" title="Mostrar el cortante en fino sobre la viga">V</button><button type="button" data-ojo="M" class="cM" aria-pressed="false" title="Mostrar el flector en fino sobre la viga">Mf</button></div></div>
+<div class="fig"><div class="fhd"><h3>Viga, apoyos y cargas</h3><div class="bbar" role="toolbar" aria-label="Vista y edición"><button id="undo" type="button" title="Deshacer (Ctrl+Z)"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Deshacer</span></button><button id="redo" type="button" title="Rehacer (Ctrl+Y)"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>Rehacer</span></button><button id="bzo" type="button" aria-label="Alejar" title="Alejar">−</button><button id="bzi" type="button" aria-label="Acercar" title="Acercar">+</button><button id="bfit" type="button" title="Ver toda la estructura">Encuadrar</button><div class="vw" role="group" aria-label="Qué se ve en el dibujo"><span>Ver:</span><button type="button" data-ver="ld" aria-pressed="true" title="Mostrar u ocultar las cargas en el dibujo">Cargas</button><button type="button" data-ver="dim" aria-pressed="true" title="Mostrar u ocultar las cotas y los ángulos">Cotas</button><button type="button" data-ver="zb" id="verzb" aria-pressed="false" hidden title="Mostrar u ocultar la marca de las dos rayitas en las barras que no trabajan (esfuerzo axil nulo), en el dibujo y en los diagramas">Barras nulas</button></div></div><div class="ojo" role="group" aria-label="Diagramas a ojo sobre la viga"><span>Diagramas a ojo:</span><button type="button" data-ojo="N" class="cN" aria-pressed="false" title="Mostrar el axil en fino sobre la viga">N</button><button type="button" data-ojo="V" class="cV" aria-pressed="false" title="Mostrar el cortante en fino sobre la viga">V</button><button type="button" data-ojo="M" class="cM" aria-pressed="false" title="Mostrar el flector en fino sobre la viga">Mf</button></div></div>
 <div id="help" class="help" hidden>
 <div class="hg"><h4>Mover</h4><ul><li>Arrastra un apoyo o una carga: se mueve a lo largo de la viga.</li><li>Flechas del teclado: 0,1 m; con Mayús, 1 m.</li><li>Estira una carga repartida desde sus extremos.</li></ul></div>
 <div class="hg"><h4>Añadir</h4><ul><li>Pulsa un botón de la derecha, o arrástralo hasta la viga.</li><li>Pulsa un elemento del dibujo para editarlo.</li></ul></div>
@@ -776,8 +778,8 @@ function ojoSVG(R,Y,A){if(!R.ok||!OJO.size)return '';const P=R.P;let g='<g style
   const w=pts.find(fr)||pts[0];tags.push([t,c,w,ty(w)])});
  tags.forEach(([t,c,w,y])=>{g+=`<text x="${r2(sx(w[0]))}" y="${r2(y)}" text-anchor="middle" style="fill:${c};font-size:12px;opacity:.75;stroke:var(--bg);stroke-width:3px;paint-order:stroke">${t}</text>`});
  return g+'</g>'}
-{let VER={ld:1,dim:1};try{Object.assign(VER,JSON.parse(localStorage.getItem('esfuerzos-ver'))||{})}catch(_){}const ap=()=>{const sv=$('sv');if(sv){sv.classList.toggle('noLd',!VER.ld);sv.classList.toggle('noDim',!VER.dim)}document.querySelectorAll('[data-ver]').forEach(b=>b.setAttribute('aria-pressed',!!VER[b.dataset.ver]))};
- document.querySelectorAll('[data-ver]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.ver;VER[k]=VER[k]?0:1;try{localStorage.setItem('esfuerzos-ver',JSON.stringify(VER))}catch(_){}ap()}));ap()}
+{let VER={ld:1,dim:1,zb:0};try{Object.assign(VER,JSON.parse(localStorage.getItem('esfuerzos-ver'))||{})}catch(_){}window.VERG=VER;const ap=()=>{const sv=$('sv');if(sv){sv.classList.toggle('noLd',!VER.ld);sv.classList.toggle('noDim',!VER.dim)}document.querySelectorAll('[data-ver]').forEach(b=>b.setAttribute('aria-pressed',!!VER[b.dataset.ver]))};
+ document.querySelectorAll('[data-ver]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.ver;VER[k]=VER[k]?0:1;try{localStorage.setItem('esfuerzos-ver',JSON.stringify(VER))}catch(_){}ap();if(k==='zb')render(false)}));ap()}
 document.querySelectorAll('[data-ojo]').forEach(b=>{const k=b.dataset.ojo;b.setAttribute('aria-pressed',OJO.has(k));b.addEventListener('click',()=>{OJO.has(k)?OJO.delete(k):OJO.add(k);b.setAttribute('aria-pressed',OJO.has(k));try{localStorage.setItem('esfuerzos-ojo',JSON.stringify([...OJO]))}catch(_){}render(false)})});
 let BEAMY=180;
 
@@ -1275,7 +1277,8 @@ function freeX(L){const P=points();let best=null;for(let i=1;i<P.length;i++){con
 // en la estructura de barras: una articulación nueva va al centro del hueco más largo dentro de una barra; un vínculo, a un extremo libre sin vínculo
 function qFreeAdd(t){geoQ();const P=points();if(t==='art'||t==='nudo'){let best=null;QGm.sg.forEach(g=>{const lo=Math.min(g.s0,g.s1),hi=Math.max(g.s0,g.s1),q=[lo,...P.filter(v=>v>lo+1e-6&&v<hi-1e-6),hi].sort((a,b)=>a-b);for(let i=1;i<q.length;i++){const d=q[i]-q[i-1];if(!best||d>best.d)best={d,x:(q[i]+q[i-1])/2}}});return best?+r1(best.x).toFixed(6):undefined}
  const has=k=>S.sup.some(o=>isV(o)&&Math.abs(qCanon(+o.x)-QGm.vs[k])<1e-6),n=S.Q.pts.length;let k=[...Array(n).keys()].find(k=>QGm.deg[k]===1&&!has(k));if(k==null)k=[...Array(n).keys()].find(k=>!has(k));return k==null?QGm.vs[0]:QGm.vs[k]}
-function addItem(t,x){const L=+S.L,id=nid();
+function addItem(t,x,ok){const L=+S.L,id=nid();
+ if(!ok&&typeof trGuardAdd==='function'&&trGuardAdd(t,x))return;
  if(SUPN[t]){if(x===undefined&&QB())x=qFreeAdd(t);if(x===undefined){const used=S.sup.map(s=>+s.x);x=t==='art'||t==='nudo'?freeX(L):(t==='emp'||!used.includes(0))?0:L}S.sup.push({id,t,x:+x.toFixed(6),b:90})}
  else if(t==='P')S.ld.push({id,t,P:5,dir:'d',a:60,x:x??r1(L/2)});
  else if((t==='q'||t==='qt')&&QB()&&x!==undefined){geoQ();const g=qSeg(+x,1);S.ld.push({id,t:'q',q:2,dir:'d',a:60,sh:t==='qt'?'tr':'u',x1:g.s0,x2:g.s1})}
@@ -1325,7 +1328,7 @@ function setL(v){const old=+S.L;S.L=v;
  // los elementos que estaban en el extremo derecho se quedan en el extremo
  S.sup.forEach(s=>{if(Math.abs(s.x-old)<1e-6)s.x=v});S.ld.forEach(l=>{if(l.t==='q'){if(Math.abs(l.x2-old)<1e-6)l.x2=v}else if(Math.abs(l.x-old)<1e-6)l.x=v})}
 // las cargas no pueden salirse de la viga: se ajustan al terminar de escribir (change), no mientras se escribe
-function clampLoads(){const L=+S.L;if(!(L>0))return false;let ch=false;const c=(v,a,b)=>Math.min(b,Math.max(a,v));
+function clampLoads(){if(QB())return false;const L=+S.L;if(!(L>0))return false;let ch=false;const c=(v,a,b)=>Math.min(b,Math.max(a,v));
  S.ld.forEach(l=>{if(l.t==='q'){let a=+l.x1,b=+l.x2;if(!isFinite(a)||!isFinite(b))return;const len=Math.max(0.1,Math.abs(b-a));a=c(a,0,L);b=c(b,0,L);if(b-a<0.1-1e-9){if(b>=L-1e-9){b=L;a=Math.max(0,L-len)}else b=Math.min(L,a+len)}
    if(a!==+l.x1||b!==+l.x2){l.x1=+a.toFixed(6);l.x2=+b.toFixed(6);ch=true}}
   else{const x=+l.x;if(!isFinite(x))return;const y=c(x,0,L);if(y!==x){l.x=+y.toFixed(6);ch=true}}});
@@ -1448,7 +1451,7 @@ $('undo').addEventListener('click',()=>histGo(true));$('redo').addEventListener(
 $('clr').addEventListener('click',()=>{S={L:+S.L||4,sup:[],ld:[]};save();render(true)});
 {const op=(e,i)=>`<option value="${i}">${esc(e.n)}</option>`,gs=[...new Set(EX.filter(e=>e.grp).map(e=>e.grp))];$('exs').innerHTML+=EX.map((e,i)=>e.grp?'':op(e,i)).join('')+gs.map(g=>`<optgroup label="${esc(g)}">${EX.map((e,i)=>e.grp===g?op(e,i):'').join('')}</optgroup>`).join('')}
 // enunciado y solución de un problema de examen: se muestran mientras la estructura no cambie
-let EXN=null;const exKey=()=>JSON.stringify([S.Q&&S.Q.pts.map(v=>[v.x,v.y]),S.sup.map(o=>[o.t,+o.x,o.b,o.rel?o.rel.length:0]),S.ld.map(({id,...o})=>o)]);
+let EXN=null;const exKey=()=>JSON.stringify([S.Q&&S.Q.pts.map(v=>[v.x,v.y]),S.sup.map(o=>[o.t,+o.x,o.b,o.rel?o.rel.length:0,o.rg||null,o.sl||null,o.slb||null]),S.ld.map(({id,...o})=>o)]);
 function exNote(){if(!EXN)return'';const k=exKey();if(EXN.key==null)EXN.key=k;if(EXN.key!==k){EXN=null;return''}return`<p class="msg exn"><b>Problema de examen.</b> ${esc(EXN.nota)}</p>`}
 /* menú de ejemplos en cascada: familias a la izquierda y, al pasar por una, sus ejemplos a la derecha */
 // esquema pequeño de un ejemplo para el menú (barras, apoyos y articulaciones)
@@ -1687,7 +1690,12 @@ function qSlideMarks(){qSlSync();let g='';qSliders().forEach(o=>{const k=qVAt(+o
   const ln=sg=>`<line x1="${r2(c[0]-t[0]*hw+n[0]*sg)}" y1="${r2(c[1]-t[1]*hw+n[1]*sg)}" x2="${r2(c[0]+t[0]*hw+n[0]*sg)}" y2="${r2(c[1]+t[1]*hw+n[1]*sg)}" class="sup" style="stroke-width:2.2"/>`;
   g+=`<g class="qslide" style="pointer-events:none">`+(Math.abs(unr)<0.2?'':`<line x1="${r2(m0[0])}" y1="${r2(m0[1])}" x2="${r2(ap[0])}" y2="${r2(ap[1])}" style="stroke:var(--bg);stroke-width:7"/>`)+ln(h)+ln(-h)+(gi?`<circle cx="${r2(ap[0])}" cy="${r2(ap[1])}" r="${rr}" class="art"/>`:'')+`<title>Deslizadera: la barra puede deslizar a lo largo de la otra${gi?' y girar':' sin girar'}</title></g>`});return g}
 // círculos de articulación en los extremos de las barras articuladas de un nudo parcial
-function qRelMarks(k,X,Y){const rl=qRelIdx(k);if(!rl)return '';{const o=qJnAt(k);if(o&&o.sl!=null&&isFinite(+o.sl))return ''}let g='';rl.forEach(j=>{const w=S.Q.pts[j],dx=QX(w.x)-X,dy=QY(w.y)-Y,l=Math.hypot(dx,dy)||1,d=Math.min(16,l/3);g+=`<circle cx="${r2(X+dx/l*d)}" cy="${r2(Y+dy/l*d)}" r="5.5" class="art artp"/>`});return g}
+// un único perno por cada unión: grupos rg (siguen rígidos entre sí) = un perno centrado en el nudo con la barra continua pasando por él; extremos sueltos = un círculo por extremo
+function qRelPlan(k){const rl=qRelIdx(k);if(!rl)return null;const gs=qRelGroups(k).map(G=>[...G].filter(j=>rl.has(j))).filter(G=>G.length>1),used=new Set(gs.flat()),loose=[...rl].filter(j=>!used.has(j));return{gs,loose,solo:gs.length===1&&!loose.length}}
+function qRelMarks(k,X,Y){const pl=qRelPlan(k);if(!pl)return '';{const o=qJnAt(k);if(o&&o.sl!=null&&isFinite(+o.sl))return ''}let g='';const at=j=>{const w=S.Q.pts[j],dx=QX(w.x)-X,dy=QY(w.y)-Y,l=Math.hypot(dx,dy)||1,d=Math.min(16,l/3);return[r2(X+dx/l*d),r2(Y+dy/l*d)]};
+ if(pl.solo)return `<circle cx="${r2(X)}" cy="${r2(Y)}" r="5.5" class="art artp"/>`;
+ pl.gs.forEach(G=>{const P=G.map(at);g+=`<polyline points="${P.map(q=>q.join(',')).join(' ')}" class="beam" style="fill:none;stroke-width:2.4;pointer-events:none"/>`+P.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="5.5" class="art artp"/>`).join('')});
+ pl.loose.forEach(j=>{const q=at(j);g+=`<circle cx="${q[0]}" cy="${q[1]}" r="5.5" class="art artp"/>`});return g}
 function qParts(h,rigid){geoQ();const k=qVAt(h),sg=QGm.sg,n=S.Q.pts.length,par=[...Array(n).keys()],fd=a=>par[a]===a?a:(par[a]=fd(par[a])),un=(a,b)=>{par[fd(a)]=fd(b)};
  let gh=null;if(k<0){gh=qSeg(h,1)}const rl=k>=0?qRelIdx(k):null;
  sg.forEach(g=>{if(g===gh)return;if(g.ia===k||g.ib===k){if(rl&&!rl.has(g.ia===k?g.ib:g.ia))un(g.ia,g.ib);return}un(g.ia,g.ib)});
@@ -1961,8 +1969,8 @@ function qZeroMark(X0,Y0,X1,Y1,h){const mx=(X0+X1)/2,my=(Y0+Y1)/2,L=Math.hypot(X
  [-4,4].forEach(d=>{const cx=mx+t[0]*d,cy=my+t[1]*d,a=[cx-n[0]*h-t[0]*h*0.55,cy-n[1]*h-t[1]*h*0.55],b=[cx+n[0]*h+t[0]*h*0.55,cy+n[1]*h+t[1]*h*0.55];o+=`<line x1="${r2(a[0])}" y1="${r2(a[1])}" x2="${r2(b[0])}" y2="${r2(b[1])}" class="qzero"/>`});
  return`<g class="qzerog"><title>Barra que no trabaja: N = 0</title>${o}</g>`}
 function drawQ(R){QBANDS=[];QLBL=[];const sv=$('sv'),bw=sv.getBoundingClientRect().width||960;FS=1;sv.style.setProperty('--k',Math.max(1,Math.min(2.2,640/bw)).toFixed(3));qView();const P=points();let g='',HND='';
- QGm.sg.forEach(s=>g+=`<g class="qbar" data-qb="${s.i}" style="cursor:move"><line x1="${r2(QX(s.a.x))}" y1="${r2(QY(s.a.y))}" x2="${r2(QX(s.b.x))}" y2="${r2(QY(s.b.y))}" style="stroke:transparent;stroke-width:18"/><line x1="${r2(QX(s.a.x))}" y1="${r2(QY(s.a.y))}" x2="${r2(QX(s.b.x))}" y2="${r2(QY(s.b.y))}" class="beam${POP==='b'+qBarKey(s)?' qbsel':''}"/><title>Barra ${qBarName(s,P)}: arrástrala para moverla entera (se mueven sus dos nudos). Clic para seleccionarla (con Supr se quita)</title></g>`);
- qZeroBars(R).forEach(z=>g+=qZeroMark(QX(z.a.x),QY(z.a.y),QX(z.b.x),QY(z.b.y),8));
+ QGm.sg.forEach(s=>{if(trHide(s.i))return;g+=`<g class="qbar" data-qb="${s.i}" style="cursor:move"><line x1="${r2(QX(s.a.x))}" y1="${r2(QY(s.a.y))}" x2="${r2(QX(s.b.x))}" y2="${r2(QY(s.b.y))}" style="stroke:transparent;stroke-width:18"/><line x1="${r2(QX(s.a.x))}" y1="${r2(QY(s.a.y))}" x2="${r2(QX(s.b.x))}" y2="${r2(QY(s.b.y))}" class="beam${POP==='b'+qBarKey(s)?' qbsel':''}"/><title>Barra ${qBarName(s,P)}: arrástrala para moverla entera (se mueven sus dos nudos). Clic para seleccionarla (con Supr se quita)</title></g>`});
+ qZeroBars(R).forEach(z=>{if(trMark())g+=qZeroMark(QX(z.a.x),QY(z.a.y),QX(z.b.x),QY(z.b.y),8)});
  S.sup.filter(s=>isV(s)).forEach(s=>{const[X,Y]=qS(+s.x);g+=`<g class="drag${SEL===s.id?' sel':''}" data-sup="${s.id}"><circle cx="${r2(X)}" cy="${r2(Y+16)}" r="24" fill="transparent"/>${qSupSVG(s,X,Y)}</g>`;
   if(ANGS(s.t)&&SEL===s.id){const b=bGQ(s)*Math.PI/180,d=s.t==='biela'?96:90,hx=X-Math.cos(b)*d,hy=Y+Math.sin(b)*d;HND+=`<g data-sup="${s.id}" class="hov"><line class="rgd" x1="${r2(X-Math.cos(b)*(d-46))}" y1="${r2(Y+Math.sin(b)*(d-46))}" x2="${r2(hx)}" y2="${r2(hy)}"/><circle class="hdl rot" data-h="b" data-tx="${r2(X)}" data-ty="${r2(Y)}" cx="${r2(hx)}" cy="${r2(hy)}" r="6"><title>Arrastra para girar el apoyo</title></circle></g>`}});
  S.ld.filter(l=>l.t==='q').forEach(l=>g+=qLoadSVG(l,R));S.ld.filter(l=>l.t!=='q').forEach(l=>g+=qLoadSVG(l,R));
@@ -1975,7 +1983,7 @@ function drawQ(R){QBANDS=[];QLBL=[];const sv=$('sv'),bw=sv.getBoundingClientRect
  S.Q.pts.forEach((v,k)=>{const X=r2(QX(v.x)),Y=r2(QY(v.y)),s=QGm.vs[k],o=S.sup.find(o=>(o.t==='nudo'||o.t==='art')&&Math.abs(+o.x-s)<1e-6),end=QGm.deg[k]<=1,nm=letterAt(P,s);
     if(end&&QSELV===k&&!QDRAG&&!v.lk){const n=QGm.nb[k][0],c=S.Q.pts[n],ang=Math.atan2(QY(v.y)-QY(c.y),QX(v.x)-QX(c.x)),hx=r2(+X+Math.cos(ang)*42),hy=r2(+Y+Math.sin(ang)*42);
    g+=`<g class="hov"><line class="rgd" x1="${X}" y1="${Y}" x2="${hx}" y2="${hy}"/><circle class="hdl rot" data-qrot="${k}" cx="${hx}" cy="${hy}" r="7" style="opacity:.9"><title>Arrastra para girar la barra alrededor del nudo ${letterAt(P,QGm.vs[n])} sin cambiar su longitud</title></circle></g>`}
-  g+=`<g class="nodeh qv" data-qv="${k}"><circle cx="${X}" cy="${Y}" r="14" fill="transparent" stroke="none"/>${end?`<rect x="${r2(X-6)}" y="${r2(Y-6)}" width="12" height="12" rx="2" class="hdl nodc" transform="rotate(45 ${X} ${Y})"/>`:o&&o.t==='art'&&o.sl!=null?`<circle cx="${X}" cy="${Y}" r="3" class="art"/>`:o&&o.t==='art'?`<circle cx="${X}" cy="${Y}" r="7" class="art"/>`:`<rect x="${r2(X-6)}" y="${r2(Y-6)}" width="12" height="12" class="nud"/>`+qRelMarks(k,X,Y)}<title>Nodo ${nm}: arrástralo para moverlo en el plano${end?". Clic para seleccionarlo: aparece el tirador de giro":". Doble clic: nudo rígido ↔ articulado"}</title></g>`});
+  g+=`<g class="nodeh qv" data-qv="${k}"><circle cx="${X}" cy="${Y}" r="14" fill="transparent" stroke="none"/>${end?`<rect x="${r2(X-6)}" y="${r2(Y-6)}" width="12" height="12" rx="2" class="hdl nodc" transform="rotate(45 ${X} ${Y})"/>`:o&&o.t==='art'&&o.sl!=null?`<circle cx="${X}" cy="${Y}" r="3" class="art"/>`:o&&o.t==='art'?`<circle cx="${X}" cy="${Y}" r="7" class="art"/>`:(qRelPlan(k)&&qRelPlan(k).solo?'':`<rect x="${r2(X-6)}" y="${r2(Y-6)}" width="12" height="12" class="nud"/>`)+qRelMarks(k,X,Y)}<title>Nodo ${nm}: arrástralo para moverlo en el plano${end?". Clic para seleccionarlo: aparece el tirador de giro":". Doble clic: nudo rígido ↔ articulado"}</title></g>`});
  g+=qSlideMarks();
  S.sup.filter(o=>isV(o)&&!QGm.vs.some(v=>Math.abs(v-+o.x)<1e-6)).forEach(o=>{const[X,Y]=qS(+o.x),f=qFree(X,Y,24,[[X,Y+22,24],...QLP.map(([a,b])=>[a,b,16])]);g+=`<g class="lock" data-qlocks="${o.id}" transform="translate(${r2(f.px)} ${r2(f.py)})"><rect x="-9" y="-11" width="18" height="20" fill="transparent" stroke="none"/><path class="sh" d="M-3 -2.5v-3a3 3 0 0 1 6 0v-1"/><rect class="bd" x="-4.5" y="-2.5" width="9" height="7.5" rx="1.5"/><title>Pulsa para bloquear este vínculo: la barra pasa a tener un nudo en él, que se queda quieto</title></g>`});
  {const LKP=[];S.Q.pts.forEach((v,k)=>{const X=QX(v.x),Y=QY(v.y),sp=qVSup(k),f=qLkPos(X,Y,LKP,!!sp);LKP.push([f.px,f.py]);g+=qLockSVG(k,f.px,f.py);
@@ -2013,10 +2021,10 @@ function qMonoDir(s,lct,lsn){geoQ();const k=S.Q.pts.findIndex((v,i)=>Math.abs(QG
  const v=S.Q.pts[k],w=S.Q.pts[QGm.nb[k][0]];let nx=-lsn,ny=-lct;if(ny>1e-6||(Math.abs(ny)<=1e-6&&nx>0)){nx=-nx;ny=-ny}
  // eje x del monigote girado = (-ny, nx) en pantalla; el interior de la barra, (w - v) con y hacia abajo
  const dx=w.x-v.x,dy=-(w.y-v.y);return(dx*-ny+dy*nx)>0?'r':'l'}
-function qFreeSVG(R,xO,known,pt){const P=points(),inP=x=>qInPart(pt,x);let g='',arm='';const SGF=QGm.sg.map(h=>[[QX(h.a.x),QY(h.a.y)],[QX(h.b.x),QY(h.b.y)]]);const ST={},O=xO!=null?qS(xO):null;ST.band=R.Q.some(q=>qQIn(pt,q));ST.pts=R.P.filter(x=>!pt||inP(x)||Math.abs(x-pt.h)<1e-9).map(qS);
+function qFreeSVG(R,xO,known,pt,nocot){const P=points(),inP=x=>qInPart(pt,x);let g='',arm='';const SGF=QGm.sg.map(h=>[[QX(h.a.x),QY(h.a.y)],[QX(h.b.x),QY(h.b.y)]]);const ST={},O=xO!=null?qS(xO):null;ST.band=R.Q.some(q=>qQIn(pt,q));ST.pts=R.P.filter(x=>!pt||inP(x)||Math.abs(x-pt.h)<1e-9).map(qS);
  QGm.sg.forEach(s=>{const on=!pt||inP((s.s0+s.s1)/2);g+=`<line x1="${r2(QX(s.a.x))}" y1="${r2(QY(s.a.y))}" x2="${r2(QX(s.b.x))}" y2="${r2(QY(s.b.y))}" ${on?'class="beam"':'style="stroke:var(--line);stroke-width:2;stroke-dasharray:5 4"'}/>`});
  S.Q.pts.forEach((v,k)=>{if(QGm.deg[k]<2)return;if(pt&&!inP(QGm.vs[k])&&Math.abs(QGm.vs[k]-pt.h)>1e-9)return;const o=S.sup.find(o=>(o.t==='nudo'||o.t==='art')&&Math.abs(+o.x-QGm.vs[k])<1e-6);g+=o&&o.t==='art'?`<circle cx="${r2(QX(v.x))}" cy="${r2(QY(v.y))}" r="6" class="art"/>`:'';
-  if(o&&o.t==='nudo'&&qRelIdx(k)){const X=QX(v.x),Y=QY(v.y);g+=`<rect x="${r2(X-4)}" y="${r2(Y-4)}" width="8" height="8" class="nud"/>`+qRelMarks(k,X,Y)}});
+  if(o&&o.t==='nudo'&&qRelIdx(k)){const X=QX(v.x),Y=QY(v.y);g+=(qRelPlan(k).solo?'':`<rect x="${r2(X-4)}" y="${r2(Y-4)}" width="8" height="8" class="nud"/>`)+qRelMarks(k,X,Y)}});
  if(pt){const[X,Y]=qS(pt.h);g+=`<circle cx="${r2(X)}" cy="${r2(Y)}" r="6" class="art"/>`}
  S.ld.forEach(l=>{if(l.t==='q'){const q0=qObjQ(l),iv=qQIn(pt,q0);if(!iv)return;g+=qLoadSVG(qClipL(l,iv[0],iv[1]),R,true).replace(/<text[^>]*class="lt q\d"[^>]*>[\s\S]*?<\/text>/,'');return}if(inP(+l.x))g+=qLoadSVG(l,R,true)});
  // resultantes de las repartidas y brazos de las fuerzas
@@ -2031,7 +2039,7 @@ function qFreeSVG(R,xO,known,pt){const P=points(),inP=x=>qInPart(pt,x);let g='',
  R.P.forEach(s=>{if(pt&&!inP(s)&&Math.abs(s-pt.h)>1e-9)return;const[X,Y]=qS(s);g+=`<text x="${r2(X+9)}" y="${r2(Y-8)}" class="lt" style="font-weight:700;fill:var(--mut)">${letterAt(R.P,s)}</text>`});
  if(O){const lift=R.Q.some(q=>xO>=q.x1-1e-9&&xO<=q.x2+1e-9&&qQIn(pt,q))?QH+8:0,gO=qSegAt(xO);g+=`<circle cx="${r2(O[0])}" cy="${r2(O[1])}" r="4" style="fill:none;stroke:var(--ok,#2a9d4b);stroke-width:2"/>`+qMono(O[0],O[1],gO.lct,gO.lsn,lift,qMonoDir(xO,gO.lct,gO.lsn),1)}
  if(arm)g+=`<g class="arm">${arm}</g>`;
- else{const ys=S.Q.pts.map(v=>QY(v.y)),xs=S.Q.pts.map(v=>QX(v.x));g+=qCotas(P,Math.max(...ys)+86,Math.max(...xs)+74);g+=`<g class="dm">${qCotasL(P,false,true)}</g>`}
+ else if(!nocot){const ys=S.Q.pts.map(v=>QY(v.y)),xs=S.Q.pts.map(v=>QX(v.x));g+=qCotas(P,Math.max(...ys)+86,Math.max(...xs)+74);g+=`<g class="dm">${qCotasL(P,false,true)}</g>`}
  return g}
 function qFitSvg(sv){try{const bb=sv.getBBox();if(!(bb.width>0))return;const m=14;let x=bb.x-m,y=bb.y-m,w=bb.width+2*m,h=bb.height+2*m;if(sv.classList.contains('skc')){const W=Math.max(w,400),H=Math.max(h,230);x-=(W-w)/2;y-=(H-h)/2;w=W;h=H}sv.setAttribute('viewBox',`${r2(x)} ${r2(y)} ${r2(w)} ${r2(h)}`)}catch(_){}}
 function reacStepsQ(R){const el=$('reac');if(!R.ok){el.innerHTML='<div class="step"><p>Corrige la definición de la viga para ver las reacciones.</p></div>';return}
@@ -2050,7 +2058,7 @@ function reacStepsQ(R){const el=$('reac');if(!R.ok){el.innerHTML='<div class="st
   return{T,us}};
  const solve=us=>{const nw=us.filter(u=>!known.has(u));if(nw.length!==1)return'';const u=nw[0];known.add(u);return `<div class="eq res">${unR(u.n)} = <span class="rv">${fx(u.v)} ${unit(u)}</span></div>`};
  const fig=(xO,pt)=>{const V0=QV,p=S.Q.pts,xs=p.map(v=>v.x),ys=p.map(v=>v.y),w=Math.max(...xs)-Math.min(...xs),hh=Math.max(...ys)-Math.min(...ys),K=Math.min(330/Math.max(w,1e-6),220/Math.max(hh,1e-6),80);QV={K,ox:-Math.min(...xs)*K,oy:Math.max(...ys)*K};
-  try{return `<svg class="sk skq" role="img" aria-label="Esquema de la viga con sus fuerzas">${qFreeSVG(R,xO,new Set(known),pt)}</svg>`}finally{QV=V0}};
+  try{return `<svg class="sk skq" role="img" aria-label="Esquema de la viga con sus fuerzas">${qFreeSVG(R,xO,new Set(known),pt,xO==null)}</svg>`}finally{QV=V0}};
  let h=`<div class="step"><p><b>${qHasBr()?'Estructura de barras':'Viga quebrada'}.</b> Cada fuerza da momento con su distancia mínima (perpendicular) al punto: las verticales, con la distancia horizontal (Δx); las horizontales, con la vertical (Δy). Las repartidas se sustituyen por su resultante en su centro de gravedad. Antihorario positivo.</p></div>`;
 const BIG=1e9,HE=R.HE||[],need=new Map();HE.forEach(e=>need.set(e.h,(need.get(e.h)||0)+1));
  const cands=[];need.forEach((_,h)=>HE.find(e=>e.h===h).all.forEach(pt=>cands.push({h,pt})));
@@ -2125,7 +2133,8 @@ function qNodePop(k){const pop=$('pop');geoQ();const v=S.Q.pts[k];if(!v){closePo
   h+=`<div class="row pjr"><span class="seg" role="group" aria-label="Unión de las barras"><button type="button" data-qjn="${jn.id}" data-v="nudo" class="${r?'on':''}" aria-pressed="${r}">Rígida</button><button type="button" data-qjn="${jn.id}" data-v="art" class="${a?'on':''}" aria-pressed="${a}">Articulada</button></span>${bb?`<span class="seg" role="group" aria-label="Articular una barra">${bb}</span>`:''}<span class="seg"><button type="button" data-qjn="${jn.id}" data-v="sl" class="${sl?'on':''}" aria-pressed="${sl}" title="Deslizadera: una barra desliza a lo largo de otra; solo se transmite la fuerza perpendicular (y el momento, si no gira)">Deslizadera</button></span>${qPass(k)?`<button type="button" class="btn" data-del="${jn.id}" title="Quita el quiebro: las dos barras pasan a ser un tramo recto">Tramo recto</button>`:''}</div><p class="pnt">${r?'Unión rígida: las barras giran juntas y el nudo transmite el momento flector.':a?'Unión articulada: cada barra gira por su cuenta y el momento flector en el nudo es nulo.':''}${!sl&&QGm.deg[k]>=3&&!rl?' Pulsa una barra para articular solo esa.':''} ${sl?'':'<b>Atajo:</b> doble clic sobre una barra, cerca del nudo, articula ese extremo; otro doble clic lo vuelve rígido.'}</p>`;
   if(sl)h+=qSlUI(k,jn,P,nm);h+=qAlnUI(k,jn,P,nm);
   if(rl){const sg=QGm.sg.filter(g=>g.ia===k||g.ib===k),oth=g=>g.ia===k?g.ib:g.ia,ar=sg.filter(g=>rl.has(oth(g))).map(g=>qBarName(g,P)),rg=sg.filter(g=>!rl.has(oth(g))).map(g=>qBarName(g,P)),y=l=>l.length>1?l.slice(0,-1).join(', ')+' y '+l[l.length-1]:l[0];
-   h+=`<p class="pnt">${ar.length>1?'Las barras':'La barra'} ${y(ar)} ${ar.length>1?'giran':'gira'} libremente en ${nm} (momento nulo en ${ar.length>1?'sus extremos':'su extremo'}); ${rg.length>1?'las barras':'la barra'} ${y(rg)} ${rg.length>1?'forman un nudo rígido':'sigue rígida'} y ahí sí hay momento. Pulsa una barra de la fila de arriba para cambiarla.${rg.length===1?' Con una sola barra rígida el nudo trabaja como una articulación completa.':''}</p>`}}
+   const gr=(jn.rg||[]).map(G=>sg.filter(g=>G.includes(S.Q.pts[oth(g)].id)).map(g=>qBarName(g,P))).filter(G=>G.length>1);
+    h+=`<p class="pnt">${ar.length>1?'Las barras':'La barra'} ${y(ar)} ${ar.length>1?'giran':'gira'} libremente respecto a ${rg.length>1?'las barras':'la barra'} ${y(rg)} (no ${ar.length>1?'les transmiten':'le transmite'} momento en ${nm}).${gr.map(G=>` Entre sí, ${y(G)} siguen unidas rígidamente (son una barra continua): ahí sí hay momento.`).join('')} ${rg.length>1?'Las barras '+y(rg)+' forman un nudo rígido y ahí sí hay momento.':''} Pulsa una barra de la fila de arriba para cambiarla (las marcadas giran libremente).${rg.length===1&&!gr.length?' Con una sola barra rígida el nudo trabaja como una articulación completa.':''}</p>`}}
  h+='</div>';
  // 2. el vínculo exterior: lo que une el nudo al suelo
  h+=`<div class="pbk pbv"><p class="pbh">Vínculo exterior · ${sp?SUPN[sp.t].toLowerCase():'sin vínculo'}</p><div class="tys">${QSUPT.map(t=>`<button type="button" class="ib${sp&&sp.t===t?' on':''}" data-qsett="${k}" data-v="${t}" aria-pressed="${!!(sp&&sp.t===t)}" title="${SUPN[t]}" aria-label="${SUPN[t]}">${ICON[t]}</button>`).join('')}<button type="button" class="ib${sp?'':' on'}" ${sp?`data-qnosup="${sp.id}"`:'disabled'} aria-pressed="${!sp}" title="Sin vínculo" aria-label="Sin vínculo">${QICN}</button><button class="del pdx" data-qdelv="${k}" data-force="1" type="button" title="Quitar el nudo${end?' y su barra':' (las dos barras pasan a ser un tramo recto)'}" aria-label="Quitar el nudo">✕</button>${sp?`<span class="pslk">${qSLkBtn(sp)}</span>`:''}</div>`;
@@ -2201,10 +2210,10 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset
 document.addEventListener('click',e=>{if(e.target.closest('[data-qstraight]')&&QB()){qStraighten();save();render(true)}});
 
 /* ---------- Render de la viga quebrada ---------- */
-function renderQ(full){qNorm();if(!QB()){render(full);return}geoQ();qClampQ();qLevels();loadNames();const R=analyzeQ();LASTR={ok:false};LASTEXT=[];if(full)editorQ();else if(QDRAG&&POP!=null&&!$('pop').hidden&&!$('pop').contains(document.activeElement))popRender();drawQ(R);
+function renderQ(full){qNorm();if(!QB()){render(full);return}geoQ();qClampQ();qLevels();loadNames();const R=analyzeQ();trRun(R);if(!TRS){TMX=tmFind(R);trVerBtn(TMX.length>0)}LASTR={ok:false};LASTEXT=[];if(full)editorQ();else if(QDRAG&&POP!=null&&!$('pop').hidden&&!$('pop').contains(document.activeElement))popRender();drawQ(R);
  const sf=$('sfree');if(R.ok){sf.innerHTML=qFreeSVG(R,null,null);qFitSvg(sf)}else sf.innerHTML='';
  showMsgs(R);reacStepsQ(R);reacNote();
- qTramos(R);document.querySelectorAll('#tramos svg.skq').forEach(qFitSvg);
+ if(!TRS){qTramos(R);tmRun(R)}document.querySelectorAll('#tramos svg.skq').forEach(qFitSvg);
  qDiagrams(R);dgView(true);
  {const d=$('decw');if(d){d.hidden=true;d.style.display='none'}}if($('xvt'))$('xvt').textContent='s (a lo largo de la viga)'}
 
@@ -2260,11 +2269,13 @@ function qPullFromStraight(o,ev){if(QB()||!(o.t==='nudo'||o.t==='art'))return fa
   if(d.mode==='h1'||d.mode==='h2'){const g=qSeg((+o.x1+ +o.x2)/2,1),nr=qNear(p.x,p.y,g);if(!nr)return;let s=+(Math.round(nr.s/SNAP)*SNAP).toFixed(6);if(d.mode==='h1')o.x1=+Math.max(g.s0,Math.min(+o.x2-SNAP,s)).toFixed(6);else o.x2=+Math.min(g.s1,Math.max(+o.x1+SNAP,s)).toFixed(6);render(false);editorValues();return}
   const nr=qNear(p.x,p.y);if(!nr)return;const ds=nr.s-d.s0;
   if(o.t==='q'){const g=qSeg((d.x[0]+d.x[1])/2,1),len=d.x[1]-d.x[0];let a=+(Math.round((d.x[0]+ds)/SNAP)*SNAP).toFixed(6);a=Math.max(g.s0,Math.min(g.s1-len,a));o.x1=+a.toFixed(6);o.x2=+(a+len).toFixed(6)}
-  else{const same=qC(nr.s)===qC(d.x),base=same?d.x+ds:nr.s,cb=qC(base),r=QGm.cr[cb]||QGm.cr[0];let s=+(Math.round(base/SNAP)*SNAP).toFixed(6);(QGm.bc[cb]||[]).forEach(g=>[g.s0,g.s1].forEach(v=>{if(Math.abs(v-base)<0.25)s=v}));o.x=+Math.max(r[0],Math.min(r[1],s)).toFixed(6)}
+  else{const same=qC(nr.s)===qC(d.x),base=same?d.x+ds:nr.s,cb=qC(base),r=QGm.cr[cb]||QGm.cr[0];let s=+(Math.round(base/SNAP)*SNAP).toFixed(6);(QGm.bc[cb]||[]).forEach(g=>[g.s0,g.s1].forEach(v=>{if(Math.abs(v-base)<0.25)s=v}));o.x=+Math.max(r[0],Math.min(r[1],s)).toFixed(6);
+   // estructura articulada: vínculos y cargas solo en los nudos; una carga sobre la barra pide confirmación al soltar
+   if(TRS&&(S.sup.includes(o)?isV(o):(o.t==='P'||o.t==='M'))){const kk=trNearV(p.x,p.y);if(kk){d.mid=!S.sup.includes(o)&&kk.d*($('sv').getScreenCTM().a||1)>28?{s:o.x}:null;o.x=kk.s}}}
   render(false);editorValues()},true);
  const end=ev=>{if(!QDRAG)return;ev.stopImmediatePropagation();const d=QDRAG;QDRAG=null;VFREEZE=false;QFIX=null;if(d.mode==='pan'){sv.classList.remove('pan');if(!d.moved&&QSELV!==null){QSELV=null;render(true)}return}
   if(d.mode==='bar'&&!d.moved){const g=QGm.sg[d.i];if(g){const key='b'+qBarKey(g);QSELV=null;SEL=null;render(true);if(POP!==key)openPop(key);return}}if(d.mode==='v'&&d.moved)qTryMerge(d.k);if(d.mode==='v'&&!d.moved){QSELV=QSELV===d.k?null:d.k;SEL=null}else if(d.mode!=='rot')QSELV=null;
-  if(d.moved)save();render(true);if(!d.moved&&d.mode==='v'&&POP!=='v'+d.k)openPop('v'+d.k);if(!d.moved&&d.o){const k=S.sup.includes(d.o)?QGm.vs.findIndex(v=>Math.abs(v-+d.o.x)<1e-6):-1,t=k>=0?'v'+k:d.o.id;if(POP!==t)openPop(t)}};
+  if(d.moved)save();render(true);if(d.mid&&d.o&&d.moved){const o=d.o,sm=d.mid.s;trConfirm('Con una carga sobre la barra aparecen cortante y flector: la estructura deja de ser articulada y pasa a ser una estructura compuesta. ¿Continuar?',()=>{o.x=sm;save();render(true)})}if(!d.moved&&d.mode==='v'&&POP!=='v'+d.k)openPop('v'+d.k);if(!d.moved&&d.o){const k=S.sup.includes(d.o)?QGm.vs.findIndex(v=>Math.abs(v-+d.o.x)<1e-6):-1,t=k>=0?'v'+k:d.o.id;if(POP!==t)openPop(t)}};
  host.addEventListener('pointerup',end,true);host.addEventListener('pointercancel',end,true)})();
 function qEdVals(){if(!QB())return;document.querySelectorAll('#supl input[data-qv]').forEach(i=>{if(document.activeElement===i)return;const v=S.Q.pts[+i.dataset.qv];if(v)i.value=+((i.dataset.qk==='x'?(+S.X0||0)+v.x:(+S.Y0||0)+v.y)).toFixed(4)})}
 
@@ -2294,12 +2305,15 @@ document.addEventListener('input',e=>{const t=e.target;if(!QB()||!t.dataset||t.d
  // la barra queda fija mientras se edita (también con la rueda del ratón): el elemento no salta a la barra vecina
  const g=QGm.sg[+t.dataset.qbi]||qBarOf(o),ref=+t.dataset.qref,sg=Math.sign(qUr(o,g,g.s1)-qUr(o,g,g.s0))||1,u=qUr(o,g,ref)+(t.dataset.qk==='L'?1:-1)*sg*d,
   sp=S.sup.includes(o),m=Math.min(SNAP,g.len/4),jt=sp&&!isV(o),lo=g.s0+(jt?m:0),hi=g.s1-(jt?m:0),s=+Math.max(lo,Math.min(hi,qFromU(o,g,u))).toFixed(6);
+ QPEND=null;
+ // estructura articulada: una posición escrita fuera de un nudo se resuelve al terminar de escribir (vínculo: al nudo más cercano; carga: pide confirmación)
+ if(TRS&&o.t!=='q'&&(sp?isV(o):true)){const nv=trNearS(s);if(Math.abs(nv-s)>1e-6){QPEND={o,s,nv,sup:sp};return}}
  if(o.t==='q'){if(t.dataset.qk==='L')o.x1=+Math.min(s,+o.x2-SNAP).toFixed(6);else o.x2=+Math.max(s,+o.x1+SNAP).toFixed(6)}else o.x=s;
  {const v=t.dataset.qk==='L'?(o.t==='q'?+o.x1:+o.x):(o.t==='q'?+o.x2:+o.x),dd=+Math.abs(qUr(o,g,v)-qUr(o,g,ref)).toFixed(2);if(Math.abs(dd-d)>1e-6)t.value=dd}
  save();render(false);
  // la otra distancia se actualiza sin rehacer la ventana (para no perder el foco)
  document.querySelectorAll(`input[data-qpos="${o.id}"]`).forEach(i=>{if(i===t)return;const rf=+i.dataset.qref,v=i.dataset.qk==='L'?(o.t==='q'?+o.x1:+o.x):(o.t==='q'?+o.x2:+o.x);i.value=+Math.abs(qUr(o,g,v)-qUr(o,g,rf)).toFixed(2)})},true);
-document.addEventListener('change',e=>{const t=e.target;if(QB()&&t.dataset&&t.dataset.qpos!==undefined)render(true)});
+document.addEventListener('change',e=>{const t=e.target;if(QB()&&t.dataset&&t.dataset.qpos!==undefined){const q=QPEND;QPEND=null;if(q){if(q.sup){q.o.x=q.nv;save();render(true)}else trConfirm('Con una carga sobre la barra aparecen cortante y flector: la estructura deja de ser articulada y pasa a ser una estructura compuesta. ¿Continuar?',()=>{q.o.x=q.s;save();render(true)},()=>render(true))}else render(true)}});
 // una repartida no puede cruzar un nudo: se recorta a su barra
 // y si un extremo se queda a menos de 6 cm de un nudo (por el redondeo de la rejilla), se lleva al nudo
 function qClampQ(){if(!QB())return;geoQ();const tol=0.6*SNAP;S.ld.forEach(l=>{if(l.t!=='q')return;const g=qBarOf(l);if(+l.x1<g.s0-1e-6)l.x1=g.s0;if(+l.x2>g.s1+1e-6)l.x2=g.s1;
@@ -2593,13 +2607,14 @@ function qDiagrams(R){const sv=$('sd');if(!R.ok||!R.EL){sv.setAttribute('viewBox
  const p=S.Q.pts,xs=p.map(v=>v.x),ys=p.map(v=>v.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),w=x1-x0,h=y1-y0;
  const K=Math.min((W-240)/Math.max(w,1e-6),230/Math.max(h,1e-6),90),A=Math.max(34,Math.min(58,0.16*Math.max(w,h)*K)),P=R.P;
  let g='',top=10;const ox=120-x0*K+((W-240)-w*K)/2;QDG={R,K,ox,A,pn:[]};const ZB=qZeroBars(R);
- DG.forEach((d,j)=>{const t0=top,oy=top+A+28+y1*K,TX=x=>ox+x*K,TY=y=>oy-y*K;let mx=0;const S_=new Map();QGm.sg.forEach(b=>{const s=qSamples(R,b,d.k,32);S_.set(b.i,s);s.forEach(pc=>pc.forEach(q=>mx=Math.max(mx,Math.abs(q[1]))))});
+ // estructura articulada: solo axiles
+ const DGL=TRS?DG.filter(d=>d.k==='N'):DG;DGL.forEach((d,j)=>{const t0=top,oy=top+A+28+y1*K,TX=x=>ox+x*K,TY=y=>oy-y*K;let mx=0;const S_=new Map();QGm.sg.forEach(b=>{const s=qSamples(R,b,d.k,32);S_.set(b.i,s);s.forEach(pc=>pc.forEach(q=>mx=Math.max(mx,Math.abs(q[1]))))});
   const sc=mx>1e-9?A/mx:0;
   g+=`<text x="14" y="${r2(top+22)}" style="font-weight:700;fill:${d.c}">${d.t}</text><text x="14" y="${r2(top+40)}" class="mut" style="font-size:11.5px">${d.u}</text>`;
   if(mx<=1e-9)g+=`<text x="${r2(TX(x1))}" y="${r2(top+22)}" text-anchor="end" class="m mut">${d.t} = 0 en toda la estructura</text>`;
   // estructura de referencia
-  QGm.sg.forEach(b=>g+=`<line x1="${r2(TX(b.a.x))}" y1="${r2(TY(b.a.y))}" x2="${r2(TX(b.b.x))}" y2="${r2(TY(b.b.y))}" style="stroke:var(--ink);stroke-width:1.6"/>`);
-  if(d.k==='N')ZB.forEach(z=>g+=qZeroMark(TX(z.a.x),TY(z.a.y),TX(z.b.x),TY(z.b.y),7));
+  QGm.sg.forEach(b=>{if(!trHide(b.i))g+=`<line x1="${r2(TX(b.a.x))}" y1="${r2(TY(b.a.y))}" x2="${r2(TX(b.b.x))}" y2="${r2(TY(b.b.y))}" style="stroke:var(--ink);stroke-width:1.6"/>`});
+  if(d.k==='N')ZB.forEach(z=>{if(trMark())g+=qZeroMark(TX(z.a.x),TY(z.a.y),TX(z.b.x),TY(z.b.y),7)});
   S.sup.forEach(o=>{const[X,Y]=qP(+o.x);if(isV(o))g+=`<g class="gsup">${supSVG(o.t,TX(X),TY(Y),0,bGQ(o))}</g>`;else if(o.t==='art'){g+=`<circle cx="${r2(TX(X))}" cy="${r2(TY(Y))}" r="4.5" class="art"/>`}});
   const labs=[];
   QGm.sg.forEach(b=>{const A0=qFl(b)?b.b:b.a,nx=b.lsn,ny=-b.lct;// lado positivo: −n (debajo de la barra con s hacia la derecha)
@@ -2620,9 +2635,9 @@ function qDiagrams(R){const sv=$('sd');if(!R.ok||!R.EL){sv.setAttribute('viewBox
    g+=`<text x="${r2(tx)}" y="${r2(ty)}" text-anchor="${Math.abs(dx)<0.3?'middle':dx>0?'start':'end'}" class="m" style="fill:${d.c};font-weight:500">${fx(L.v)}<tspan style="font-size:.82em"> ${d.u}</tspan></text>`});
   // letras de los nudos
   P.forEach(s=>{const[x_,y_]=qP(s);const k=qVAt(s);g+=`<text x="${r2(TX(x_)-8)}" y="${r2(TY(y_)-7)}" text-anchor="end" class="mut" style="font-weight:700;font-size:12px${k<0?';opacity:.75':''}">${letterAt(P,s)}</text>`});
-  top=oy-y0*K+A+30;QDG.pn.push({oy,t0,t1:top-8});if(j<2)g+=`<line x1="10" y1="${r2(top-8)}" x2="${W-10}" y2="${r2(top-8)}" style="stroke:var(--line)"/>`});
+  top=oy-y0*K+A+30;QDG.pn.push({oy,t0,t1:top-8});if(j<DGL.length-1)g+=`<line x1="10" y1="${r2(top-8)}" x2="${W-10}" y2="${r2(top-8)}" style="stroke:var(--line)"/>`});
  sv.setAttribute('viewBox',`0 0 ${W} ${r2(top)}`);sv.innerHTML=g+'<g id="qcur" style="pointer-events:none"></g>';sv.classList.remove('big');
- {const hh=$('dgh');if(hh)hh.innerHTML='N, V y Mf dibujados sobre cada barra, con las ordenadas perpendiculares a la barra · en cada barra, ⊕ hacia el lado de abajo mirándola con s hacia la derecha (en las verticales, s hacia arriba: ⊕ a la derecha) · el flector queda del lado de la cara traccionada · pasa el cursor cerca de una barra para leer sus valores'}}
+ {const hh=$('dgh');if(hh&&TRS)hh.innerHTML='Estructura articulada: las barras solo trabajan a axil (cortantes y flectores nulos), así que solo se dibuja el diagrama de axiles N, sobre cada barra · ⊕ tracción, ⊖ compresión · pasa el cursor cerca de una barra para leer su valor';else if(hh)hh.innerHTML='N, V y Mf dibujados sobre cada barra, con las ordenadas perpendiculares a la barra · en cada barra, ⊕ hacia el lado de abajo mirándola con s hacia la derecha (en las verticales, s hacia arriba: ⊕ a la derecha) · el flector queda del lado de la cara traccionada · pasa el cursor cerca de una barra para leer sus valores'}}
 
 /* lectura de valores en los diagramas de quebradas y pórticos: el cursor se imanta a la barra más cercana
    (y, cerca de ellos, a sus extremos y a los puntos con carga); la sección se marca en los tres diagramas */
@@ -2658,10 +2673,15 @@ function qSideForces(R,g,sm){const L=qLeftForces(R,g,sm,1),inL=new Set([...L.Fs,
  R.Q.forEach(q=>{if(q.g.i===g.i){const A=fl?q.x1:Math.max(q.x1,s),B=fl?Math.min(q.x2,s):q.x2;if(B-A>1e-12)Qs.push({q,A,B,part:B-A<q.x2-q.x1-1e-9})}else if(!L.side.has(q.g.ia))Qs.push({q,A:q.x1,B:q.x2,part:false})});
  const cnt=o=>{let n=0;o.Fs.forEach(f=>{if(f.kind==='re')f.us.forEach(u=>{if(Math.abs(u.v)>1e-9)n++});else n+=(Math.abs(f.fx)>1e-9)+(Math.abs(f.fy)>1e-9)});o.Cs.forEach(c=>{if(Math.abs(c.c)>1e-9)n++});n+=o.Qs.length*2;return n};
  const Rr={Fs,Cs,Qs};return{L,R:Rr,nL:cnt(L),nR:cnt(Rr)}}
+// contorno cerrado: la parte tomada es la barra sola, desde su origen hasta la sección (solo cuentan las fuerzas que caen dentro de la barra; lo de los nudos extremos va en los esfuerzos de su extremo)
+function qCycForces(R,g,sm){const s=qSc2s(g,sm),fl=qFl(g),Fs=[],Cs=[],Qs=[],inBar=x=>{if(qVAt(+x)>=0)return false;const h=qSegAt(+x);if(h.i!==g.i)return false;const u=qS2sc(g,+x);return u>1e-6&&u<sm-1e-9};
+ (R.PF||[]).forEach(f=>{if(inBar(f.x))Fs.push(f)});(R.PC||[]).forEach(c=>{if(inBar(c.x))Cs.push(c)});
+ R.Q.forEach(q=>{if(q.g.i!==g.i)return;const A=fl?Math.max(q.x1,s):q.x1,B=fl?q.x2:Math.min(q.x2,s);if(B-A>1e-12)Qs.push({q,A,B,part:B-A<q.x2-q.x1-1e-9})});
+ return{Fs,Cs,Qs}}
 function qTramos(R){const el=$('tramos');if(!R.ok||!R.EL){el.innerHTML=R.ok?'<div class="step"><p>No se han podido calcular los esfuerzos de las barras.</p></div>':'';return}
  const P=R.P;let h='';const cyc=R.cyc>0;
  h+=`<div class="step"><p><b>Leyes de esfuerzos en cada barra.</b> Cada barra tiene sus ejes locales: <b>s</b> a lo largo de la barra, medida desde su origen (el extremo de la izquierda; si la barra es vertical, el de abajo), y la perpendicular. En cada sección, <span class="cN">N</span> es la fuerza en la dirección de la barra (positiva si tracciona), <span class="cV">V</span> la perpendicular y <span class="cM">Mf</span> el momento; con el mismo criterio de signos que en la viga recta, mirando la barra con s hacia la derecha. Las fuerzas se proyectan sobre la barra (∥) y sobre su perpendicular (⊥), y cada componente vertical u horizontal da momento con su brazo: la distancia horizontal o vertical hasta la sección.${cyc?' <b>Contorno cerrado:</b> no se puede separar la estructura en dos partes con un solo corte, así que cada barra se estudia sola, con los esfuerzos de sus extremos obtenidos al resolver el sistema de nudos y barras.':' En cada tramo se corta la estructura por una sección y se toma la parte con menos fuerzas.'}</p></div>`;
- QGm.sg.forEach(g=>{const fl=qFl(g),kA=fl?g.ib:g.ia,kB=fl?g.ia:g.ib,nA=letterAt(P,QGm.vs[kA]),nB=letterAt(P,QGm.vs[kB]),c=g.lct,sn=g.lsn,th=Math.abs(g.lth),thS=fx(th)+'°',A0=fl?g.b:g.a;
+ QGm.sg.forEach(g=>{if(trSkipBar(g.i))return;const fl=qFl(g),kA=fl?g.ib:g.ia,kB=fl?g.ia:g.ib,nA=letterAt(P,QGm.vs[kA]),nB=letterAt(P,QGm.vs[kB]),c=g.lct,sn=g.lsn,th=Math.abs(g.lth),thS=fx(th)+'°',A0=fl?g.b:g.a;
   const hor=Math.abs(sn)<1e-9,ver=Math.abs(c)<1e-9,cosT=`cos ${thS}`,senT=`sen ${thS}`;
   // puntos de la barra (s local)
   const cuts=[0,g.len];P.forEach(x=>{const k=qVAt(x);if(k>=0)return;const hh=qSegAt(x);if(hh.i===g.i){const u=qS2sc(g,+x);if(u>1e-6&&u<g.len-1e-6)cuts.push(u)}});cuts.sort((a,b)=>a-b);
@@ -2669,14 +2689,14 @@ function qTramos(R){const el=$('tramos');if(!R.ok||!R.EL){el.innerHTML=R.ok?'<di
   h+=`<div class="step"><h3>Barra ${nA}${nB} · ${hor?'horizontal':ver?'vertical':`inclinada ${thS} con la horizontal`} · longitud ${fm2(g.len)} m</h3><p class="hint" style="margin:0">s se mide desde ${nA}${hor?' hacia la derecha':ver?' hacia arriba':g.lsn>0?' hacia arriba y a la derecha':' hacia abajo y a la derecha'}.${hor?'':ver?' En la barra vertical, ∥ es la dirección vertical y ⊥ la horizontal.':` Proyecciones: una fuerza vertical F da F·${senT} a lo largo de la barra y F·${cosT} perpendicular; una horizontal, F·${cosT} y F·${senT}.`}</p></div>`;
   for(let i=1;i<cuts.length;i++){const a=cuts[i-1],b=cuts[i];if(b-a<1e-6)continue;const sm=(a+b)/2,na=lab(a),nb=lab(b);
    let side=1,F=null;
-   if(!cyc){const sf=qSideForces(R,g,sm);side=sf.nR<sf.nL?-1:1;F=side>0?sf.L:sf.R}
+   if(!cyc){const sf=qSideForces(R,g,sm);side=sf.nR<sf.nL?-1:1;F=side>0?sf.L:sf.R}else F=qCycForces(R,g,sm);
    const sg=side>0?1:-1;// lado izquierdo: N = −Σ∥ ; derecho: N = +Σ∥
-   const PAR=[],PER=[],MOM=[],ARM=[],QL=[];
+   const PAR=[],PER=[],MOM=[],ARM=[],QL=[],NOTE=[];
    const comp2=(sx,sy,fxv,fyv,X,Y)=>{// componentes globales con sus símbolos
     if(Math.abs(fxv)>1e-12){const s0=Math.sign(fxv);if(!ver)PAR.push([s0*Math.sign(c)||s0,hor?sx:`${sx}·${cosT}`]);if(!hor)PER.push([-s0*Math.sign(sn),ver?sx:`${sx}·${senT}`]);const[as,at]=qArm(Y-A0.y,-sn,senT);if(as){MOM.push([-s0*as,`${sx}·${at}`]);ARM.push({X,Y,k:'x',t:at})}}
     if(Math.abs(fyv)>1e-12){const s0=Math.sign(fyv);if(!hor)PAR.push([s0*Math.sign(sn),ver?sy:`${sy}·${senT}`]);if(!ver)PER.push([s0,hor?sy:`${sy}·${cosT}`]);const[as,at]=qArm(X-A0.x,-c,cosT);if(as){MOM.push([s0*as,`${sy}·${at}`]);ARM.push({X,Y,k:'y',t:at})}}};
    const sym=(l,cc)=>symF(l,cc);
-   if(!cyc){F.Fs.forEach(f=>{if(f.kind==='re'){f.us.forEach(u=>{if(u.cm)return;const cr=u.cx*sn-u.cy*c;if(u.k==='b'&&Math.abs(cr)<1e-9){const dt=u.cx*c+u.cy*sn,[X_,Y_]=[f.X,f.Y],off=Math.abs((X_-A0.x)*sn-(Y_-A0.y)*c);if(off<1e-6){PAR.push([Math.sign(dt),unS(u)]);return}}comp2(symU(u,'x'),symU(u,'y'),u.cx,u.cy,f.X,f.Y)});return}
+   if(F){F.Fs.forEach(f=>{if(f.kind==='re'){f.us.forEach(u=>{if(u.cm)return;const cr=u.cx*sn-u.cy*c;if(u.k==='b'&&Math.abs(cr)<1e-9){const dt=u.cx*c+u.cy*sn,[X_,Y_]=[f.X,f.Y],off=Math.abs((X_-A0.x)*sn-(Y_-A0.y)*c);if(off<1e-6){PAR.push([Math.sign(dt),unS(u)]);return}}comp2(symU(u,'x'),symU(u,'y'),u.cx,u.cy,f.X,f.Y)});return}
      const l=f.l;if(l.ref==='b'){const hg=qSegAt(+l.x);if(hg.i===g.i){const[a1,b1]=comp({P:+l.P,dir:l.dir||'d',a:l.a??60});if(Math.abs(a1)>1e-12)PAR.push([Math.sign(a1),sym(l,'x')]);if(Math.abs(b1)>1e-12){PER.push([Math.sign(b1),sym(l,'y')]);const d=qS2sc(g,+l.x)-sm;MOM.push([Math.sign(b1)*Math.sign(d),`${sym(l,'y')}·${d>0?`(${fx(qS2sc(g,+l.x))} − s)`:`(s − ${fx(qS2sc(g,+l.x))})`}`])}return}
       comp2(fx(Math.abs(f.fx)),fx(Math.abs(f.fy)),f.fx,f.fy,f.X,f.Y);return}
      comp2(sym(l,'x'),sym(l,'y'),f.fx,f.fy,f.X,f.Y)});
@@ -2687,16 +2707,27 @@ function qTramos(R){const el=$('tramos');if(!R.ok||!R.EL){el.innerHTML=R.ok?'<di
       const ax=Math.abs(q.cx)<1e-9||Math.abs(q.cy)<1e-9;comp2(ax?Rs:fx(Math.abs(q.cx*Rq)),ax?Rs:fx(Math.abs(q.cy*Rq)),q.cx*Rq,q.cy*Rq,X,Y);return}
      // repartida que llega a la sección: tramo cargado de longitud u
      const c1=qS2sc(g,fl?B:A),c2=qS2sc(g,fl?A:B),U=side>0?(c1<1e-9?'s':`(s − ${fx(c1)})`):`(${fx(c2)} − s)`,uni=q.sh==='u';
-     if(!uni){PAR.push([0,'']);q._num=true;QL.push({q,A,B,lab:'R'});return}
-     const pr=(q.fac??1)!==1&&!loc,wpr=pr?(q.hor?senT:cosT):'',Lx=pr?`(${U}·${wpr})`:U,arm=(t)=>t==='1'?`${U}/2`:`(${U}·${t})/2`;
-     // carga oblicua: cada componente lleva su coseno o seno (respecto a la horizontal, o a la barra si es local)
-     const qa=Math.atan2(Math.abs(q.cy),Math.abs(q.cx))*180/Math.PI,obl=qa>1e-6&&qa<90-1e-6,fX=obl?`·cos ${fx(qa)}°`:'',fY=obl?`·sen ${fx(qa)}°`:'';
-     const mk=nmF=>{const Rs=`${nmF}·${Lx}`;return{Rs,sq:t=>pr&&t===wpr?`${nmF}·${Lx}²/2`:`${Rs}·${arm(t)}`}};let{Rs,sq}=mk(nm);
-     {const cq=Math.abs(q.q)*Math.hypot(q.cx,q.cy),u0=side>0?(c1<1e-9?0:c1):sm,u1=side>0?sm:c2,[Xr,Yr]=qP(qSc2s(g,(u0+u1)/2)),at=t=>t==='1'?`${U}/2`:`${U}·${t}/2`;QL.push({q,A,B,lab:`${loc?`${nm}·${U}`:Rs} = ${fx(cq)}·${U} kN`});if(!loc){if(Math.abs(q.cx)>1e-9&&!hor)ARM.push({X:Xr,Y:Yr,k:'x',t:at(ver?'1':senT)});if(Math.abs(q.cy)>1e-9&&!ver)ARM.push({X:Xr,Y:Yr,k:'y',t:at(hor?'1':cosT)})}}
-     if(loc){const b1=-q.cx*g.lsn+q.cy*g.lct,a1=q.cx*g.lct+q.cy*g.lsn,lb=Math.atan2(Math.abs(b1),Math.abs(a1))*180/Math.PI,ob=lb>1e-6&&lb<90-1e-6,fa=ob?`·cos ${fx(lb)}°`:'',fb=ob?`·sen ${fx(lb)}°`:'';if(Math.abs(a1)>1e-9)PAR.push([Math.sign(a1),`${nm}${fa}·${U}`]);if(Math.abs(b1)>1e-9){PER.push([Math.sign(b1),`${nm}${fb}·${U}`]);MOM.push([Math.sign(b1)*-side,`${nm}${fb}·${U}²/2`])}return}
-     if(Math.abs(q.cx)>1e-9){const s0=Math.sign(q.cx),nX=nm+fX;({Rs,sq}=mk(nX));if(!ver)PAR.push([s0,hor?Rs:`${Rs}·${cosT}`]);if(!hor)PER.push([-s0*Math.sign(sn),ver?Rs:`${Rs}·${senT}`]);if(!hor)MOM.push([s0*Math.sign(sn)*side,ver&&!pr?`${nX}·${U}²/2`:sq(ver?'1':senT)])}
-     if(Math.abs(q.cy)>1e-9){const s0=Math.sign(q.cy),nY=nm+fY;({Rs,sq}=mk(nY));if(!hor)PAR.push([s0*Math.sign(sn),ver?Rs:`${Rs}·${senT}`]);if(!ver)PER.push([s0,hor?Rs:`${Rs}·${cosT}`]);if(!ver)MOM.push([-s0*side,hor&&!pr?`${nY}·${U}²/2`:sq(hor?'1':cosT)])}})}
-   const num=F&&F.Qs.some(o=>o.q._num);if(F)F.Qs.forEach(o=>delete o.q._num);
+      let wFr=0,kkr=0;if(!uni){const fc=q.fac||1,secB=B<q.x2-1e-9,far=secB?A:B,wf=q.w0+q.k*(far-q.x1),kt=secB?q.k:-q.k;wFr=wf/fc;kkr=kt/(fc*fc)}// carga no uniforme: intensidad en el extremo lejano de la corte y variación hacia la sección
+      const pr=(q.fac??1)!==1&&!loc,wpr=pr?(q.hor?senT:cosT):'',Lx=pr?`(${U}·${wpr})`:U,arm=(t)=>t==='1'?`${U}/2`:`(${U}·${t})/2`,arm3=(t)=>t==='1'?`${U}/3`:`(${U}·${t})/3`;
+      // carga oblicua: cada componente lleva su coseno o seno (respecto a la horizontal, o a la barra si es local)
+      const qa=Math.atan2(Math.abs(q.cy),Math.abs(q.cx))*180/Math.PI,obl=qa>1e-6&&qa<90-1e-6,fX=obl?`·cos ${fx(qa)}°`:'',fY=obl?`·sen ${fx(qa)}°`:'';
+      // la parte cargada se descompone en un rectángulo (intensidad del extremo lejano) y un triángulo (lo que crece hacia la sección)
+      // la variación por metro se escribe como fracción (cambio de intensidad / longitud cargada) si no es un número redondo
+      const dRaw=Math.abs(q.w1-q.w0)/(q.fac||1),lPr=q.len*(q.fac||1),r2d=v=>Math.abs(+fx(v).replace(',','.')-v)<1e-6*Math.max(1,Math.abs(v)),kTxt=r2d(Math.abs(kkr))?fx(Math.abs(kkr)):`(${fx(dRaw)}/${fx(lPr)})`;
+      const parts=(uni?[{nmF:nm,ord:0,ps:1}]:[{v:wFr,ord:0},{v:kkr,ord:1}].filter(o=>Math.abs(o.v)>1e-9).map(o=>({nmF:o.ord?kTxt:fx(Math.abs(o.v)),ord:o.ord,ps:Math.sign(o.v)})));
+      if(!uni)NOTE.push(`Carga ${nm} (${q.sh==='tz'?'trapecial':'triangular'}): en el extremo de la parte tomada que queda más lejos de la sección vale ${fx(Math.abs(wFr))} kN/m${pr?' (por metro de proyección)':''} y ${kkr>=0?'aumenta':'disminuye'} ${r2d(Math.abs(kkr))?fx(Math.abs(kkr)):kTxt} kN/m por cada metro hacia la sección. Su resultante parcial es un rectángulo ${fx(Math.abs(wFr))}·u ${kkr>=0?'más':'menos'} un triángulo ${r2d(Math.abs(kkr))?fx(Math.abs(kkr)):kTxt}·u²/2 (con u = ${U.replace(/^\((.*)\)$/,'$1')}), con brazos u/2 y u/3 respecto a la sección.`);
+      const mk=(nmF,ord)=>ord?{Rs:`${nmF}·${Lx}²/2`,sq:t=>pr&&t===wpr?`${nmF}·${Lx}³/6`:`${nmF}·${Lx}²/2·${arm3(t)}`}:{Rs:`${nmF}·${Lx}`,sq:t=>pr&&t===wpr?`${nmF}·${Lx}²/2`:`${nmF}·${Lx}·${arm(t)}`};
+      {const cq=Math.abs(q.q)*Math.hypot(q.cx,q.cy),u0=side>0?(c1<1e-9?0:c1):sm,u1=side>0?sm:c2,[Xr,Yr]=qP(qSc2s(g,(u0+u1)/2)),at=t=>t==='1'?`${U}/2`:`${U}·${t}/2`,Ll=u1-u0,uc=side>0?sm-Ll/3:sm+Ll/3,[X3,Y3]=qP(qSc2s(g,uc)),at3=t=>t==='1'?`${U}/3`:`${U}·${t}/3`;
+       if(uni)QL.push({q,A,B,lab:`${loc?`${nm}·${U}`:mk(nm,0).Rs} = ${fx(cq)}·${U} kN`});
+       else QL.push({q,A,B,lab:`R = ${parts.map((o,i)=>(i?(o.ps<0?' − ':' + '):(o.ps<0?'−':''))+mk(o.nmF,o.ord).Rs).join('')} kN`});
+       if(!loc)parts.forEach(o=>{const[Xa,Ya]=o.ord?[X3,Y3]:[Xr,Yr],atf=o.ord?at3:at;if(Math.abs(q.cx)>1e-9&&!hor)ARM.push({X:Xa,Y:Ya,k:'x',t:atf(ver?'1':senT)});if(Math.abs(q.cy)>1e-9&&!ver)ARM.push({X:Xa,Y:Ya,k:'y',t:atf(hor?'1':cosT)})})}
+      parts.forEach(({nmF,ord,ps})=>{const lenT=ord?`${U}²/2`:U,momT=ord?`${U}³/6`:`${U}²/2`;
+       if(loc){const b1=-q.cx*g.lsn+q.cy*g.lct,a1=q.cx*g.lct+q.cy*g.lsn,lb=Math.atan2(Math.abs(b1),Math.abs(a1))*180/Math.PI,ob=lb>1e-6&&lb<90-1e-6,fa=ob?`·cos ${fx(lb)}°`:'',fb=ob?`·sen ${fx(lb)}°`:'';if(Math.abs(a1)>1e-9)PAR.push([ps*Math.sign(a1),`${nmF}${fa}·${lenT}`]);if(Math.abs(b1)>1e-9){PER.push([ps*Math.sign(b1),`${nmF}${fb}·${lenT}`]);MOM.push([ps*Math.sign(b1)*-side,`${nmF}${fb}·${momT}`])}return}
+       if(Math.abs(q.cx)>1e-9){const s0=ps*Math.sign(q.cx),nX=nmF+fX,{Rs,sq}=mk(nX,ord);if(!ver)PAR.push([s0,hor?Rs:`${Rs}·${cosT}`]);if(!hor)PER.push([-s0*Math.sign(sn),ver?Rs:`${Rs}·${senT}`]);if(!hor)MOM.push([s0*Math.sign(sn)*side,ver&&!pr?`${nX}·${momT}`:sq(ver?'1':senT)])}
+       if(Math.abs(q.cy)>1e-9){const s0=ps*Math.sign(q.cy),nY=nmF+fY,{Rs,sq}=mk(nY,ord);if(!hor)PAR.push([s0*Math.sign(sn),ver?Rs:`${Rs}·${senT}`]);if(!ver)PER.push([s0,hor?Rs:`${Rs}·${cosT}`]);if(!ver)MOM.push([-s0*side,hor&&!pr?`${nY}·${momT}`:sq(hor?'1':cosT)])}})})}
+   const num=false;
+   // contorno cerrado: en el origen de la barra actúan los esfuerzos de su extremo (fuerzas que el resto de la estructura ejerce sobre la barra, con sentido contrario al positivo)
+   if(cyc){const e0=qSec(R,g,0,1),sA=`<sub>${nA}</sub>`;if(Math.abs(e0.N)>1e-9)PAR.push([-1,`N${sA}`]);if(Math.abs(e0.V)>1e-9){PER.push([-1,`V${sA}`]);MOM.push([1,`V${sA}·s`])}if(Math.abs(e0.M)>1e-9)MOM.push([-1,`Mf${sA}`])}
    const cl=a=>a.filter(t=>t[0]!==0&&t[1]);const PA=cl(PAR),PE=cl(PER),MO=cl(MOM);
    const f=k=>s=>{const e=cyc?qSec(R,g,s,1):qSecCut(R,g,s,1);return e[k]},CN=qFit(f('N'),a,b),CV=qFit(f('V'),a,b),CM=qFit(f('M'),a,b);
    const symJ=ts=>ts.length?ts.map((t,i)=>(t[0]<0?(i?' − ':'−'):(i?' + ':''))+t[1]).join(''):'0',neg=ts=>ts.map(t=>[-t[0],t[1]]);
@@ -2710,14 +2741,14 @@ function qTramos(R){const el=$('tramos');if(!R.ok||!R.EL){el.innerHTML=R.ok?'<di
    const row=(lb,cls,k)=>`<tr><td class="${cls}">${lb}</td>${ev.map((e,i)=>`<td class="rv${pts[i].mx?' mx':''}">${fx(e[k])}</td>`).join('')}</tr>`;
    const ext=rIn.map(u=>`<p class="hint">V = 0 en s = <span class="rv">${fx(u)} m</span> → Mf extremo = <span class="rv">${fx(qSec(R,g,u,1).M)} kN·m</span></p>`).join('');
    const law=kind===3?'Carga triangular: V parabólica y Mf cúbica':kind===2?'Carga repartida: V lineal y Mf parabólica':kind===1?'V constante y Mf lineal':'Mf constante';
-   const sideTxt=cyc?`Se toma la barra sola, desde ${nA}: en ${nA} actúan los esfuerzos de ese extremo, ${(()=>{const e=qSec(R,g,0,1);return `N<sub>${nA}</sub> = ${fx(e.N)} kN, V<sub>${nA}</sub> = ${fx(e.V)} kN y Mf<sub>${nA}</sub> = ${fx(e.M)} kN·m`})()}, calculados con el sistema de nudos y barras.`:side>0?`Se corta en una sección del tramo y se toma la parte de la estructura del lado de ${nA} (origen de s): tiene menos fuerzas.`:`Se corta en una sección del tramo y se toma la parte de la estructura del lado de ${nB}: tiene menos fuerzas. Con las fuerzas de ese lado, los esfuerzos de la sección van en sentido contrario: N = ΣF<sub>∥</sub>, V = ΣF<sub>⊥</sub> y Mf = ΣM.`;
-   const Z=!cyc&&!PA.length&&!PE.length&&!MO.length&&!num;
-   h+=`<div class="tr"><div class="trh"><h3 class="trn">Barra ${nA}${nB} · tramo ${na}${nb} <span class="tri">${fm2(a)} ≤ s ≤ ${fm2(b)} m</span>${side<0?'<span class="trd"> · con la parte del lado de '+nB+'</span>':''}</h3></div><div class="trsk"><div class="trsg">${CONV}</div>${qCutSVG(R,g,sm,side,cyc,ARM,QL)}</div><p class="hint trx">${sideTxt} ΣF<sub>∥</sub> = 0 da <span class="cN">N</span>, ΣF<sub>⊥</sub> = 0 da <span class="cV">V</span> y ΣM = 0 en el punto de la sección da <span class="cM">Mf</span> (momentos antihorarios positivos).</p>`+
+   const sideTxt=cyc?`Se toma la barra sola, desde ${nA}: en ${nA} actúan los esfuerzos de ese extremo, ${(()=>{const e=qSec(R,g,0,1);return `N<sub>${nA}</sub> = ${fx(e.N)} kN, V<sub>${nA}</sub> = ${fx(e.V)} kN y Mf<sub>${nA}</sub> = ${fx(e.M)} kN·m`})()}, calculados con el sistema de nudos y barras. Sobre la barra, el resto de la estructura ejerce en ${nA} las fuerzas y el momento de esos esfuerzos con sentido contrario al positivo, y con el resto de las cargas de la barra hasta la sección se plantea el equilibrio.`:side>0?`Se corta en una sección del tramo y se toma la parte de la estructura del lado de ${nA} (origen de s): tiene menos fuerzas.`:`Se corta en una sección del tramo y se toma la parte de la estructura del lado de ${nB}: tiene menos fuerzas. Con las fuerzas de ese lado, los esfuerzos de la sección van en sentido contrario: N = ΣF<sub>∥</sub>, V = ΣF<sub>⊥</sub> y Mf = ΣM.`;
+   const Z=!PA.length&&!PE.length&&!MO.length&&!num;
+   h+=`<div class="tr"><div class="trh"><h3 class="trn">Barra ${nA}${nB} · tramo ${na}${nb} <span class="tri">${fm2(a)} ≤ s ≤ ${fm2(b)} m</span>${side<0?'<span class="trd"> · con la parte del lado de '+nB+'</span>':''}</h3></div><div class="trsk"><div class="trsg">${CONV}</div>${qCutSVG(R,g,sm,side,cyc,ARM,QL)}</div><p class="hint trx">${sideTxt} ΣF<sub>∥</sub> = 0 da <span class="cN">N</span>, ΣF<sub>⊥</sub> = 0 da <span class="cV">V</span> y ΣM = 0 en el punto de la sección da <span class="cM">Mf</span> (momentos antihorarios positivos).${NOTE.length?' '+NOTE.join(' '):''}</p>`+
    (Z?`<div class="treq tz"><h4 class="trt">Tramo sin esfuerzos.</h4><p>En la parte que se ha tomado no hay ninguna fuerza ni momento: no hay nada que equilibrar.</p><p class="tzr"><span class="cN">N</span> = 0, <span class="cV">V</span> = 0 y <span class="cM">Mf</span> = 0 en todo el tramo ${na}${nb}.</p></div>`:
-   `<div class="treq"><h4 class="trt">Leyes de esfuerzos. <span class="trk">${law}.</span></h4>${cyc||num?`<p class="hint treqh">${num?'Con carga no uniforme en el tramo, la resultante parcial depende de s: las leyes se dan ya operadas.':'Las leyes se dan ya operadas a partir de los esfuerzos del extremo.'}</p>`:eq('ΣF<sub>∥</sub>',PA,'<span class="cN">N</span>')+eq('ΣF<sub>⊥</sub>',PE,'<span class="cV">V</span>')+eq('ΣM<sub>sección</sub>',MO,'<span class="cM">Mf</span>')+'<p class="hint treqh">Despejando:</p>'}
-   <div class="eq"><span class="cN">N</span> = <span class="rv">${!cyc&&!num&&PA.length?symJ(sg>0?neg(PA):PA)+' = ':''}${qPolyS(CN)}</span></div>
-   <div class="eq"><span class="cV">V</span> = <span class="rv">${!cyc&&!num&&PE.length?symJ(sg>0?neg(PE):PE)+' = ':''}${qPolyS(CV)}</span></div>
-   ${!cyc&&!num&&MO.length?`<div class="eq"><span class="cM">Mf</span> = <span class="rv">${symJ(sg>0?neg(MO):MO)}</span></div><div class="eq">&nbsp;&nbsp;&nbsp;= <span class="rv">${qPolyS(CM)}</span></div>`:`<div class="eq"><span class="cM">Mf</span> = <span class="rv">${qPolyS(CM)}</span></div>`}</div>
+   `<div class="treq"><h4 class="trt">Leyes de esfuerzos. <span class="trk">${law}.</span></h4>${eq('ΣF<sub>∥</sub>',PA,'<span class="cN">N</span>')+eq('ΣF<sub>⊥</sub>',PE,'<span class="cV">V</span>')+eq('ΣM<sub>sección</sub>',MO,'<span class="cM">Mf</span>')+'<p class="hint treqh">Despejando:</p>'}
+   <div class="eq"><span class="cN">N</span> = <span class="rv">${PA.length?symJ(sg>0?neg(PA):PA)+' = ':''}${qPolyS(CN)}</span></div>
+   <div class="eq"><span class="cV">V</span> = <span class="rv">${PE.length?symJ(sg>0?neg(PE):PE)+' = ':''}${qPolyS(CV)}</span></div>
+   ${MO.length?`<div class="eq"><span class="cM">Mf</span> = <span class="rv">${symJ(sg>0?neg(MO):MO)}</span></div><div class="eq">&nbsp;&nbsp;&nbsp;= <span class="rv">${qPolyS(CM)}</span></div>`:`<div class="eq"><span class="cM">Mf</span> = <span class="rv">${qPolyS(CM)}</span></div>`}</div>
    <div class="trr"><div class="tvw"><table class="tv"><thead><tr><th></th>${pts.map(p=>`<th${p.mx?' class="mx"':''}>${p.h}</th>`).join('')}</tr></thead><tbody>${row('N (kN)','cN','N')}${row('V (kN)','cV','V')}${row('Mf (kN·m)','cM','M')}</tbody></table></div>${ext}</div>`)+`</div>`}});
  el.innerHTML=h.replace(/<span class="r">([\s\S]*?)<\/span>/g,'$1');
  {const t=$('xvt');if(t)t.textContent='s';const pp=t&&t.parentNode;if(pp)pp.innerHTML='En cada barra se mide <span id="xvt">s</span> desde su origen (el extremo de la izquierda o, si es vertical, el de abajo).'}}
@@ -2732,7 +2763,7 @@ function qCutSVG(R,g,sm,side,cyc,ARM,QL){ARM=ARM||[];QL=QL||[];const sd=cyc?null
   const SG=[];QGm.sg.forEach(h=>{if(inBar(h))SG.push([T(h.a.x,h.a.y),T(h.b.x,h.b.y)])});SG.push([T(E.x,E.y),[X,Y]]);QGm.sg.forEach(h=>{if(inBar(h))o+=`<line x1="${r2(QX(h.a.x))}" y1="${r2(QY(h.a.y))}" x2="${r2(QX(h.b.x))}" y2="${r2(QY(h.b.y))}" class="beam"/>`});
   {const[ex,ey]=T(E.x,E.y),d=[X-ex,Y-ey],m=Math.hypot(...d)||1,u=[d[0]/m,d[1]/m];o+=`<line x1="${r2(ex)}" y1="${r2(ey)}" x2="${r2(X)}" y2="${r2(Y)}" class="beam"/><line x1="${r2(X)}" y1="${r2(Y)}" x2="${r2(X+u[0]*34)}" y2="${r2(Y+u[1]*34)}" style="stroke:var(--line);stroke-width:3;stroke-dasharray:4 4"/>`}
   // articulaciones y nudos de la parte
-  S.Q.pts.forEach((v,k)=>{if(QGm.deg[k]<2)return;const sv=QGm.vs[k];if(!inPart(sv)&&!(Math.abs(v.x-E.x)<1e-9&&Math.abs(v.y-E.y)<1e-9))return;const ob=S.sup.find(o=>(o.t==='nudo'||o.t==='art')&&Math.abs(+o.x-sv)<1e-6);if(ob&&ob.t==='art')o+=`<circle cx="${r2(QX(v.x))}" cy="${r2(QY(v.y))}" r="6" class="art"/>`});
+  S.Q.pts.forEach((v,k)=>{if(QGm.deg[k]<2)return;const sv=QGm.vs[k];if(!inPart(sv)&&!(Math.abs(v.x-E.x)<1e-9&&Math.abs(v.y-E.y)<1e-9))return;const ob=S.sup.find(o=>(o.t==='nudo'||o.t==='art')&&Math.abs(+o.x-sv)<1e-6);if(ob&&ob.t==='art')o+=`<circle cx="${r2(QX(v.x))}" cy="${r2(QY(v.y))}" r="6" class="art"/>`;else if(ob&&ob.t==='nudo'&&qRelPlan(k)&&qRelPlan(k).solo)o+=`<circle cx="${r2(QX(v.x))}" cy="${r2(QY(v.y))}" r="6" class="art"/>`});
   // repartidas de la parte: banda rellena y resultante con su valor
   ST.band=QL.length>0||cyc&&R.Q.some(q=>q.g.i===g.i);const noLab=t=>t.replace(/<text[^>]*class="lt q\d"[^>]*>[\s\S]*?<\/text>/,'');QL.forEach(({q,A,B,lab})=>{o+=noLab(qLoadSVG(qClipL(q.l,A,B),R,true));const rs=qResSVG(q,A,B,lab);if(rs)o+=rs.svg});
   if(cyc)R.Q.forEach(q=>{if(q.g.i!==g.i)return;const sc=qSc2s(g,sm),A=side>0===!qFl(g)?q.x1:Math.max(q.x1,sc),B=side>0===!qFl(g)?Math.min(q.x2,sc):q.x2;if(B-A<1e-9)return;o+=noLab(qLoadSVG(qClipL(q.l,A,B),R,true));const r=qR(q,A,B),rs=qResSVG(q,A,B,`R = ${fx(Math.abs(r.R)*Math.hypot(q.cx,q.cy))} kN`);if(rs)o+=rs.svg});
@@ -2741,6 +2772,14 @@ function qCutSVG(R,g,sm,side,cyc,ARM,QL){ARM=ARM||[];QL=QL||[];const sd=cyc?null
    const[dx,dy]=qScr([f.fx,f.fy]),A_=qArrPts([PX,PY],[dx,dy],46,SG),tip=A_.tip,tl=A_.tl,ld=[A_.lab[0]-PX,A_.lab[1]-PY];o+=arrow(tl[0],tl[1],tip[0],tip[1],'ld lp','ldf',10)+`<text x="${r2(A_.lab[0])}" y="${r2(A_.lab[1]+(ld[1]<-8?-2:ld[1]>8?12:4))}" text-anchor="${Math.abs(ld[0])<8?'middle':ld[0]<0?'end':'start'}" class="lt">${nmS(f.l.id)} = ${fx(Math.hypot(f.fx,f.fy))} kN</text>`});
   R.PC.forEach(c=>{if(!inPart(c.x))return;const[PX,PY]=T(...qP(c.x));if(c.kind==='re'){if(Math.abs(c.um.v)<1e-9)return;o+=momSVG(PX,PY,Math.sign(c.um.v),'rk','rkf',18)+`<text x="${r2(PX+22)}" y="${r2(PY-18)}" class="rk">${c.um.n[0]}<tspan baseline-shift="sub" font-size="75%">${c.um.n.slice(1)}</tspan> = ${fx(Math.abs(c.um.v))} kN·m</text>`;return}
    o+=momSVG(PX,PY,Math.sign(c.c),'ld','ldf',16)+`<text x="${r2(PX+20)}" y="${r2(PY-18)}" class="lt">${nmS(c.l.id)} = ${fx(Math.abs(c.c))} kN·m</text>`});
+  // barra tomada sola: esfuerzos del extremo de origen (calculados con el sistema) que el resto de la estructura ejerce sobre la barra, con sentido contrario al positivo
+  if(cyc&&side>0){const e0=qSec(R,g,0,1),nE=letterAt(R.P,qFl(g)?g.s1:g.s0),[ex,ey]=T(E.x,E.y),tx=g.lct,ty=-g.lsn,vx0=g.lsn,vy0=g.lct;
+   const lbl=(nm,v,u)=>`<tspan>${nm}</tspan><tspan baseline-shift="sub" font-size="75%">${nE}</tspan> = ${fx(v)} ${u}`;
+   const one=(val,dx,dy,cls)=>{if(Math.abs(val)<1e-9)return;const m=Math.hypot(dx,dy)||1,dn=[-Math.sign(val)*dx/m,-Math.sign(val)*dy/m],into=dn[0]*tx+dn[1]*ty>.5,L=44,
+    tail=into?[ex-dn[0]*L,ey-dn[1]*L]:[ex+dn[0]*4,ey+dn[1]*4],tip=into?[ex-dn[0]*3,ey-dn[1]*3]:[ex+dn[0]*L,ey+dn[1]*L],far=into?tail:tip,sx_=into?-1:1,lx=far[0]+dn[0]*sx_*7,ly=far[1]+dn[1]*sx_*7,hz=Math.abs(dn[0])>.5,an=hz?(dn[0]*sx_>0?'start':'end'):'middle';
+    ST.pts.push(tail,tip,[lx+(an==='end'?-130:an==='start'?130:0),ly]);o+=arrow(tail[0],tail[1],tip[0],tip[1],'ld '+cls,'ldf '+cls,9)+`<text x="${r2(lx)}" y="${r2(ly+(hz?4:dn[1]*sx_>0?10:-2))}" text-anchor="${an}" style="font-weight:700;fill:var(--${cls})">${lbl(cls==='cN'?'N':'V',val,'kN')}</text>`};
+   one(e0.N,tx,ty,'cN');one(e0.V,vx0,vy0,'cV');
+   if(Math.abs(e0.M)>1e-9)o+=momSVG(ex,ey,-Math.sign(e0.M),'ld cM','ldf cM',16)+`<text x="${r2(ex-4)}" y="${r2(ey+50)}" text-anchor="end" style="font-weight:700;fill:var(--cM)">${lbl('Mf',e0.M,'kN·m')}</text>`}
   // brazos hasta la sección (los mismos que en ΣM)
   const seen=new Set(['s',`${fx(g.len)} − s`].map(t=>'y|'+t+'|'+fx(0)));ARM.forEach(a=>{const tt=a.t.replace(/^\((.*)\)$/,'$1');if(tt==='s'||tt===`${fx(g.len)} − s`){const[ax_,ay_]=T(a.X,a.Y);if(Math.abs((ax_-X)*g.lsn+(ay_-Y)*g.lct)<2)return}const key=a.k+'|'+a.t+'|'+fx(a.k==='y'?a.X:a.Y);if(seen.has(key))return;seen.add(key);arm+=qArmDim([X,Y],T(a.X,a.Y),a.k==='y'?[0,1]:[1,0],a.t,ST)});
   // cota de s a lo largo de la barra, por el lado contrario a las cargas
@@ -2762,10 +2801,462 @@ function qCutSVG(R,g,sm,side,cyc,ARM,QL){ARM=ARM||[];QL=QL||[];const sd=cyc?null
   R.P.forEach(s=>{const[x_,y_]=qP(s);if(!inPart(s)&&!(Math.abs(x_-E.x)<1e-9&&Math.abs(y_-E.y)<1e-9))return;const[px,py]=T(x_,y_);o+=`<text x="${r2(px+9)}" y="${r2(py-8)}" class="lt" style="font-weight:700;fill:var(--mut)">${letterAt(R.P,s)}</text>`});
   return `<svg class="sk skq skc" role="img" aria-label="Parte de la estructura tomada en el corte, con sus fuerzas y los esfuerzos de la sección">${o}${arm?`<g class="arm">${arm}</g>`:''}</svg>`}finally{QV=V0}}
 
+/* ---------- Estructuras articuladas (cerchas): método de los nudos y método de las secciones ----------
+   Modelo independiente de la interfaz:
+     M = { nodes:[{n:'A',x,y}], bars:[{a:i,b:j}] (índices de nudo), sups:[{k:i,t:'fijo'|'movil'|'biela',ang:grados}],
+           F:[{k:i,fx,fy,n:'P₁'}] }
+   ang: dirección de la reacción respecto a la horizontal (90 = vertical) en apoyo móvil y biela.
+   Convenio de clase: el esfuerzo de cada barra se supone de tracción (la flecha sale del nudo); un valor negativo es compresión.
+   Todo lo que se resuelve paso a paso se contrasta con la solución del sistema completo (2 ecuaciones por nudo). */
+const TR=(()=>{
+const EPS=1e-9,TOL=1e-6;
+const f2=v=>{const r=Math.abs(v)<5e-5?0:v;return r.toFixed(2).replace('.',',').replace(/^-0,00$/,'0,00')};
+const deg=r=>r*180/Math.PI;
+// eliminación gaussiana con pivote parcial; devuelve {x, rank}
+function gauss(A,b){const m=A.length,n=A[0]?A[0].length:0,M=A.map((r,i)=>[...r,b[i]]);let row=0;const piv=[];
+ for(let c=0;c<n&&row<m;c++){let p=row;for(let i=row+1;i<m;i++)if(Math.abs(M[i][c])>Math.abs(M[p][c]))p=i;if(Math.abs(M[p][c])<1e-10)continue;
+  [M[row],M[p]]=[M[p],M[row]];for(let i=0;i<m;i++)if(i!==row){const f=M[i][c]/M[row][c];if(f)for(let j=c;j<=n;j++)M[i][j]-=f*M[row][j]}piv.push(c);row++}
+ const x=Array(n).fill(0);piv.forEach((c,i)=>x[c]=M[i][n]/M[i][c]);
+ let ok=true;for(let i=row;i<m;i++)if(Math.abs(M[i][n])>1e-7)ok=false;return{x,rank:row,ok}}
+function rankOf(A){if(!A.length)return 0;return gauss(A,A.map(()=>0)).rank}
+
+// geometría auxiliar
+function barGeo(M){return M.bars.map((b,i)=>{const A=M.nodes[b.a],B=M.nodes[b.b],dx=B.x-A.x,dy=B.y-A.y,L=Math.hypot(dx,dy);
+ return{...b,i,L,ux:dx/L,uy:dy/L,name:b.name||(A.n+B.n)}})}
+// incógnitas de reacción: {k, ux, uy, name}
+function reacUnk(M){if(M.R)return M.R.map(r=>({...r}));const R=[];M.sups.forEach(s=>{const n=M.nodes[s.k].n;
+ if(s.t==='fijo'){R.push({k:s.k,ux:1,uy:0,name:n+'x',axis:'x'});R.push({k:s.k,ux:0,uy:1,name:n+'y',axis:'y'})}
+ else if(s.t==='movil'||s.t==='biela'){const a=(s.ang==null?90:s.ang)*Math.PI/180;let ux=Math.cos(a),uy=Math.sin(a);if(Math.abs(ux)<1e-12)ux=0;if(Math.abs(uy)<1e-12)uy=0;
+  // sentido positivo: hacia arriba, o hacia la derecha si es horizontal
+  if(uy<-1e-12||(Math.abs(uy)<1e-12&&ux<0)){ux=-ux;uy=-uy}
+  R.push({k:s.k,ux,uy,name:n+(Math.abs(ux)<1e-12?'y':Math.abs(uy)<1e-12?'x':''),axis:Math.abs(ux)<1e-12?'y':Math.abs(uy)<1e-12?'x':'a',ang:s.ang})}
+ else R.push({k:s.k,bad:s.t})});return R}
+
+// sistema completo: 2 ecuaciones por nudo, incógnitas = esfuerzos de barra + reacciones
+function fullSystem(M,G,R){const n=M.nodes.length,nb=G.length,A=[],b=[];
+ for(let k=0;k<n;k++){const rx=Array(nb+R.length).fill(0),ry=Array(nb+R.length).fill(0);
+  G.forEach((g,i)=>{if(g.a===k){rx[i]+=g.ux;ry[i]+=g.uy}else if(g.b===k){rx[i]-=g.ux;ry[i]-=g.uy}});
+  R.forEach((r,j)=>{if(r.k===k){rx[nb+j]+=r.ux;ry[nb+j]+=r.uy}});
+  let fx=0,fy=0;M.F.forEach(f=>{if(f.k===k){fx+=f.fx;fy+=f.fy}});A.push(rx,ry);b.push(-fx,-fy)}
+ return{A,b}}
+
+/* clasificación: isostática, hiperestática o mecanismo */
+function classify(M){const G=barGeo(M),R=reacUnk(M),n=M.nodes.length,b=G.length,r=R.length,err=[];
+ if(R.some(x=>x.bad))err.push('En una estructura articulada los vínculos exteriores son apoyos fijos, apoyos móviles o bielas: un empotramiento impediría el giro de las barras.');
+ G.forEach(g=>{if(g.L<EPS)err.push(`La barra ${g.name} tiene longitud nula.`)});
+ if(err.length)return{ok:false,err,G,R};
+ const{A}=fullSystem(M,G,R),rk=rankOf(A),nu=b+r,ne=2*n;
+ const info={n,b,r,ne,nu,rk};
+ if(M.known)return{ok:true,err:[],G,R,info};
+ if(nu<ne)return{ok:false,err:[`<b>Mecanismo.</b> Hay ${b} barras y ${r} reacciones: ${nu} incógnitas para ${ne} ecuaciones (2 por cada uno de los ${n} nudos). Faltan ${ne-nu} barras o vínculos (b + r = 2n).`],G,R,info};
+ if(nu>ne)return{ok:false,err:[`<b>Hiperestática.</b> Hay ${b} barras y ${r} reacciones: ${nu} incógnitas para ${ne} ecuaciones (2 por nudo). Sobran ${nu-ne}: en clase solo resolvemos estructuras articuladas isostáticas (b + r = 2n).`],G,R,info};
+ if(rk<ne)return{ok:false,err:[`<b>Mecanismo (forma crítica).</b> Se cumple b + r = 2n (${b} + ${r} = ${ne}), pero la disposición de barras y vínculos no es estable: alguna parte puede moverse. Revisa la triangulación y que las reacciones no sean concurrentes ni paralelas.`],G,R,info};
+ return{ok:true,err:[],G,R,info}}
+
+/* reacciones con las tres ecuaciones de equilibrio global (r = 3) y comprobación con momentos en otro punto */
+function lineX(P,u,Q,v){const d=u.x*v.y-u.y*v.x;if(Math.abs(d)<1e-12)return null;const t=((Q.x-P.x)*v.y-(Q.y-P.y)*v.x)/d;return{x:P.x+t*u.x,y:P.y+t*u.y}}
+// momento (antihorario +) respecto a O de una fuerza (fx,fy) aplicada en P
+const mom=(O,P,fx,fy)=>(P.x-O.x)*fy-(P.y-O.y)*fx;
+function reactions(M,C){const R=C.R,N=M.nodes;if(R.length!==3)return null;
+ const steps=[],val=Array(R.length).fill(null);
+ // punto de momentos: donde concurren dos reacciones (normalmente el apoyo fijo)
+ let O=null,oName='',iSolve=-1;
+ for(let i=0;i<3&&!O;i++)for(let j=i+1;j<3&&!O;j++){const P=N[R[i].k],Q=N[R[j].k];const X=R[i].k===R[j].k?{x:P.x,y:P.y}:lineX(P,{x:R[i].ux,y:R[i].uy},Q,{x:R[j].ux,y:R[j].uy});
+  if(X){const z=3-i-j;if(Math.abs(mom(X,N[R[z].k],R[z].ux,R[z].uy))>1e-9){O=X;iSolve=z;oName=R[i].k===R[j].k?N[R[i].k].n:`el punto de corte de las rectas de ${R[i].name} y ${R[j].name}`}}}
+ const sumM=(O,excl)=>{let s=0;M.F.forEach(f=>s+=mom(O,N[f.k],f.fx,f.fy));R.forEach((r,j)=>{if(val[j]!=null&&j!==excl)s+=val[j]*mom(O,N[r.k],r.ux,r.uy)});return s};
+ if(O){const z=iSolve,c=mom(O,N[R[z].k],R[z].ux,R[z].uy),s=sumM(O,z);val[z]=-s/c;steps.push({eq:'M',O,oName,solves:[z],terms:termsM(M,R,O,val,z)})}
+ // las otras dos: ΣFx y ΣFy (o un sistema 2x2 si ninguna es pura)
+ const rest=[0,1,2].filter(j=>val[j]==null);
+ const Fx=M.F.reduce((a,f)=>a+f.fx,0),Fy=M.F.reduce((a,f)=>a+f.fy,0);
+ const ex=()=>Fx+R.reduce((a,r,j)=>a+(val[j]!=null?val[j]*r.ux:0),0),ey=()=>Fy+R.reduce((a,r,j)=>a+(val[j]!=null?val[j]*r.uy:0),0);
+ const solveDir=(comp)=>{const free=rest.filter(j=>val[j]==null&&Math.abs(comp==='x'?R[j].ux:R[j].uy)>1e-12);if(free.length!==1)return false;
+  const j=free[0],others=rest.filter(q=>q!==j&&val[q]==null);if(others.some(q=>Math.abs(comp==='x'?R[q].ux:R[q].uy)>1e-12))return false;
+  const s=comp==='x'?ex():ey();val[j]=-s/(comp==='x'?R[j].ux:R[j].uy);steps.push({eq:'F'+comp,solves:[j]});return true};
+ for(let t=0;t<3;t++){if(!solveDir('x'))solveDir('y')}
+ if(rest.some(j=>val[j]==null)){// sistema 2x2 con ΣFx y ΣFy
+  const js=rest.filter(j=>val[j]==null),A=[js.map(j=>R[j].ux),js.map(j=>R[j].uy)],g=gauss(A,[-ex(),-ey()]);js.forEach((j,q)=>val[j]=g.x[q]);steps.push({eq:'Fxy',solves:js})}
+ // comprobación: momentos respecto a otro nudo (el más alejado de O)
+ let best=null,bd=-1;N.forEach((P,k)=>{const d=O?Math.hypot(P.x-O.x,P.y-O.y):0;if(d>bd+1e-9){bd=d;best=k}});
+ const chk=best!=null?{k:best,O:N[best],res:sumM(N[best],-1)}:null;
+ return{val,steps,check:chk}}
+function termsM(M,R,O,val,z){const N=M.nodes,t=[];M.F.forEach(f=>{const m=mom(O,N[f.k],f.fx,f.fy);if(Math.abs(m)>1e-12)t.push({n:f.n,m})});return t}
+
+/* barras nulas (casos particulares), sin calcular nada */
+function zeroBars(M,C){const G=C.G,n=M.nodes.length,loaded=Array(n).fill(false);
+ M.F.forEach(f=>{if(Math.hypot(f.fx,f.fy)>1e-12)loaded[f.k]=true});C.R.forEach(r=>loaded[r.k]=true);
+ const zero=new Set(),why=[];let ch=true;
+ while(ch){ch=false;for(let k=0;k<n;k++){if(loaded[k])continue;const bs=G.filter(g=>!zero.has(g.i)&&(g.a===k||g.b===k));
+  const dir=g=>g.a===k?[g.ux,g.uy]:[-g.ux,-g.uy];const par=(g,h)=>{const[a,b]=dir(g),[c,d]=dir(h);return Math.abs(a*d-b*c)<1e-9};
+  if(bs.length===2&&!par(bs[0],bs[1])){bs.forEach(g=>zero.add(g.i));why.push({k,bars:bs.map(g=>g.i),c:2});ch=true}
+  else if(bs.length===3){for(let q=0;q<3;q++){const o=bs.filter((_,j)=>j!==q);if(par(o[0],o[1])&&!par(o[0],bs[q])){zero.add(bs[q].i);why.push({k,bars:[bs[q].i],col:o.map(g=>g.i),c:3});ch=true;break}}}}}
+ return{zero,why}}
+
+/* método de los nudos: orden de recorrido y resolución de cada nudo */
+function joints(M,C,RV){const G=C.G,R=C.R,N=M.nodes,n=N.length,Nb=Array(G.length).fill(null),done=Array(n).fill(false),order=[];
+ const barsAt=k=>G.filter(g=>g.a===k||g.b===k);
+ const uAt=(g,k)=>g.a===k?[g.ux,g.uy]:[-g.ux,-g.uy];
+ // incógnitas de un nudo: esfuerzos de barras aún desconocidos y reacciones (o fuerzas de unión) aún desconocidas
+ const unkAt=k=>[...barsAt(k).filter(g=>Nb[g.i]==null).map(g=>{const[ux,uy]=uAt(g,k);return{kind:'N',i:g.i,n:g.name,ux,uy}}),
+  ...R.map((r,j)=>({r,j})).filter(o=>o.r.k===k&&RV[o.j]==null).map(o=>({kind:'R',j:o.j,n:o.r.name,ux:o.r.ux,uy:o.r.uy}))];
+ const forcesAt=k=>{let sx=0,sy=0;const known=[];
+  M.F.forEach(f=>{if(f.k===k&&Math.hypot(f.fx,f.fy)>1e-12){sx+=f.fx;sy+=f.fy;known.push({kind:'F',n:f.n,fx:f.fx,fy:f.fy,re:f.re})}});
+  R.forEach((r,j)=>{if(r.k===k&&RV[j]!=null){sx+=RV[j]*r.ux;sy+=RV[j]*r.uy;if(Math.abs(RV[j])>1e-12)known.push({kind:'R',n:r.name,fx:RV[j]*r.ux,fy:RV[j]*r.uy,v:RV[j],ux:r.ux,uy:r.uy})}});
+  barsAt(k).forEach(g=>{if(Nb[g.i]!=null){const[ux,uy]=uAt(g,k);sx+=Nb[g.i]*ux;sy+=Nb[g.i]*uy;known.push({kind:'N',i:g.i,n:g.name,v:Nb[g.i],ux,uy,fx:Nb[g.i]*ux,fy:Nb[g.i]*uy})}});
+  return{sx,sy,known}};
+ for(let guard=0;guard<n+2;guard++){
+  let best=null;
+  for(let k=0;k<n;k++){if(done[k])continue;const unk=unkAt(k),fo=forcesAt(k);
+   const hasKnown=fo.known.length>0;
+   if(unk.length>2||(!hasKnown&&unk.length))continue;
+   if(unk.length===2&&Math.abs(unk[0].ux*unk[1].uy-unk[0].uy*unk[1].ux)<1e-9)continue;
+   // preferencia: nudos con dos incógnitas y, entre ellos, vecinos del último nudo resuelto (recorrido continuo, como en clase)
+   const prev=order.length?order[order.length-1].k:-1,adj=prev>=0&&barsAt(k).some(g=>g.a===prev||g.b===prev)?0:1;
+   const sc=(unk.length===2?0:unk.length===1?2:4)+adj;if(!best||sc<best.sc)best={k,sc,unk}}
+  if(!best)break;
+  const k=best.k,{sx,sy,known}=forcesAt(k),U=best.unk;let resid=null;
+  const setv=(u,v)=>{u.v=v;if(u.kind==='N')Nb[u.i]=v;else RV[u.j]=v};
+  if(U.length===2){const d=U[0].ux*U[1].uy-U[0].uy*U[1].ux;setv(U[0],(-sx*U[1].uy+sy*U[1].ux)/d);setv(U[1],(-sy*U[0].ux+sx*U[0].uy)/d)}
+  else if(U.length===1){// una incógnita: se usa la ecuación con mayor coeficiente; la otra queda de comprobación
+   const u=U[0],useX=Math.abs(u.ux)>=Math.abs(u.uy),v=useX?-sx/u.ux:-sy/u.uy;setv(u,v);u.eq=useX?'x':'y';resid=useX?sy+v*u.uy:sx+v*u.ux}
+  else resid=Math.hypot(sx,sy);
+  done[k]=true;order.push({k,known,U,check:U.length<2,resid,last:false})}
+ const allDone=Nb.every(v=>v!=null)&&RV.every(v=>v!=null),rest=[];
+ // nudos que quedan sin recorrer: todo conocido → sirven de comprobación
+ for(let k=0;k<n;k++)if(!done[k]){if(unkAt(k).length===0){const{sx,sy,known}=forcesAt(k);done[k]=true;order.push({k,known,U:[],check:true,resid:Math.hypot(sx,sy)})}else rest.push(k)}
+ if(order.length)order[order.length-1].last=true;
+ return{N:Nb,order,allDone,stuck:rest}}
+
+/* método de las secciones: corte de hasta 3 barras */
+function sections(M,C,RV,cut,full){const G=C.G,N=M.nodes,n=N.length,R=C.R,err=[];
+ if(!cut.length||cut.length>3)return{ok:false,err:['El corte debe atravesar entre 1 y 3 barras.']};
+ // componentes al quitar las barras cortadas
+ const cs=new Set(cut),par=[...Array(n).keys()],fd=x=>par[x]===x?x:(par[x]=fd(par[x]));
+ G.forEach(g=>{if(!cs.has(g.i))par[fd(g.a)]=fd(g.b)});
+ const comps=new Map();for(let k=0;k<n;k++){const r=fd(k);if(!comps.has(r))comps.set(r,[]);comps.get(r).push(k)}
+ if(comps.size!==2)return{ok:false,err:[comps.size<2?'El corte no separa la estructura en dos partes: hay que cortar más barras.':'El corte deja la estructura en más de dos trozos.']};
+ // cada barra cortada debe unir los dos trozos
+ const sides=[...comps.values()],sideOf=k=>sides[0].includes(k)?0:1;
+ if(cut.some(i=>sideOf(G[i].a)===sideOf(G[i].b)))return{ok:false,err:['Alguna barra del corte tiene sus dos extremos en el mismo lado.']};
+ // no concurrentes ni paralelas
+ const lines=cut.map(i=>({P:N[G[i].a],u:{x:G[i].ux,y:G[i].uy},i}));
+ const parallel=(a,b)=>Math.abs(a.u.x*b.u.y-a.u.y*b.u.x)<1e-9;
+ if(cut.length===3){if(lines.every((l,j)=>parallel(l,lines[0])))return{ok:false,err:['Las tres barras cortadas son paralelas: el método de las secciones no permite obtener sus esfuerzos.']};
+  const X=lineX(lines[0].P,lines[0].u,lines[1].P,lines[1].u)||lineX(lines[0].P,lines[0].u,lines[2].P,lines[2].u);
+  if(X&&lines.every(l=>Math.abs((X.x-l.P.x)*l.u.y-(X.y-l.P.y)*l.u.x)<1e-7))return{ok:false,err:['Las tres barras cortadas son concurrentes en un punto: el método de las secciones no permite obtener sus esfuerzos.']}}
+ if(cut.length===2&&parallel(lines[0],lines[1]))return{ok:false,err:['Las dos barras cortadas son paralelas.']};
+ // lado más sencillo: sin reacciones si puede ser, y con menos fuerzas
+ const cnt=s=>({F:M.F.filter(f=>sideOf(f.k)===s&&Math.hypot(f.fx,f.fy)>1e-12).length,R:R.filter(r=>sideOf(r.k)===s).length});
+ const c0=cnt(0),c1=cnt(1);let side=(c0.R===0)!==(c1.R===0)?(c0.R===0?0:1):(c0.F+c0.R<=c1.F+c1.R?0:1);
+ if(sides[side].length>sides[1-side].length&&(c0.F+c0.R)===(c1.F+c1.R)&&(c0.R===0)===(c1.R===0))side=1-side;
+ const needR=cnt(side).R>0;
+ if(needR&&RV.some(v=>v==null))return{ok:false,err:['Para este corte hacen falta las reacciones, y no se han podido obtener con las ecuaciones de equilibrio global.']};
+ // fuerzas del lado elegido
+ const ext=[];M.F.forEach(f=>{if(sideOf(f.k)===side&&Math.hypot(f.fx,f.fy)>1e-12)ext.push({n:f.n,P:N[f.k],fx:f.fx,fy:f.fy})});
+ R.forEach((r,j)=>{if(sideOf(r.k)===side)ext.push({n:r.name,P:N[r.k],fx:RV[j]*r.ux,fy:RV[j]*r.uy,R:true})});
+ // incógnitas: esfuerzo en cada barra cortada, sale del lado elegido (tracción)
+ const U=cut.map(i=>{const g=G[i],inA=sideOf(g.a)===side,P=N[inA?g.a:g.b],ux=inA?g.ux:-g.ux,uy=inA?g.uy:-g.uy;return{i,n:g.name,P,ux,uy}});
+ const eqs=[],val={};
+ U.forEach((u,q)=>{const o=U.filter((_,j)=>j!==q);
+  if(o.length===2){const X=lineX(o[0].P,{x:o[0].ux,y:o[0].uy},o[1].P,{x:o[1].ux,y:o[1].uy});
+   if(X){const c=mom(X,u.P,u.ux,u.uy);if(Math.abs(c)>1e-9){const s=ext.reduce((a,f)=>a+mom(X,f.P,f.fx,f.fy),0);val[u.i]=-s/c;
+     const nm=N.find(P=>Math.hypot(P.x-X.x,P.y-X.y)<1e-7);eqs.push({kind:'M',O:X,oName:nm?nm.n:null,i:u.i,c,terms:ext.map(f=>({n:f.n,m:mom(X,f.P,f.fx,f.fy)})).filter(t=>Math.abs(t.m)>1e-12)});return}}
+   else{// las otras dos son paralelas: proyección perpendicular a ellas
+    const px=-o[0].uy,py=o[0].ux,c=u.ux*px+u.uy*py;if(Math.abs(c)>1e-9){const s=ext.reduce((a,f)=>a+f.fx*px+f.fy*py,0);val[u.i]=-s/c;eqs.push({kind:'P',dir:{x:px,y:py},i:u.i,c});return}}}
+  else if(o.length===1){const X=o[0].P;const c=mom(X,u.P,u.ux,u.uy);if(Math.abs(c)>1e-9){const s=ext.reduce((a,f)=>a+mom(X,f.P,f.fx,f.fy),0);val[u.i]=-s/c;const nm=N.find(P=>Math.hypot(P.x-X.x,P.y-X.y)<1e-7);eqs.push({kind:'M',O:X,oName:nm?nm.n:null,i:u.i,c});return}}
+  else{const c=1;const s=ext.reduce((a,f)=>a+f.fx*u.ux+f.fy*u.uy,0);val[u.i]=-s;eqs.push({kind:'P',dir:{x:u.ux,y:u.uy},i:u.i,c});return}
+  eqs.push({kind:'?',i:u.i})});
+ // sistema completo del lado, por si alguna incógnita no salió con una ecuación independiente
+ if(U.some(u=>val[u.i]==null)){const A=[[],[],[]],b=[0,0,0];const O=U[0].P;
+  U.forEach(u=>{A[0].push(u.ux);A[1].push(u.uy);A[2].push(mom(O,u.P,u.ux,u.uy))});
+  b[0]=-ext.reduce((a,f)=>a+f.fx,0);b[1]=-ext.reduce((a,f)=>a+f.fy,0);b[2]=-ext.reduce((a,f)=>a+mom(O,f.P,f.fx,f.fy),0);
+  const g=gauss(A,b);U.forEach((u,q)=>{if(val[u.i]==null)val[u.i]=g.x[q]})}
+ const diff=full?Math.max(...U.map(u=>Math.abs(val[u.i]-full[u.i]))):0;
+ return{ok:true,side,sides,needR,ext,U,eqs,val,diff,err}}
+
+/* resolución completa */
+function solve(M){const C=classify(M);if(!C.ok)return{ok:false,err:C.err,info:C.info};
+ const G=C.G,R=C.R,nb=G.length;
+ let{A,b}=fullSystem(M,G,R);if(M.known){const At=A[0].map((_,j)=>A.map(r=>r[j]));const AtA=At.map(r=>At.map(q=>r.reduce((s,v,i)=>s+v*q[i],0))),Atb=At.map(r=>r.reduce((s,v,i)=>s+v*b[i],0));A=AtA;b=Atb}
+ const S=gauss(A,b),fullN=S.x.slice(0,nb),fullR=S.x.slice(nb);
+ let RE=null,RV=Array(R.length).fill(null);
+ if(R.length===3&&!M.mixed){RE=reactions(M,C);RV=RE.val}
+ const Z=zeroBars(M,C);
+ const J=joints(M,C,RV);
+ // si las reacciones no salen de las 3 ecuaciones globales (r>3), se toman del sistema completo
+ const warn=[];
+ if(R.length!==3&&!M.mixed)warn.push(`Hay ${R.length} reacciones: las tres ecuaciones del equilibrio global no bastan, y hay que separar la estructura en partes.`);
+ if(!J.allDone)warn.push('Con el método de los nudos se llega a un punto en que ningún nudo tiene como máximo dos incógnitas: hace falta el método de las secciones para seguir.');
+ // contraste
+ let dmax=0;J.N.forEach((v,i)=>{if(v!=null)dmax=Math.max(dmax,Math.abs(v-fullN[i]))});RV.forEach((v,j)=>{if(v!=null)dmax=Math.max(dmax,Math.abs(v-fullR[j]))});
+ if(dmax>1e-6)warn.push('Atención: la resolución paso a paso no coincide con la del sistema completo (diferencia '+dmax.toExponential(2)+').');
+ return{ok:true,err:[],warn,C,G,R,RE,RV,fullN,fullR,Z,J,dmax,info:C.info}}
+
+return{solve,sections,classify,gauss,f2,deg,mom,lineX,barGeo,reacUnk}})();
+if(typeof module!=='undefined')module.exports=TR;
+
+/* ---------- Estructuras articuladas en la aplicación: detección, método de los nudos (analítico y gráfico) y de las secciones ---------- */
+let TRS=null,TCUT=[],QPEND=null;
+function trNearS(x){let b=null;QGm.vs.forEach((v,k)=>{if(QGm.deg[k]<1)return;const d=Math.abs(v-x);if(!b||d<b.d)b={d,s:v}});return b?b.s:x}
+// ¿la estructura de barras es una estructura articulada? barras rectas, todos los nudos articulados, vínculos fijo/móvil/biela en nudos y cargas puntuales en nudos
+function trDetect(){if(!QB()||!QGm||QGm.sg.length<2)return{ok:false};const why=[];
+ for(let k=0;k<QGm.vs.length;k++){if(QGm.deg[k]<2)continue;const j=qJnAt(k);if(!j||j.t!=='art'||(j.rel&&j.rel.length)||j.sl!=null)return{ok:false}}
+ if(S.sup.some(o=>isV(o)&&!['fijo','movil','biela'].includes(o.t)))return{ok:false};
+ if(S.sup.some(o=>isV(o)&&qVAt(+o.x)<0))why.push('algún vínculo no está en un nudo');
+ if(S.ld.some(l=>l.t!=='P'))why.push('hay cargas repartidas o momentos');
+ else if(S.ld.some(l=>qVAt(+l.x)<0))why.push('alguna carga puntual no está en un nudo');
+ return why.length?{ok:false,near:true,why}:{ok:true}}
+function trModel(R){const P=R.P||points(),nodes=S.Q.pts.map((v,k)=>({n:letterAt(P,QGm.vs[k]),x:v.x,y:v.y}));
+ const bars=QGm.sg.map(g=>({a:g.ia,b:g.ib,name:qBarName(g,P),key:qBarKey(g)}));
+ const Rr=[];S.sup.forEach(o=>{if(!isV(o))return;const k=qVAt(+o.x),n=nodes[k].n;
+  if(o.t==='fijo'){Rr.push({k,ux:1,uy:0,name:n+'x'});Rr.push({k,ux:0,uy:1,name:n+'y'});return}
+  const b=bGQ(o)*Math.PI/180;let ux=Math.cos(b),uy=Math.sin(b);if(Math.abs(ux)<1e-12)ux=0;if(Math.abs(uy)<1e-12)uy=0;if(uy<0||(uy===0&&ux<0)){ux=-ux;uy=-uy}
+  Rr.push({k,ux,uy,name:ux===0?n+'y':uy===0?n+'x':'R'+n})});
+ {const c={};Rr.forEach(r=>c[r.name]=(c[r.name]||0)+1);const q={};Rr.forEach(r=>{if(c[r.name]>1){q[r.name]=(q[r.name]||0)+1;r.name+=q[r.name]}})}
+ const F=S.ld.map(l=>{const[fx_,fy_]=qComp(l,+l.x);return{k:qVAt(+l.x),fx:fx_,fy:fy_,n:nmH(l.id)}});
+ return{nodes,bars,sups:[],R:Rr,F}}
+// se llama desde renderQ: true si la estructura se resuelve como articulada
+// barras con N = 0 (ocultas si el botón «Barras nulas» está apagado)
+// las barras se dibujan siempre; el botón «Barras nulas» solo controla la marca de las dos rayitas (en estructuras articuladas y en compuestas con parte articulada)
+function trHide(i){return false}
+function trMark(){return !(TRS||(typeof TMX!=='undefined'&&TMX.length))||!!(window.VERG&&VERG.zb)}
+function trVerBtn(on){const b=$('verzb');if(b)b.hidden=!on}
+// pregunta en el propio dibujo: Sí / No
+function trConfirm(msg,yes,no){const f=document.querySelector('.fig');if(!f)return;let d=$('trcf');if(d)d.remove();d=document.createElement('div');d.id='trcf';d.setAttribute('role','alertdialog');d.innerHTML=`<span>${msg}</span><button type="button" class="btn" data-y>Sí</button><button type="button" class="btn" data-n>No</button>`;f.appendChild(d);
+ d.querySelector('[data-y]').onclick=()=>{d.remove();yes&&yes()};d.querySelector('[data-n]').onclick=()=>{d.remove();no&&no()}}
+// nudo más próximo al puntero (coordenadas del dibujo) y su s
+function trNearV(px,py){if(!QGm)return null;let best=null;S.Q.pts.forEach((v,k)=>{if(QGm.deg[k]<1)return;const d=Math.hypot(QX(v.x)-px,QY(v.y)-py);if(!best||d<best.d)best={d,k,s:QGm.vs[k]}});return best}
+// añadir elementos en una estructura articulada: las cargas puntuales y los vínculos van a un nudo; lo demás (repartidas, momentos, empotramiento) la convierte en compuesta, con confirmación
+function trGuardAdd(t,x){if(!TRS||!QB())return false;
+ const vs=QGm.vs.map((v,k)=>k).filter(k=>QGm.deg[k]>=1),near=xx=>{let b=null;vs.forEach(k=>{const d=Math.abs(QGm.vs[k]-xx);if(!b||d<b.d)b={d,s:QGm.vs[k]}});return b&&b.s};
+ if(t==='P'||t==='movil'||t==='fijo'||t==='biela'){let sx=x;if(sx===undefined){const used=new Set([...S.ld,...S.sup.filter(isV)].map(o=>qCanon(+o.x).toFixed(5)));const k=vs.find(k=>!used.has(QGm.vs[k].toFixed(5)))??vs[0];sx=QGm.vs[k]}else sx=near(sx);addItem(t,sx,true);return true}
+ if(t==='q'||t==='qt'||t==='M'||t==='emp'){trConfirm('Con '+({q:'una carga repartida',qt:'una carga repartida',M:'un momento',emp:'un empotramiento'})[t]+' la estructura deja de ser articulada y pasa a ser una estructura compuesta (con axiles, cortantes y flectores). ¿Continuar?',()=>addItem(t,x,true));return true}
+ return false}
+function trReset(){TRS=null;trVerBtn(false);const h=$('s3')&&$('s3').querySelector('h2'),pi=h&&h.nextElementSibling;if(h){h.textContent='3. Leyes de esfuerzos por tramos.';if(pi&&pi.dataset.tr){pi.innerHTML=pi.dataset.tr;delete pi.dataset.tr}}}
+function trRun(R){const h=$('s3')&&$('s3').querySelector('h2'),pi=h&&h.nextElementSibling;TRS=null;TMX=[];trVerBtn(false);
+ const D=trDetect();
+ if(!D.ok||!R.ok){if(h){h.textContent='3. Leyes de esfuerzos por tramos.';if(pi&&pi.dataset.tr){pi.innerHTML=pi.dataset.tr;delete pi.dataset.tr}}return false}
+ const M=trModel(R),T=TR.solve(M);if(!T.ok)return false;T.M=M;TRS=T;trVerBtn(true);
+ const keys=new Set(M.bars.map(b=>b.key));TCUT=TCUT.filter(k=>keys.has(k));
+ if(h){h.textContent='3. Esfuerzos en las barras: método de los nudos y método de las secciones.';if(pi){if(!pi.dataset.tr)pi.dataset.tr=pi.innerHTML;pi.innerHTML='Estructura articulada: barras rectas articuladas en sus extremos y cargas solo en los nudos. Cada barra trabaja solo a axil. Se supone que todas las barras están a <b>tracción</b> (la flecha sale del nudo): si el resultado es negativo, la barra está a <b>compresión</b>.'}}
+ $('tramos').innerHTML=trHTML(T);return true}
+const trN=n=>`N<sub>${n}</sub>`,ulab=u=>u.kind==='R'?sub(u.n):trN(u.n),trU=v=>`${fx(v)} kN`;
+const trWork=v=>Math.abs(v)<5e-5?'nula':v>0?'tracción':'compresión';
+// ángulo de una barra con la horizontal (0 a 90°)
+const trTh=(ux,uy)=>Math.atan2(Math.abs(uy),Math.abs(ux))*180/Math.PI;
+// término de una ecuación de proyección: componente comp ('x' o 'y') de N·u
+// incógnita (val == null): N·cos θ con el signo de la dirección supuesta (tracción); conocida: su valor con su sentido real, como en clase
+function trTerm(nm,ux,uy,comp,val,lab){const th=trTh(ux,uy),c=comp==='x'?ux:uy;if(Math.abs(c)<1e-9)return null;if(val!=null&&Math.abs(val)<5e-5)return null;
+ const sg=(val==null?c:c*val)<0?'−':'+';
+ const tr=Math.abs(th)<1e-6||Math.abs(th-90)<1e-6?'':comp==='x'?`·cos ${fx(th)}°`:`·sen ${fx(th)}°`;
+ const body=val==null?(lab||trN(nm)):fx(Math.abs(val));return{sg,t:body+tr}}
+function trEq(lhs,terms){if(!terms.length)return`<div class="eq">${lhs} = 0: &nbsp;<span class="rv">0 = 0</span></div>`;
+ const s=terms.map((t,i)=>(i===0?(t.sg==='−'?'−':''):` ${t.sg} `)+t.t).join('');return`<div class="eq">${lhs} = 0: &nbsp;<span class="rv">${s} = 0</span></div>`}
+// términos numéricos de fuerzas exteriores
+function trExt(f,comp){const v=comp==='x'?f.fx:f.fy;if(Math.abs(v)<1e-9)return null;return{sg:v<0?'−':'+',t:fx(Math.abs(v))}}
+/* dibujo del equilibrio de un nudo: fuerzas que actúan sobre él */
+function trNodeSVG(T,o){const W=240,Hh=240,cx=W/2,cy=Hh/2,L=70,ar=(x1,y1,x2,y2,c,da,lab,lx,ly)=>`<line x1="${r2(x1)}" y1="${r2(y1)}" x2="${r2(x2)}" y2="${r2(y2)}" style="stroke:${c};stroke-width:2${da?';stroke-dasharray:5 3':''}" marker-end="url(#tra_${c.replace(/[^a-z]/gi,'')})"/>`+(lab?`<text x="${r2(lx)}" y="${r2(ly)}" text-anchor="middle" style="font-size:15px;fill:${c}">${lab}</text>`:'');
+ let g='';const cols=new Set();const G=T.G;
+ // ejes X (→) e Y (↑) centrados en el nudo
+ g+=`<line x1="${cx-102}" y1="${cy}" x2="${cx+124}" y2="${cy}" class="trax" marker-end="url(#tra_axis)"/><line x1="${cx}" y1="${cy+102}" x2="${cx}" y2="${cy-106}" class="trax" marker-end="url(#tra_axis)"/><text x="${cx+130}" y="${cy+5}" class="traxl">X</text><text x="${cx+10}" y="${cy-106}" class="traxl">Y</text>`;
+ // barras que llegan al nudo (en gris)
+ G.forEach(b=>{if(b.a!==o.k&&b.b!==o.k)return;const s=b.a===o.k?1:-1;g+=`<line x1="${cx}" y1="${cy}" x2="${r2(cx+s*b.ux*92)}" y2="${r2(cy-s*b.uy*92)}" style="stroke:var(--line);stroke-width:5;stroke-linecap:round"/>`
+  // barra que ya se sabe que no trabaja (al resolver este nudo o uno anterior)
+  const zv=o.known.some(f=>f.kind==='N'&&f.i===b.i&&Math.abs(f.v)<5e-5)||o.U.some(u=>u.i===b.i&&Math.abs(u.v)<5e-5);if(zv)g+=qZeroMark(cx+s*b.ux*46,cy-s*b.uy*46,cx+s*b.ux*60,cy-s*b.uy*60,8)});
+ // ángulo de cada barra con el eje X (siempre agudo: se mide desde el semieje X más próximo, como en las ecuaciones)
+ {const qn={};G.forEach(b=>{if(b.a!==o.k&&b.b!==o.k)return;const sg=b.a===o.k?1:-1,dx=sg*b.ux,dy=sg*b.uy,th=trTh(b.ux,b.uy);if(th<1e-6||Math.abs(th-90)<1e-6)return;
+  const a0=dx>=0?0:180,ph=a0+((dx>=0)===(dy>=0)?th:-th),q=(dx>=0?'r':'l')+(dy>=0?'u':'d'),j=qn[q]=(qn[q]||0)+1,r=26+9*(j-1),P=(a,rr)=>[cx+rr*Math.cos(a*Math.PI/180),cy-rr*Math.sin(a*Math.PI/180)],[x0,y0]=P(a0,r),[x1,y1]=P(ph,r),m=(a0+ph)/2,[tx,ty]=P(m,r+17);
+  g+=`<path d="M${r2(x0)} ${r2(y0)}A${r} ${r} 0 0 ${ph>a0?0:1} ${r2(x1)} ${r2(y1)}" class="trarc"/><text x="${r2(tx)}" y="${r2(ty+4)}" text-anchor="middle" class="trarl">${fx(th)}°</text>`})}
+ const lab=t=>t.replace(/<sub>(.*?)<\/sub>/g,'<tspan baseline-shift="sub" font-size="75%">$1</tspan>');
+ const put=(ux,uy,out,c,da,txt,bar)=>{cols.add(c);const m=Math.hypot(ux,uy)||1;ux/=m;uy/=m;// out: la flecha sale del nudo; si no, llega al nudo
+  const x0=out?cx+ux*9:cx-ux*(L+9),y0=out?cy-uy*9:cy+uy*(L+9),x1=out?cx+ux*(L+9):cx-ux*11,y1=out?cy-uy*(L+9):cy+uy*11;
+  const tx=out?cx+ux*(L+30):cx-ux*(L+26),ty=(out?cy-uy*(L+30):cy+uy*(L+26))+5;g+=ar(x0,y0,x1,y1,c,da,lab(txt),tx,ty);
+  // proyecciones de la fuerza de una barra: componente en X (N·cos θ) y en Y (N·sen θ)
+  if(bar){const th=trTh(ux,uy);if(th>1e-6&&Math.abs(th-90)>1e-6){const ox=out?cx+ux*(L+9):cx-ux*(L+9),oy=out?cy-uy*(L+9):cy+uy*(L+9),nm=lab(txt),sx=ox>cx?1:-1,sy=oy<cy?1:-1;
+   g+=`<line x1="${r2(ox)}" y1="${r2(oy)}" x2="${r2(ox)}" y2="${cy}" class="trleg" style="stroke:${c}"/><line x1="${r2(ox)}" y1="${r2(oy)}" x2="${cx}" y2="${r2(oy)}" class="trleg" style="stroke:${c}"/>`
+   +`<text x="${r2(ox+sx*5)}" y="${r2((oy+cy)/2+4)}" text-anchor="${sx>0?'start':'end'}" class="trlegl" style="fill:${c}">sen θ</text>`
+   +`<text x="${r2((ox+cx)/2)}" y="${r2(oy+(sy>0?-6:14))}" text-anchor="middle" class="trlegl" style="fill:${c}">cos θ</text>`}}};
+ o.known.forEach(f=>{if(f.kind==='F')put(f.fx,f.fy,false,f.re?'var(--re)':'var(--ink)',false,`${f.n}`);else if(f.kind==='R')put(f.fx,f.fy,false,'var(--re)',false,f.n);else{if(Math.abs(f.v)<5e-5)return;put(f.ux*Math.sign(f.v),f.uy*Math.sign(f.v),f.v>0,'var(--mut)',false,`N${'<sub>'+f.n+'</sub>'}`,true)}});
+ o.U.forEach(u=>put(u.ux,u.uy,true,u.kind==='R'?'var(--re)':'var(--cN)',true,ulab(u),u.kind==='N'));
+ // rótulo del nudo: en la diagonal más alejada de barras y fuerzas
+ const dirs=[];G.forEach(b=>{if(b.a===o.k||b.b===o.k){const sg=b.a===o.k?1:-1;dirs.push(Math.atan2(sg*b.uy,sg*b.ux))}});o.known.forEach(f=>{if(f.kind!=='N'&&Math.hypot(f.fx,f.fy)>1e-9)dirs.push(Math.atan2(-f.fy,-f.fx))});
+ let bestA=Math.PI/4,bestD=-1;[1,3,5,7].forEach(k=>{const a=k*Math.PI/4,d=Math.min(9,...dirs.map(t=>{let z=Math.abs(a-t)%(2*Math.PI);return z>Math.PI?2*Math.PI-z:z}));if(d>bestD+1e-9){bestD=d;bestA=a}});
+ const nx0=cx+17*Math.cos(bestA),ny0=cy-17*Math.sin(bestA);
+ g+=`<circle cx="${cx}" cy="${cy}" r="6" class="art"/><text x="${r2(nx0)}" y="${r2(ny0+5)}" text-anchor="middle" style="font-weight:700;font-size:16px">${T.M.nodes[o.k].n}</text>`;
+ const defs=`<marker id="tra_axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--mut)"/></marker>`+[...cols].map(c=>`<marker id="tra_${c.replace(/[^a-z]/gi,'')}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`).join('');
+ return`<svg class="sk" viewBox="-30 -20 ${W+60} ${Hh+40}" role="img" aria-label="Fuerzas sobre el nudo ${T.M.nodes[o.k].n}"><defs>${defs}</defs>${g}</svg>`}
+/* polígono de fuerzas cerrado del nudo (método gráfico): las fuerzas, a escala, una a continuación de otra */
+function trPolySVG(T,o){const V=[];
+ o.known.forEach(f=>{if(Math.hypot(f.fx,f.fy)>1e-9)V.push({x:f.fx,y:f.fy,c:f.kind==='F'?'var(--ink)':f.kind==='R'?'var(--re)':'var(--mut)',n:f.kind==='N'?trN(f.n):f.n,v:f.kind==='F'?Math.hypot(f.fx,f.fy):Math.abs(f.v)})});
+ o.U.forEach(u=>{if(Math.abs(u.v)>5e-5)V.push({x:u.v*u.ux,y:u.v*u.uy,c:u.kind==='R'?'var(--re)':'var(--cN)',n:ulab(u),v:Math.abs(u.v),nw:1})});
+ if(!V.length)return'';let x=0,y=0;const pts=[[0,0]];V.forEach(v=>{x+=v.x;y+=v.y;pts.push([x,y])});
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sc=170/Math.max(x1-x0,y1-y0,1e-9);
+ const TX=v=>20+(v-x0)*sc+(170-(x1-x0)*sc)/2,TY=v=>20+(y1-v)*sc+(170-(y1-y0)*sc)/2;const cols=new Set(V.map(v=>v.c));
+ const lab=t=>t.replace(/<sub>(.*?)<\/sub>/g,'<tspan baseline-shift="sub" font-size="75%">$1</tspan>');
+ let g='';V.forEach((v,i)=>{const[a,b]=pts[i],[c,d]=pts[i+1],X1=TX(a),Y1=TY(b),X2=TX(c),Y2=TY(d),l=Math.hypot(X2-X1,Y2-Y1)||1,nx=-(Y2-Y1)/l,ny=(X2-X1)/l;
+  g+=`<line x1="${r2(X1)}" y1="${r2(Y1)}" x2="${r2(X2)}" y2="${r2(Y2)}" style="stroke:${v.c};stroke-width:2.2" marker-end="url(#trp_${v.c.replace(/[^a-z]/gi,'')})"/>`;
+  g+=`<text x="${r2((X1+X2)/2+nx*16)}" y="${r2((Y1+Y2)/2+ny*16+4)}" text-anchor="middle" style="font-size:13px;fill:${v.c}">${lab(v.n)} = ${fx(v.v)}</text>`});
+ g+=`<circle cx="${r2(TX(0))}" cy="${r2(TY(0))}" r="3" style="fill:var(--ink)"/>`;
+ const defs=[...cols].map(c=>`<marker id="trp_${c.replace(/[^a-z]/gi,'')}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`).join('');
+ return`<svg class="sk" viewBox="-30 -10 270 230" role="img" aria-label="Polígono de fuerzas del nudo ${T.M.nodes[o.k].n}"><defs>${defs}</defs>${g}</svg>`}
+/* pasos del método de los nudos */
+function trNodeSteps(T){const N=T.M.nodes,G=T.G;let h='';
+ T.J.order.forEach((o,q)=>{const nm=N[o.k].n,ord=q+1;
+  const tx=[],ty=[];o.known.forEach(f=>{if(f.kind==='N'){const a=trTerm(f.n,f.ux,f.uy,'x',f.v),b=trTerm(f.n,f.ux,f.uy,'y',f.v);if(a)tx.push(a);if(b)ty.push(b)}else{const a=trExt(f,'x'),b=trExt(f,'y');if(a)tx.push(a);if(b)ty.push(b)}});
+  o.U.forEach(u=>{const lb=u.kind==='R'?sub(u.n):null,a=trTerm(u.n,u.ux,u.uy,'x',null,lb),b=trTerm(u.n,u.ux,u.uy,'y',null,lb);if(a)tx.push(a);if(b)ty.push(b)});
+  const title=o.U.length===2?`${ord}. Nudo ${nm}: dos incógnitas, ${ulab(o.U[0])} y ${ulab(o.U[1])}.`:o.U.length===1?`${ord}. Nudo ${nm}: una incógnita, ${ulab(o.U[0])}; la otra ecuación sirve de comprobación.`:`${ord}. Nudo ${nm}: comprobación${o.last?' (cierre)':''}.`;
+  const res=o.U.map(u=>`<div class="eq res">${ulab(u)} = <span class="rv">${trU(u.v)}</span>${u.kind==='R'?'':` &nbsp;<span class="mut">(${trWork(u.v)})</span>`}</div>`).join('');
+  const zs=o.U.filter(u=>u.kind==='N'&&Math.abs(u.v)<5e-5),zn=zs.length?`<p><b>${zs.map(u=>'La barra '+u.n).join(' y ')} no ${zs.length>1?'trabajan':'trabaja'}</b> (N = 0)${(()=>{const w=T.Z.why.find(w=>w.k===o.k&&zs.some(u=>w.bars.includes(u.i)));return w?(w.c===3?': el nudo no tiene cargas y sus otras dos barras están alineadas, así que la tercera no puede equilibrar nada':': el nudo no tiene cargas y solo tiene dos barras no alineadas'):''})()}.</p>`:'';
+  const ok=o.resid!=null?`<p>${o.U.length?'Con este valor, la otra ecuación':'Todas las fuerzas del nudo son conocidas y'} se cumple: ${Math.abs(o.resid)<1e-6?'<b>el polígono de fuerzas cierra</b> ✓':`queda un residuo de ${fx(o.resid)} kN ✗`}${o.last?'. Como cierra el último nudo, la resolución es correcta.':''}</p>`:'';
+  h+=`<div class="step sk2 trn"><div><h3>${title}</h3>${trEq(`ΣF<sub>x</sub>`,tx)}${trEq(`ΣF<sub>y</sub>`,ty)}${res}${zn}${ok}</div><div class="trfig">${trNodeSVG(T,o)}${trPolySVG(T,o)}<p class="mut" style="font-size:12px;margin:0;text-align:center">Equilibrio del nudo (ejes X e Y centrados en él; θ = ángulo agudo de cada barra con el eje X, proyecciones N·cos θ en X y N·sen θ en Y) y su polígono de fuerzas cerrado (a escala).</p></div></div>`});
+ return h}
+/* HTML del apartado 3 */
+function trHTML(T){const N=T.M.nodes,G=T.G;let h='';
+ const zb=[...T.Z.zero];
+ h+=`<div class="step"><h3>Estructura articulada isostática.</h3><p>Barras b = ${T.info.b}, reacciones r = ${T.info.r}, nudos n = ${T.info.n}: b + r = ${T.info.b+T.info.r} = 2n = ${T.info.ne}. En cada nudo hay dos ecuaciones (ΣF<sub>x</sub> = 0 y ΣF<sub>y</sub> = 0), así que se empieza por un nudo con alguna fuerza conocida y <b>como máximo dos incógnitas</b>.</p>`+
+  (T.warn.length?T.warn.map(w=>`<p class="warn">${w}</p>`).join(''):'')+`</div>`;
+ h+=`<h3 style="margin:14px 0 6px">Método de los nudos</h3>`;
+ h+=trNodeSteps(T);
+ if(!T.J.allDone)h+=`<div class="step"><p><b>El método de los nudos se detiene aquí:</b> ningún nudo de los que quedan (${T.J.stuck.map(k=>N[k].n).join(', ')}) tiene como máximo dos incógnitas. Usa el método de las secciones para obtener alguna barra y seguir.</p></div>`;
+ // resumen
+ h+=`<div class="step"><h3>Resumen de esfuerzos axiles</h3><table class="trt"><thead><tr><th>Barra</th><th>N (kN)</th><th>Trabajo</th></tr></thead><tbody>${G.map((b,i)=>{const v=T.J.N[i]??T.fullN[i];return`<tr><td>${b.name}</td><td class="m">${fx(v)}</td><td>${trWork(v)}</td></tr>`}).join('')}</tbody></table></div>`;
+ h+=trSecHTML(T);return h}
+/* método de las secciones */
+/* esquema de la estructura para elegir el corte: se pulsan tres barras */
+function trPickSVG(T,sel){const N=T.M.nodes,G=T.G,xs=N.map(p=>p.x),ys=N.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),
+ K=Math.min(560/Math.max(x1-x0,1e-6),260/Math.max(y1-y0,1e-6),90),TX=x=>40+(x-x0)*K,TY=y=>64+(y1-y)*K,Wd=(x1-x0)*K+80,Hd=(y1-y0)*K+104;let g='';
+ G.forEach((b,i)=>{const A=N[b.a],B=N[b.b],k=T.M.bars[i].key,n=sel.indexOf(i),on=n>=0,zero=Math.abs(T.fullN[i])<1e-6;
+  const l=`x1="${r2(TX(A.x))}" y1="${r2(TY(A.y))}" x2="${r2(TX(B.x))}" y2="${r2(TY(B.y))}"`;
+  g+=`<g data-trcut="${k}" style="cursor:pointer" role="button" aria-pressed="${on}" aria-label="Barra ${b.name}"><line ${l} style="stroke:transparent;stroke-width:22"/><line ${l} style="stroke:${on?'var(--cN)':'var(--ink)'};stroke-width:${on?5:3};stroke-linecap:round"/>`+
+  `<text x="${r2((TX(A.x)+TX(B.x))/2-(TY(B.y)-TY(A.y))/Math.hypot(TX(B.x)-TX(A.x),TY(B.y)-TY(A.y))*12)}" y="${r2((TY(A.y)+TY(B.y))/2+(TX(B.x)-TX(A.x))/Math.hypot(TX(B.x)-TX(A.x),TY(B.y)-TY(A.y))*12+4)}" text-anchor="middle" style="font-size:12px;fill:${on?'var(--cN)':'var(--mut)'};font-weight:${on?700:400}">${on?(n+1)+". ":""}${b.name}</text>`+
+  `</g>`});
+ N.forEach(p=>{g+=`<circle cx="${r2(TX(p.x))}" cy="${r2(TY(p.y))}" r="4.5" class="art" style="pointer-events:none"/><text x="${r2(TX(p.x)+7)}" y="${r2(TY(p.y)-8)}" style="font-size:13px;font-weight:700;pointer-events:none">${p.n}</text>`});
+ T.M.F.forEach(f=>{const m=Math.hypot(f.fx,f.fy);if(m<1e-9)return;const ux=f.fx/m,uy=f.fy/m,P=N[f.k],X=TX(P.x),Y=TY(P.y);g+=`<line x1="${r2(X-ux*34)}" y1="${r2(Y+uy*34)}" x2="${r2(X-ux*6)}" y2="${r2(Y+uy*6)}" style="stroke:var(--ink);stroke-width:2;pointer-events:none" marker-end="url(#trk_a)"/><text x="${r2(X-ux*44)}" y="${r2(Y+uy*44+4)}" text-anchor="middle" style="font-size:12px;pointer-events:none">${f.n.replace(/<sub>(.*?)<\/sub>/g,'<tspan baseline-shift="sub" font-size="75%">$1</tspan>')} ${fx(m)}</text>`});
+ return`<svg class="sk trpick" viewBox="0 0 ${r2(Wd)} ${r2(Hd)}" style="max-width:720px;margin:6px auto 0" role="img" aria-label="Esquema de la estructura: pulsa tres barras para el corte"><defs><marker id="trk_a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>${g}</svg>`}
+function trSecHTML(T){const G=T.G,N=T.M.nodes,sel=TCUT.map(k=>T.M.bars.findIndex(b=>b.key===k)).filter(i=>i>=0);
+ let h=`<h3 style="margin:14px 0 6px">Método de las secciones</h3><div class="step"><div><p>Se corta la estructura por <b>tres barras</b> que no sean concurrentes ni paralelas, de modo que quede separada en dos partes. Las barras cortadas se sustituyen por sus esfuerzos axiles (a tracción, saliendo de la parte) y se plantea el equilibrio de la parte más sencilla.</p><p><b>Pulsa en el esquema las tres barras del corte</b> (pulsa otra vez una barra para quitarla). ${sel.length?`Llevas ${sel.length}: ${sel.map((i,q)=>`${q+1}. ${G[i].name}`).join(', ')}.`:''}${sel.length&&sel.length<3?` Faltan ${3-sel.length}.`:''}</p></div>${trPickSVG(T,sel)}</div>`;
+ if(sel.length<3)return h;
+
+ const C=TR.sections(T.M,T.C,T.RV,sel,T.fullN);
+ if(!C.ok)return h+`<div class="step"><p class="warn">${C.err.join(' ')}</p></div>`;
+ const sideN=C.sides[C.side].map(k=>N[k].n).join(', ');
+ h+=`<div class="step sk2"><div><h3>Corte por ${sel.map(i=>G[i].name).join(', ')}: parte de los nudos ${sideN}.</h3><p>${C.needR?'Se toma la parte con menos fuerzas; incluye vínculos, así que hacen falta sus reacciones (apartado 2).':'Se toma la parte que no tiene vínculos: <b>no hace falta calcular las reacciones</b>.'}</p>`;
+ C.eqs.forEach(e=>{const u=C.U.find(x=>x.i===e.i);if(!u)return;
+  if(e.kind==='M'){const pt=e.oName||`(${fx(e.O.x)}; ${fx(e.O.y)})`,others=C.U.filter(x=>x.i!==e.i).map(x=>trN(x.n)).join(' y ');
+   // cada fuerza exterior: su módulo por su brazo (distancia de su recta de acción al punto)
+   const ts=C.ext.map(f=>({F:Math.hypot(f.fx,f.fy),m:TR.mom(e.O,f.P,f.fx,f.fy)})).filter(t=>Math.abs(t.m)>1e-9).map((t,i)=>`${i?(t.m<0?' − ':' + '):(t.m<0?'−':'')}${fx(t.F)}·${fx(Math.abs(t.m)/t.F)}`).join('');
+   h+=`<p>Momentos respecto a ${e.oName?'':'el punto '}${pt}${others?`, donde se cortan las rectas de ${others}`:''}: solo queda ${trN(u.n)} (brazo ${fx(Math.abs(e.c))} m). Antihorario positivo.</p><div class="eq">ΣM<sub>${e.oName||'O'}</sub> = 0: &nbsp;<span class="rv">${ts}${ts?(e.c<0?' − ':' + '):(e.c<0?'−':'')}${fx(Math.abs(e.c))}·${trN(u.n)} = 0</span></div>`}
+  else{const d=e.dir,ax=Math.abs(d.x)<1e-9?'y':Math.abs(d.y)<1e-9?'x':null,sg=ax==='y'?Math.sign(d.y):ax==='x'?Math.sign(d.x):1;
+   const ts=C.ext.map(f=>sg*(f.fx*d.x+f.fy*d.y)).filter(v=>Math.abs(v)>1e-9).map((v,i)=>`${i?(v<0?' − ':' + '):(v<0?'−':'')}${fx(Math.abs(v))}`).join(''),cc=sg*e.c,th=trTh(u.ux,u.uy);
+   const ct=ax?(ax==='y'?(Math.abs(th-90)<1e-6?'':`·sen ${fx(th)}°`):(Math.abs(th)<1e-6?'':`·cos ${fx(th)}°`)):`·${fx(Math.abs(cc))}`;
+   h+=`<p>Las otras barras cortadas son paralelas: se proyectan las fuerzas en la dirección perpendicular a ellas${ax?` (${ax==='y'?'vertical':'horizontal'})`:''}, y solo queda ${trN(u.n)}.</p><div class="eq">ΣF<sub>${ax||'⊥'}</sub> = 0: &nbsp;<span class="rv">${ts}${ts?(cc<0?' − ':' + '):(cc<0?'−':'')}${trN(u.n)}${ct} = 0</span></div>`}
+  const v=C.val[e.i],vn=T.J.N[e.i];h+=`<div class="eq res">${trN(u.n)} = <span class="rv">${trU(v)}</span> &nbsp;<span class="mut">(${trWork(v)})</span></div>`+(vn!=null?`<p>${Math.abs(v-vn)<1e-6?'Coincide con el método de los nudos ✓':`No coincide con el método de los nudos (${fx(vn)} kN) ✗`}</p>`:'')});
+ h+=`</div>${trSecSVG(T,C)}</div>`;return h}
+// parte de la estructura separada por el corte, con sus fuerzas y los esfuerzos internos de las barras cortadas
+function trSecSVG(T,C){const N=T.M.nodes,G=T.G,side=new Set(C.sides[C.side]),xs=N.map(p=>p.x),ys=N.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const K=Math.min(300/Math.max(x1-x0,1e-6),200/Math.max(y1-y0,1e-6),80),TX=x=>50+(x-x0)*K,TY=y=>50+(y1-y)*K,Wd=(x1-x0)*K+100,Hd=(y1-y0)*K+100;
+ const lab=t=>t.replace(/<sub>(.*?)<\/sub>/g,'<tspan baseline-shift="sub" font-size="75%">$1</tspan>'),mk=c=>`url(#trs_${c.replace(/[^a-z]/gi,'')})`;
+ let g='';G.forEach((b,i)=>{const A=N[b.a],B=N[b.b],inA=side.has(b.a),inB=side.has(b.b),cut=C.U.some(u=>u.i===i);
+  if(cut){const P=inA?A:B,Q=inA?B:A,mx=(P.x+Q.x)/2,my=(P.y+Q.y)/2;g+=`<line x1="${r2(TX(P.x))}" y1="${r2(TY(P.y))}" x2="${r2(TX(mx))}" y2="${r2(TY(my))}" style="stroke:var(--ink);stroke-width:2.2"/>`;
+   const u=C.U.find(u=>u.i===i),ex=TX(mx)+u.ux*28,ey=TY(my)-u.uy*28;g+=`<line x1="${r2(TX(mx))}" y1="${r2(TY(my))}" x2="${r2(ex)}" y2="${r2(ey)}" style="stroke:var(--cN);stroke-width:2.2" marker-end="${mk('var(--cN)')}"/><text x="${r2(ex+u.ux*12-u.uy*12)}" y="${r2(ey-u.uy*12-u.ux*12+4)}" text-anchor="middle" style="font-size:13px;fill:var(--cN)">${lab(trN(u.n))}</text>`}
+  else if(inA&&inB)g+=`<line x1="${r2(TX(A.x))}" y1="${r2(TY(A.y))}" x2="${r2(TX(B.x))}" y2="${r2(TY(B.y))}" style="stroke:var(--ink);stroke-width:2.2"/>`;
+  else g+=`<line x1="${r2(TX(A.x))}" y1="${r2(TY(A.y))}" x2="${r2(TX(B.x))}" y2="${r2(TY(B.y))}" style="stroke:var(--line);stroke-width:1.4;stroke-dasharray:4 3"/>`});
+ N.forEach((p,k)=>{if(!side.has(k))return;g+=`<circle cx="${r2(TX(p.x))}" cy="${r2(TY(p.y))}" r="4" class="art"/><text x="${r2(TX(p.x)+7)}" y="${r2(TY(p.y)-7)}" style="font-size:12px;font-weight:700">${p.n}</text>`});
+ C.ext.forEach(f=>{const m=Math.hypot(f.fx,f.fy);if(m<1e-9)return;const ux=f.fx/m,uy=f.fy/m,X=TX(f.P.x),Y=TY(f.P.y),c=f.R?'var(--re)':'var(--ink)';
+  g+=`<line x1="${r2(X-ux*40)}" y1="${r2(Y+uy*40)}" x2="${r2(X-ux*6)}" y2="${r2(Y+uy*6)}" style="stroke:${c};stroke-width:2" marker-end="${mk(c)}"/><text x="${r2(X-ux*50)}" y="${r2(Y+uy*50+4)}" text-anchor="middle" style="font-size:12px;fill:${c}">${lab(f.n)} ${fx(m)}</text>`});
+ const defs=['var(--cN)','var(--re)','var(--ink)'].map(c=>`<marker id="trs_${c.replace(/[^a-z]/gi,'')}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`).join('');
+ return`<svg class="sk" viewBox="-20 -20 ${r2(Wd+40)} ${r2(Hd+40)}" role="img" aria-label="Parte de la estructura separada por el corte"><defs>${defs}</defs>${g}</svg>`}
+// elegir barras del corte
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('[data-trcut]');if(!b||!TRS)return;const k=b.dataset.trcut,i=TCUT.indexOf(k);
+ if(i>=0)TCUT.splice(i,1);else{if(TCUT.length>=3)TCUT.shift();TCUT.push(k)}const y=b.getBoundingClientRect().top;$('tramos').innerHTML=trHTML(TRS);
+ const nb=document.querySelector(`[data-trcut="${k}"]`);if(nb){const d=nb.getBoundingClientRect().top-y;if(Math.abs(d)>2)window.scrollBy(0,d)}});
+
+/* ---------- Estructuras compuestas: una parte articulada (cercha) unida a una parte rígida ----------
+   Se separa la parte articulada: sus barras son rectas, están articuladas en los dos extremos y no tienen cargas a lo largo.
+   Los nudos donde se une a la parte rígida llevan una fuerza de unión (dos componentes) que la parte rígida ejerce sobre la articulada.
+   Con esas fuerzas, la parte articulada se resuelve por el método de los nudos (b + 2k = 2n) y sus fuerzas de unión pasan, cambiadas de sentido,
+   a la parte rígida como acciones; después se comprueba el equilibrio de la parte rígida. */
+let TMX=[];
+function tmFind(R){if(TRS||!QB()||!R||!R.ok||!R.U||!R.PF)return[];geoQ();const P=R.P,G=QGm.sg,e=1e-6,out=[];
+ const barOK=g=>qEndArt(g.ia,g.ib)&&qEndArt(g.ib,g.ia)&&!S.ld.some(l=>l.t==='q'?Math.min(+l.x2,g.s1)-Math.max(+l.x1,g.s0)>e:+l.x>g.s0+e&&+l.x<g.s1-e)&&!S.sup.some(o=>isV(o)&&+o.x>g.s0+e&&+o.x<g.s1-e);
+ const cand=G.filter(barOK),par=QGm.vs.map((_,k)=>k),fd=x=>par[x]===x?x:(par[x]=fd(par[x]));cand.forEach(g=>{par[fd(g.ia)]=fd(g.ib)});
+ const comps=new Map();cand.forEach(g=>{const r=fd(g.ia);if(!comps.has(r))comps.set(r,[]);comps.get(r).push(g)});
+ comps.forEach(bars=>{if(bars.length<2)return;
+  const V=[...new Set(bars.flatMap(g=>[g.ia,g.ib]))].sort((a,b)=>a-b),cd={};bars.forEach(g=>{cd[g.ia]=(cd[g.ia]||0)+1;cd[g.ib]=(cd[g.ib]||0)+1});
+  const inter=V.filter(k=>QGm.deg[k]>cd[k]),only=V.filter(k=>QGm.deg[k]===cd[k]);
+  if(!inter.length||!only.length)return;
+  // un momento aplicado en un nudo de la parte articulada no se admite
+  if(S.ld.some(l=>l.t==='M'&&only.includes(qVAt(+l.x))))return;
+  const loc={};V.forEach((k,i)=>loc[k]=i);
+  const nodes=V.map(k=>({n:letterAt(P,QGm.vs[k]),x:S.Q.pts[k].x,y:S.Q.pts[k].y}));
+  const M={nodes,bars:bars.map(g=>({a:loc[g.ia],b:loc[g.ib],name:qBarName(g,P),key:qBarKey(g)})),sups:[],R:[],F:[],mixed:true};
+  inter.forEach(k=>{const n=nodes[loc[k]].n;M.R.push({k:loc[k],ux:1,uy:0,name:'X'+n});M.R.push({k:loc[k],ux:0,uy:1,name:'Y'+n})});
+  // fuerzas conocidas sobre los nudos propios de la parte articulada: cargas y reacciones de sus vínculos
+  R.PF.forEach(f=>{const k=qVAt(+f.x);if(k<0||!only.includes(k))return;const m=Math.hypot(f.fx,f.fy);if(m<1e-12)return;
+   if(f.kind==='load')M.F.push({k:loc[k],fx:f.fx,fy:f.fy,n:nmH(f.l.id)});else (f.us||[]).forEach(u=>{if(Math.abs(u.v)>1e-12)M.F.push({k:loc[k],fx:u.v*u.cx,fy:u.v*u.cy,n:u.n,re:true})})});
+  let T=TR.solve(M),modeB=false,act;
+  // rígida: todo lo que actúa sobre la parte rígida salvo las uniones
+  const rig=[];R.PF.forEach(f=>{const k=qVAt(+f.x);if(k>=0&&only.includes(k))return;if(f.kind==='load')rig.push({X:f.X,Y:f.Y,fx:f.fx,fy:f.fy,n:nmH(f.l.id)});else (f.us||[]).forEach(u=>{if(Math.abs(u.v)>1e-12)rig.push({X:f.X,Y:f.Y,fx:u.v*u.cx,fy:u.v*u.cy,n:sub(u.n),re:true})})});
+  R.Q.forEach(q=>{rig.push({X:q.X,Y:q.Y,fx:q.cx*q.R,fy:q.cy*q.R,n:nmH(q.l.id),q:true})});
+  if(T.ok&&T.J.allDone){T.M=M;
+   act=inter.map(k=>{const n=nodes[loc[k]].n,j=M.R.findIndex(r=>r.k===loc[k]&&r.ux===1),X=T.RV[j],Y=T.RV[j+1];return{k,n,fx:-X,fy:-Y,X:X,Y:Y}})}
+  else{
+   // la parte articulada ya es rígida por sí sola con sus apoyos (b + 2k < 2n): la fuerza de unión se obtiene antes, del equilibrio de la parte rígida
+   if(inter.length!==1)return;
+   const k=inter[0],n=nodes[loc[k]].n;let sx=0,sy=0;rig.forEach(f=>{sx+=f.fx;sy+=f.fy});
+   const M2={nodes,bars:M.bars,sups:[],R:[],F:[...M.F],mixed:true,known:true};
+   if(Math.abs(sx)>1e-12)M2.F.push({k:loc[k],fx:sx,fy:0,n:`X<sub>${n}</sub>`,ifc:true});if(Math.abs(sy)>1e-12)M2.F.push({k:loc[k],fx:0,fy:sy,n:`Y<sub>${n}</sub>`,ifc:true});
+   T=TR.solve(M2);if(!T.ok||!T.J.allDone||T.dmax>1e-6)return;T.M=M2;modeB=true;
+   act=[{k,n,fx:-sx,fy:-sy,X:sx,Y:sy}]}
+  // comprobación del equilibrio de la parte rígida
+  act.forEach(a=>{const P=S.Q.pts[a.k];rig.push({X:P.x,Y:P.y,fx:a.fx,fy:0,n:`X′<sub>${a.n}</sub>`,act:true,v:a.fx});rig.push({X:P.x,Y:P.y,fx:0,fy:a.fy,n:`Y′<sub>${a.n}</sub>`,act:true,v:a.fy})});
+  let sx=0,sy=0,sm=0;const O=S.Q.pts[inter[0]];rig.forEach(f=>{sx+=f.fx;sy+=f.fy;sm+=(f.X-O.x)*f.fy-(f.Y-O.y)*f.fx});R.PC.forEach(c=>sm+=c.c);
+  out.push({T,M:T.M,modeB,bars,V,inter,only,act,rig,res:{sx,sy,sm,O:nodes[loc[inter[0]]].n}})});
+ return out}
+// dibujo de un cuerpo: barras (propias en trazo continuo, el resto tenue), nudos y fuerzas
+function tmSVG(opt){const p=S.Q.pts,sel=p.filter((_,k)=>opt.nodes.has(k)),xs=sel.map(v=>v.x),ys=sel.map(v=>v.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),
+ K=Math.min(520/Math.max(x1-x0,1e-6),280/Math.max(y1-y0,1e-6),90),TX=x=>120+(x-x0)*K,TY=y=>70+(y1-y)*K,Wd=(x1-x0)*K+240,Hd=(y1-y0)*K+140;
+ const lab=t=>String(t).replace(/<sub>(.*?)<\/sub>/g,'<tspan baseline-shift="sub" font-size="75%">$1</tspan>');let g='';
+ QGm.sg.forEach(b=>{if(!opt.nodes.has(b.ia)||!opt.nodes.has(b.ib))return;const on=opt.bars.has(b.i);g+=`<line x1="${r2(TX(b.a.x))}" y1="${r2(TY(b.a.y))}" x2="${r2(TX(b.b.x))}" y2="${r2(TY(b.b.y))}" style="${on?'stroke:var(--ink);stroke-width:3':'stroke:var(--line);stroke-width:2;stroke-dasharray:5 4'}"/>`});
+ p.forEach((v,k)=>{if(QGm.deg[k]<1||!opt.nodes.has(k))return;const on=true;g+=`<circle cx="${r2(TX(v.x))}" cy="${r2(TY(v.y))}" r="${on?5:3}" class="art" style="${on?'':'opacity:.4'}"/>`+(on?`<text x="${r2(TX(v.x)+8)}" y="${r2(TY(v.y)-8)}" style="font-size:13px;font-weight:700">${letterAt(R_P(),QGm.vs[k])}</text>`:'')});
+ const cols=new Set();opt.arrows.forEach(a=>{const m=Math.hypot(a.fx,a.fy);if(m<1e-9)return;cols.add(a.c);const ux=a.fx/m,uy=a.fy/m,X=TX(a.X),Y=TY(a.Y),L=a.L||40;
+  g+=`<line x1="${r2(X-ux*L)}" y1="${r2(Y+uy*L)}" x2="${r2(X-ux*7)}" y2="${r2(Y+uy*7)}" style="stroke:${a.c};stroke-width:2.2${a.d?';stroke-dasharray:5 3':''}" marker-end="url(#tmk_${a.c.replace(/[^a-z]/gi,'')})"/><text x="${r2(X-ux*(L+5))}" y="${r2(Math.abs(ux)>.5?Y+uy*L-7:(uy>0?Y+uy*L+14:Y+uy*L-6))}" text-anchor="${Math.abs(ux)>.5?(ux>0?'end':'start'):'middle'}" style="font-size:12.5px;fill:${a.c}">${lab(a.t)}</text>`});
+ const defs=[...cols].map(c=>`<marker id="tmk_${c.replace(/[^a-z]/gi,'')}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:${c}"/></marker>`).join('');
+ return`<svg class="sk" viewBox="0 0 ${r2(Wd)} ${r2(Hd)}" role="img" aria-label="${opt.aria}"><defs>${defs}</defs>${g}</svg>`}
+const R_P=()=>points();
+function tmHTML(parts){let h='';
+ parts.forEach((q,ix)=>{const T=q.T,M=q.M,nm=M.nodes.map(n=>n.n),ni=q.inter.map(k=>letterAt(R_P(),QGm.vs[k])),no=q.only.map(k=>letterAt(R_P(),QGm.vs[k]));
+  const ids=new Set(q.bars.map(g=>g.i)),title=`Parte articulada ${ix+1}: barras ${q.bars.map(g=>qBarName(g,R_P())).join(', ')}`;
+  const rarr0=[];q.rig.forEach(f=>{if(Math.hypot(f.fx,f.fy)<1e-9)return;rarr0.push({X:f.X,Y:f.Y,fx:f.fx,fy:f.fy,c:f.act?'var(--cN)':f.re?'var(--re)':'var(--ink)',d:!!f.act,L:f.act?48:40,t:`${f.n} = ${f.act?fx(f.v):fx(Math.hypot(f.fx,f.fy))}`})});
+  const ids0=new Set(q.bars.map(g=>g.i)),rb0=new Set(QGm.sg.map(b=>b.i).filter(i=>!ids0.has(i))),rn0=new Set(QGm.sg.filter(b=>!ids0.has(b.i)).flatMap(b=>[b.ia,b.ib]));
+  if(q.modeB){const a=q.act[0],ot=q.rig.filter(f=>!f.act),tx=ot.filter(f=>Math.abs(f.fx)>1e-9),ty=ot.filter(f=>Math.abs(f.fy)>1e-9),J=(L,c)=>L.length?L.map(f=>`${f.n} (${fx(f[c])})`).join(' + '):'0';
+   h+=`<h3 style="margin:18px 0 6px">${title}</h3><div class="step sk2"><div><h3>Paso 1. Fuerza de unión en ${a.n}, con la parte rígida</h3><p>La cercha (barras ${q.bars.map(g=>qBarName(g,R_P())).join(', ')}) y la parte rígida solo se tocan en <b>${a.n}</b>. Se separan y se aísla la <b>parte rígida</b>: en ${a.n} actúa la fuerza que le transmite la cercha, de componentes X′<sub>${a.n}</sub> e Y′<sub>${a.n}</sub> (valores que aún no conocemos). Con las cargas y las reacciones que ya se han calculado, el equilibrio da:</p>`+
+   `<div class="eq">ΣF<sub>x</sub> = 0 → ${J(tx,'fx')} + X′<sub>${a.n}</sub> = 0 → <span class="rv">X′<sub>${a.n}</sub> = ${fx(a.fx)} kN</span></div><div class="eq">ΣF<sub>y</sub> = 0 → ${J(ty,'fy')} + Y′<sub>${a.n}</sub> = 0 → <span class="rv">Y′<sub>${a.n}</sub> = ${fx(a.fy)} kN</span></div><div class="eq">Comprobación ΣM<sub>${a.n}</sub> = <span class="rv">${fx(q.res.sm)} kN·m</span> ${Math.abs(q.res.sm)<1e-6?'✓':'✗'}</div>`+
+   `<p>La cercha recibe la fuerza <b>opuesta</b> (acción y reacción): X<sub>${a.n}</sub> = ${fx(a.X)} kN e Y<sub>${a.n}</sub> = ${fx(a.Y)} kN. Con ella la cercha ya tiene todas sus fuerzas exteriores y se resuelve por nudos.</p></div>${tmSVG({bars:rb0,nodes:rn0,arrows:rarr0,aria:'Parte rígida con la fuerza de unión'})}</div>`}
+  else h+=`<h3 style="margin:18px 0 6px">${title}</h3>`;
+  // 1) separación
+  const arr=[];M.F.forEach(f=>{const P=M.nodes[f.k],k=q.V[f.k];arr.push({X:S.Q.pts[k].x,Y:S.Q.pts[k].y,fx:f.fx,fy:f.fy,c:f.ifc?'var(--cN)':f.re?'var(--re)':'var(--ink)',d:!!f.ifc,t:`${f.n} = ${fx(f.ifc?(f.fx||f.fy):Math.hypot(f.fx,f.fy))}`})});
+  if(!q.modeB)q.act.forEach(a=>{const P=S.Q.pts[a.k];if(Math.abs(a.X)>1e-9)arr.push({X:P.x,Y:P.y,fx:a.X,fy:0,c:'var(--cN)',d:true,L:48,t:`X<sub>${a.n}</sub> = ${fx(a.X)}`});if(Math.abs(a.Y)>1e-9)arr.push({X:P.x,Y:P.y,fx:0,fy:a.Y,c:'var(--cN)',d:true,L:48,t:`Y<sub>${a.n}</sub> = ${fx(a.Y)}`})});
+  h+=`<div class="step sk2"><div><p>${q.modeB?`Las fuerzas de unión en ${ni.join(' y ')} ya se han obtenido en el paso anterior, con el equilibrio de la parte rígida. `:''}Esta parte tiene ${M.bars.length} barras rectas, articuladas en sus dos extremos y sin cargas a lo largo de ellas: solo trabajan a axil. Se une a la parte rígida en ${ni.join(' y ')}.${q.modeB?'':` <b>Se separa de la parte rígida</b>: en cada unión actúa una fuerza ${q.inter.length>1?'(dos componentes)':''} que la parte rígida ejerce sobre la articulada, ${q.inter.map((k,i)=>`<b>X<sub>${ni[i]}</sub></b> e <b>Y<sub>${ni[i]}</sub></b>`).join(' y ')}.`}</p>`+
+   (q.modeB?`<p>Ahora la cercha tiene todas sus fuerzas exteriores conocidas: cargas, reacciones de sus apoyos y la fuerza de unión. Se resuelve por el método de los nudos; el último nudo, como las ecuaciones sobran, sirve de <b>comprobación</b>.</p>`:`<p>Incógnitas: ${T.info.b} esfuerzos de barras y ${T.info.r} componentes de unión = ${T.info.b+T.info.r}; ecuaciones: 2 por cada uno de los ${T.info.n} nudos = ${T.info.ne}. Como b + 2k = 2n, la parte articulada se resuelve sola, por el método de los nudos, con las cargas y las reacciones que actúan sobre ella.</p>`)+`<p class="mut">Verde discontinuo: fuerzas de unión que ejerce la parte rígida. Rosa: reacciones. Negro: cargas.</p></div>${tmSVG({bars:ids,nodes:new Set(q.V),arrows:arr,aria:'Parte articulada separada de la rígida'})}</div>`;
+  // 2) nudos
+  h+=`<h4 style="margin:12px 0 6px">Método de los nudos en la parte articulada</h4>`+trNodeSteps(T);
+  h+=`<div class="step"><h3>Esfuerzos axiles de la parte articulada</h3><table class="trt"><thead><tr><th>Barra</th><th>N (kN)</th><th>Trabajo</th></tr></thead><tbody>${T.G.map((b,i)=>{const v=T.J.N[i];return`<tr><td>${b.name}</td><td class="m">${fx(v)}</td><td>${trWork(v)}</td></tr>`}).join('')}</tbody></table></div>`;
+  // 3) parte rígida con las acciones
+  const rarr=[];q.rig.forEach(f=>{if(Math.hypot(f.fx,f.fy)<1e-9)return;rarr.push({X:f.X,Y:f.Y,fx:f.fx,fy:f.fy,c:f.act?'var(--cN)':f.re?'var(--re)':'var(--ink)',d:!!f.act,L:f.act?48:40,t:`${f.n} = ${f.act?fx(f.v):fx(Math.hypot(f.fx,f.fy))}`})});
+  const rb=new Set(QGm.sg.map(b=>b.i).filter(i=>!ids.has(i))),rn=new Set(QGm.sg.filter(b=>!ids.has(b.i)).flatMap(b=>[b.ia,b.ib]));
+  const ok=Math.abs(q.res.sx)<1e-6&&Math.abs(q.res.sy)<1e-6&&Math.abs(q.res.sm)<1e-6;
+  if(q.modeB)return;
+  h+=`<div class="step sk2"><div><h3>Parte rígida con las acciones de la parte articulada</h3><p>Las fuerzas de unión pasan a la parte rígida <b>con el sentido contrario</b> (acción y reacción): ${q.act.map(a=>`en ${a.n.slice(0)}: (${fx(a.fx)}; ${fx(a.fy)}) kN`).join('; ')}. Con ellas y con sus cargas y reacciones, la parte rígida debe quedar en equilibrio. Comprobación:</p>`+
+   `<div class="eq">ΣF<sub>x</sub> = <span class="rv">${fx(q.res.sx)} kN</span></div><div class="eq">ΣF<sub>y</sub> = <span class="rv">${fx(q.res.sy)} kN</span></div><div class="eq">ΣM<sub>${q.res.O}</sub> = <span class="rv">${fx(q.res.sm)} kN·m</span></div><p>${ok?'Las tres sumas son nulas: <b>la parte rígida está en equilibrio</b> ✓. Los diagramas N, V y Mf de toda la estructura se dibujan igual que en el resto de estructuras.':`Las sumas no son nulas ✗: revisa la estructura.`}</p></div>${tmSVG({bars:rb,nodes:rn,arrows:rarr,aria:'Parte rígida con las acciones de la articulada'})}</div>`});
+ return h}
+// las barras de la parte articulada se resuelven por nudos: no llevan leyes por tramo
+function trSkipBar(i){return TMX.some(q=>q.bars.some(g=>g.i===i))}
+function tmRun(R){if(TMX.length){const el=$('tramos');if(el)el.innerHTML=tmHTML(TMX)+el.innerHTML}}
+
 /* ---------- Render ---------- */
 // al cambiar la inclinación de la viga, los vínculos conservan su orientación global (b se guarda respecto a la barra)
 function keepSupG(){geo();const t=TILT()?THD:0;if(S._th===undefined||!isFinite(S._th)){S._th=t;return}const d=t-S._th;if(Math.abs(d)>1e-9)S.sup.forEach(o=>{if(o.t==='art'||o.bref==='L')return;o.b=+(bv(o.b)-d).toFixed(9)});S._th=t}
-function render(full){if(S.Q){qNorm();if(QB()){renderQ(full);return}}$('len').disabled=false;keepSupG();plkClean();if($('sgn')&&!$('sgn').innerHTML)$('sgn').innerHTML=CONV;if($('sgnth')&&!$('sgnth').innerHTML)$('sgnth').innerHTML=CONV;qLevels();loadNames();const R=analyze();LASTR=R;if(full)editor();drawBeam(R);
+function render(full){if(S.Q){qNorm();if(QB()){renderQ(full);return}}if(typeof trReset==='function')trReset();$('len').disabled=false;keepSupG();plkClean();if($('sgn')&&!$('sgn').innerHTML)$('sgn').innerHTML=CONV;if($('sgnth')&&!$('sgnth').innerHTML)$('sgnth').innerHTML=CONV;qLevels();loadNames();const R=analyze();LASTR=R;if(full)editor();drawBeam(R);
  if(R.ok){drawFree(R);$('sfree').insertAdjacentHTML('beforeend',fixFreeX(R));uprAll($('sfree'));sepLT($('sfree'));placeTh($('sfree'));fitFree()}else $('sfree').innerHTML='';
  showMsgs(R);reacSteps(R);reacNote();const RL=localR(R),S0=S;let ext=[];S=localS();XV=TILT()?'s':'x';try{ext=tramos(RL);diagrams(RL,ext);dgView(true)}finally{S=S0;XV='x'}LASTR=RL;LASTEXT=ext;cases(R);fitSk();{const d=$('decw');if(d){d.hidden=!TILT();d.style.display=TILT()?'':'none'}}if($('xvt'))$('xvt').textContent=TILT()?'s (a lo largo de la barra)':'x'}
 render(true);

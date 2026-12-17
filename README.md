@@ -6,7 +6,7 @@ Aplicación web interactiva para calcular y dibujar las reacciones, las leyes de
 
 La aplicación es un único archivo, `index.html`. No necesita instalación ni conexión a ningún servidor propio y funciona en cualquier navegador actual, en ordenador, tableta o móvil.
 
-La versión actual (v.05) trabaja con **vigas rectas horizontales e inclinadas**, **vigas quebradas**, **pórticos** y **estructuras de barras** (ramificadas, con contornos cerrados, articulaciones completas o parciales y bielas), siempre que sean isostáticas y de barras rectas. Unidades: kN, m y kN·m.
+La versión actual (v.06.2) trabaja con **vigas rectas horizontales e inclinadas**, **vigas quebradas**, **pórticos** y **estructuras de barras** (ramificadas, con contornos cerrados, articulaciones completas o parciales y bielas), siempre que sean isostáticas y de barras rectas. Unidades: kN, m y kN·m.
 
 ## Qué permite hacer
 
@@ -36,7 +36,8 @@ La versión actual (v.05) trabaja con **vigas rectas horizontales e inclinadas**
 - **Vigas inclinadas** (desde la v.03): ver «Novedades de la v.03».
 - **Vigas quebradas, pórticos y estructuras de barras** (desde la v.04): ver «Novedades de la v.04».
 - **Exámenes históricos, deslizaderas y vínculo genérico** (desde la v.05): ver «Novedades de la v.05».
-- **52 ejemplos** para cargar, en un menú por familias (vigas, vigas quebradas, pórticos, estructuras compuestas y exámenes) con un esquema pequeño de cada estructura, entre ellos biapoyadas, voladizos, vigas con voladizos, bielas, vigas Gerber, cargas triangulares, cargas inclinadas, vigas inclinadas (también bajando hacia la derecha), vigas quebradas, un arco triarticulado y una escalera.
+- **Estructuras articuladas (cerchas) y compuestas con parte articulada** (desde la v.06): ver «Novedades de la v.06» y «Novedades de la v.06.1».
+- **55 ejemplos** para cargar, en un menú por familias (vigas, vigas quebradas, pórticos, estructuras compuestas y exámenes) con un esquema pequeño de cada estructura, entre ellos biapoyadas, voladizos, vigas con voladizos, bielas, vigas Gerber, cargas triangulares, cargas inclinadas, vigas inclinadas (también bajando hacia la derecha), vigas quebradas, un arco triarticulado y una escalera.
 - **Problemas de examen:** grupo de ejemplos con problemas de examen. Al cargarlos aparece lo que se pide en el problema.
 - **Casos prácticos imprescindibles para la comprensión del tema:** biapoyada y voladizo con carga puntual y con carga repartida.
 - **Conceptos y procedimientos básicos:** método de resolución, apoyos y grado de vínculo, reacciones, convenio de signos, grados de libertad e isostatismo, y relaciones entre leyes de esfuerzos (ley de carga, ley de flectores y forma de V y Mf según el tipo de carga).
@@ -77,6 +78,32 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 | v.03.2 | Diciembre 2026 | ΣM con las reacciones perpendiculares a la barra por su brazo medido sobre la barra (R·s), sin descomponer, y textos explicativos más claros. Detalle abajo |
 | v.04 | Diciembre 2026 | Vigas quebradas, pórticos y estructuras de barras: dibujo por nudos y barras, articulaciones completas y parciales, reacciones, leyes por barra y diagramas sobre cada barra; avisos de estructuras mal definidas; problemas de examen. Detalle abajo |
 | v.05 | Diciembre 2026 | Exámenes históricos resueltos, menú de ejemplos por familias con esquemas, deslizadera entre barras (con o sin giro), vínculo genérico configurable, barras alineadas y botones para ver u ocultar cargas y cotas. Detalle abajo |
+| v.06 | Diciembre 2026 | Estructuras articuladas (cerchas): método de los nudos con polígonos de fuerzas cerrados, método de las secciones eligiendo tres barras, solo diagrama de axiles y barras nulas; estructuras compuestas con parte articulada separada, resuelta y comprobada. Detalle abajo |
+| v.06.1 | Diciembre 2026 | En las estructuras compuestas, la parte articulada se resuelve solo por nudos y las leyes por tramo se hacen solo en la parte rígida. El botón «Barras nulas» solo controla la marca de las dos rayitas: las barras se dibujan siempre. Detalle abajo |
+| v.06.2 | Diciembre 2026 | Compuestas con cercha que ya es estable con sus apoyos (2023 celosía, biela y viga quebrada): primero la fuerza de unión desde la parte rígida, luego la cercha por nudos y la parte rígida por tramos. En los esquemas de tramo de barra sola se dibujan los esfuerzos N, V y Mf del extremo de origen |
+
+### Novedades de la v.06.2
+
+- **Compuestas con la cercha ya estable por sí sola:** la fuerza de unión se obtiene antes con el equilibrio de la parte rígida (ΣFx, ΣFy y comprobación con ΣM); después se resuelve la cercha por nudos (el último nudo comprueba) y la parte rígida por tramos.
+- **Tramos de barra sola:** el esquema dibuja ya N, V y Mf del extremo de origen, con su valor, para que se vea qué equilibra la parte tomada.
+
+### Novedades de la v.06.1
+
+- **Compuestas con parte articulada:** el orden es reacciones, parte articulada por el método de los nudos y parte rígida por tramos. Las barras de la parte articulada ya no llevan leyes ni equilibrio por tramos: se resuelven solo por nudos.
+- **Botón «Barras nulas»:** controla únicamente la marca de las dos rayitas, y las barras se dibujan siempre. Aparece en las estructuras articuladas y en las compuestas que contienen una parte articulada.
+
+### Novedades de la v.06
+
+- **Estructuras articuladas (cerchas):** si todos los nudos son articulados, las barras son rectas y las cargas están en los nudos, la aplicación lo reconoce y resuelve la estructura con los dos métodos de clase. Comprueba que es isostática (b + r = 2n) y avisa si es un mecanismo o es hiperestática.
+- **Método de los nudos:** se recorren los nudos empezando por uno con alguna fuerza conocida y como máximo dos incógnitas (ΣFx = 0 y ΣFy = 0), pasando al nudo vecino como en clase. Todos los esfuerzos se suponen de tracción: un resultado negativo es compresión. Cada nudo muestra sus ecuaciones, su dibujo y su **polígono de fuerzas cerrado** a escala. El último nudo cierra y comprueba la resolución.
+- **Método de las secciones:** el esquema de la estructura permite elegir las tres barras del corte. Se comprueba que el corte separe la estructura en dos partes y que las barras no sean concurrentes ni paralelas. Se toma la parte sin vínculos si la hay (no hacen falta las reacciones) y se plantean los momentos respecto al punto donde se cortan las otras dos barras (fuerza × brazo), o la proyección perpendicular si son paralelas. El resultado se contrasta con el método de los nudos.
+- **Solo axiles:** en una estructura articulada solo se dibuja el diagrama de N.
+- **Barras nulas:** un botón junto a «Cargas» y «Cotas» (solo en estructuras articuladas, apagado por defecto) muestra u oculta la marca de las dos rayitas en las barras que no trabajan. En el cálculo, la barra aparece como nula en el nudo donde se analiza. (Desde la v.06.1 las barras se dibujan siempre.)
+- **Cargas y vínculos solo en los nudos:** en una estructura articulada, los vínculos y las cargas puntuales solo se mueven de nudo a nudo. Una carga sobre la barra, una repartida, un momento o un empotramiento piden confirmación: con «Sí» la estructura deja de ser articulada y pasa a ser compuesta.
+- **Compuestas con parte articulada:** si dentro de una estructura hay una parte articulada (barras rectas, articuladas en sus extremos y sin cargas a lo largo), se separa de la parte rígida con las fuerzas de unión dibujadas, se resuelve por el método de los nudos, y sus fuerzas de unión pasan, con el sentido contrario, a la parte rígida, que se comprueba con ΣFx, ΣFy y ΣM. Los diagramas N, V y Mf de la estructura completa se dibujan como siempre.
+- **Esquemas de resolución más limpios:** en ΣFx y ΣFy ya no aparecen cotas; en ΣM y en la comprobación solo aparecen los brazos de las fuerzas que intervienen.
+- **Ejemplos:** el menú no incluye una categoría de estructuras articuladas independiente (las tres cerchas de esta versión se retiraron del menú). Los ejercicios de examen con estructuras compuestas, incluso con barras y uniones articuladas, se conservan íntegros.
+- **Correcciones:** las cargas repartidas de las estructuras de barras ya no cambian de barra al editar sus valores (pórtico en A de 2002), y el texto de las articulaciones parciales aclara que las barras articuladas entre sí siguen siendo continuas y transmiten momento.
 
 ### Novedades de la v.05
 
@@ -88,6 +115,7 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 - **Vínculo genérico:** apoyo con el suelo en ejes globales o locales en el que se activa por separado la restricción en x′, en y′ y del giro.
 - **Ver cargas y cotas:** junto a «Encuadrar», dos botones muestran u ocultan las cargas y las cotas del dibujo.
 - Los nudos rígidos interiores se dibujan en gris suave.
+- **Leyes por tramo con el equilibrio completo:** en cada tramo se plantean ΣF∥, ΣF⊥ y ΣM con todas las fuerzas y la geometría de un lado de la sección, y se despejan N, V y Mf. Esto vale también en contornos cerrados (la barra se toma desde su origen, con los esfuerzos de ese extremo como fuerzas sobre ella) y con cargas triangulares o trapeciales (la parte cargada se descompone en un rectángulo y un triángulo, con sus brazos).
 
 ### Novedades de la v.04
 
