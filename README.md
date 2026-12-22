@@ -1,5 +1,7 @@
 # Diagramas de esfuerzos en estructuras isostáticas planas
 
+**Idiomas / Idiomas / Languages:** [Castellano](README.md) · [Galego](README.gl.md) · [English](README.en.md)
+
 Aplicación web interactiva para calcular y dibujar las reacciones, las leyes de esfuerzos y los diagramas de axiles (N), cortantes (V) y momentos flectores (Mf) de estructuras isostáticas planas: vigas, vigas quebradas, pórticos y estructuras de barras. Muestra la resolución paso a paso, para que el estudiantado pueda comprobar un ejercicio resuelto a mano. Se ha preparado como herramienta de aprendizaje para la materia **Fundamentos Físicos para la Arquitectura 1** de la Escuela Técnica Superior de Arquitectura de A Coruña (Universidade da Coruña).
 
 **Abrir la aplicación:** https://pepe-vazquez.github.io/diagramas-esfuerzos-isostaticas/
@@ -56,7 +58,7 @@ Los resultados deben revisarse con la documentación de la materia disponible en
 | Archivo | Contenido |
 |---|---|
 | `index.html` | La aplicación: HTML, estilos y código |
-| `README.md` | Este documento |
+| `README.md`, `README.gl.md`, `README.en.md` | Este documento en castellano, gallego e inglés |
 | `LICENSE` | Licencia MIT |
 
 ## Publicar una versión nueva
@@ -81,6 +83,7 @@ GitHub Pages actualiza la página publicada en uno o dos minutos.
 | v.06 | Diciembre 2026 | Estructuras articuladas (cerchas): método de los nudos con polígonos de fuerzas cerrados, método de las secciones eligiendo tres barras, solo diagrama de axiles y barras nulas; estructuras compuestas con parte articulada separada, resuelta y comprobada. Detalle abajo |
 | v.06.1 | Diciembre 2026 | En las estructuras compuestas, la parte articulada se resuelve solo por nudos y las leyes por tramo se hacen solo en la parte rígida. El botón «Barras nulas» solo controla la marca de las dos rayitas: las barras se dibujan siempre. Detalle abajo |
 | v.06.2 | Diciembre 2026 | Compuestas con cercha que ya es estable con sus apoyos (2023 celosía, biela y viga quebrada): primero la fuerza de unión desde la parte rígida, luego la cercha por nudos y la parte rígida por tramos. En los esquemas de tramo de barra sola se dibujan los esfuerzos N, V y Mf del extremo de origen |
+| v.06.3 | Diciembre 2026 | **Cambio de idioma: castellano, gallego e inglés.** Selector ES / GL / EN en la cabecera (también `?lang=gl`), con cambio en caliente y recuerdo de la elección. Se traducen la interfaz, las ayudas, los mensajes y la resolución paso a paso, los 52 ejemplos con sus enunciados y el formato de los números (coma decimal en castellano y gallego, punto en inglés; en inglés, «sin» en lugar de «sen»). Los símbolos N, V y Mf no cambian |
 
 ### Novedades de la v.06.2
 
@@ -247,7 +250,6 @@ La v.01 recoge unas treinta iteraciones de trabajo, hechas a partir de las prueb
 - **Más problemas de examen** en el grupo de ejemplos.
 - **Cargas trapezoidales.**
 - **PDF del ejercicio** con el enunciado y la resolución, como en la aplicación de inercia.
-- **Idiomas:** gallego e inglés.
 - **Mejoras de uso en el móvil.**
 
 ## Desarrollo
