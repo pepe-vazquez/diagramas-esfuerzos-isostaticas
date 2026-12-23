@@ -28,7 +28,7 @@ Na cabeceira hai tres botóns, **ES / GL / EN**, para cambiar entre castelán, g
 
 - Reaccións supostas: x cara á dereita, y cara arriba, momentos antihorarios positivos. Unha reacción negativa ten o sentido contrario ao suposto.
 - Esforzos coas forzas da esquerda da sección: N = −ΣF<sub>x</sub>, V = −ΣF<sub>y</sub>, e Mf é o momento horario desas forzas. Coas forzas da dereita: N = ΣF<sub>x</sub>, V = ΣF<sub>y</sub>, e Mf é o momento antihorario.
-- Diagramas: valores negativos (⊖) cara arriba e positivos (⊕) cara abaixo.
+- Diagramas: valores negativos (⊖) cara arriba e positivos (⊕) cara abaixo. En pórticos e estruturas que encerran un espazo, os positivos debúxanse por dentro e os negativos por fóra.
 
 ## Estrutura do repositorio
 
@@ -41,6 +41,18 @@ Na cabeceira hai tres botóns, **ES / GL / EN**, para cambiar entre castelán, g
 ## Versión
 
 **v.06.3** (decembro de 2026): cambio de idioma entre castelán, galego e inglés. O historial completo de versións está no [README en castelán](README.md).
+
+### Revisión da v.06.3
+
+- **Reaccións paso a paso en todos os exemplos:** cando as ecuacións habituais non abondan, a estrutura sepárase en partes polas súas unións e séguese o camiño con menos operacións.
+- **Ecuacións sen proxeccións innecesarias:** unha forza paralela ao eixe entra enteira (sen sen 90°), e a que non ten compoñente ou pasa polo punto de momentos non se escribe.
+- **Cargas inclinadas:** debúxanse coa súa resultante e coas súas compoñentes, e os esquemas de momentos inclúen a descomposición e as cotas.
+- **Cargas repartidas:** o valor é sempre por metro de barra (total q·L). Global e Local só indican desde onde se mide o ángulo.
+- **Método das seccións** tamén na parte articulada das estruturas compostas.
+- **Aviso** cando a xeometría está preto dunha configuración crítica.
+- **«Baleirar»** deixa un pórtico de dous piares e unha viga, sen vínculos nin cargas.
+- **Articulacións:** «Articulada» solta todas as barras do nó, e un momento aplicado xusto nunha articulación pide colocarse a un lado.
+- **Presentación:** rótulos separados nos esquemas e no debuxo, ecuacións completas no móbil e todos os textos traducidos ao cambiar de idioma.
 
 ## Autoría e créditos
 

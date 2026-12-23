@@ -28,7 +28,7 @@ The header has three buttons, **ES / GL / EN**, to switch between Spanish, Galic
 
 - Assumed reactions: x to the right, y upwards, anticlockwise moments positive. A negative reaction acts opposite to the assumed sense.
 - Internal forces using the forces to the left of the section: N = −ΣF<sub>x</sub>, V = −ΣF<sub>y</sub>, and Mf is the clockwise moment of those forces. Using the forces to the right: N = ΣF<sub>x</sub>, V = ΣF<sub>y</sub>, and Mf is the anticlockwise moment.
-- Diagrams: negative values (⊖) upwards and positive values (⊕) downwards.
+- Diagrams: negative values (⊖) upwards and positive values (⊕) downwards. In frames and structures that enclose a space, positive values are drawn on the inside and negative values on the outside.
 
 ## Repository structure
 
@@ -41,6 +41,18 @@ The header has three buttons, **ES / GL / EN**, to switch between Spanish, Galic
 ## Version
 
 **v.06.3** (December 2026): language switch between Spanish, Galician and English. The full version history is in the [Spanish README](README.md).
+
+### Revision of v.06.3
+
+- **Step-by-step reactions in every example:** when the usual equations are not enough, the structure is split into parts at its connections and the path with the fewest operations is followed.
+- **Equations without unnecessary projections:** a force parallel to the axis enters whole (no sin 90°), and a force with no component, or passing through the moment point, is left out.
+- **Inclined loads** are drawn with their resultant and components, and the moment sketches include the decomposition and the dimensions.
+- **Distributed loads:** the value is always per metre of bar (total q·L). Global and Local only set where the angle is measured from.
+- **Method of sections** also in the truss part of composite structures.
+- **Warning** when the geometry is close to a critical configuration.
+- **“Clear”** leaves a frame with two columns and a beam, with no supports or loads.
+- **Hinges:** making a joint hinged releases every bar there, and a moment applied exactly at a hinge must be moved to one side.
+- **Presentation:** labels kept apart in the sketches and the drawing, full equations on phones, and all texts translated when the language changes.
 
 ## Authorship and credits
 
