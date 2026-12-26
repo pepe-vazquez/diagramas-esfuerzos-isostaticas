@@ -55,12 +55,13 @@ The app reproduces the calculation a student does by hand. These criteria apply 
 
 ### Revision of v.06.3
 
-- **Step-by-step reactions in every example:** when the usual equations are not enough, the structure is split into parts at its connections and the path with the fewest operations is followed.
+- **Step-by-step reactions in every example:** when the usual equations are not enough, the structure is split into substructures at its connections and the path with the fewest operations is followed.
 - **Equations without unnecessary projections:** a force parallel to the axis enters whole (no sin 90°), and a force with no component, or passing through the moment point, is left out.
 - **Inclined loads** are drawn with their resultant and components, and the moment sketches include the decomposition and the dimensions.
 - **Distributed loads:** the value is always per metre of bar (total q·L). Global and Local only set where the angle is measured from.
-- **Method of sections** also in the truss part of composite structures.
+- **Method of sections** also in the truss substructure of composite structures.
 - **Warning** when the geometry is close to a critical configuration.
+- **Colours shared with the other apps:** loads in teal, reactions already calculated in violet, unknowns in pink, connections in dashed orange, tension in green and compression in reddish orange.
 - **“Clear”** leaves a frame with two columns and a beam, with no supports or loads.
 - **Hinges:** making a joint hinged releases every bar there, and a moment applied exactly at a hinge must be moved to one side.
 - **Presentation:** labels kept apart in the sketches and the drawing, full equations on phones, and all texts translated when the language changes.

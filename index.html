@@ -46,7 +46,7 @@ button,select,input,textarea{font:inherit;color:inherit}
 <style>
 .hd .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
 .hd p.sub{color:var(--mut);margin:0;max-width:none}.hd .wrap>div{flex:1 1 auto;min-width:0}
-:root{--re:light-dark(#c2185b,#f48fb1);--dx:light-dark(#4f7fc4,#8fb4ec);--q0:light-dark(#0b7285,#66d9e8);--q1:light-dark(#b35c00,#ffc078);--q2:light-dark(#495057,#ced4da);--cN:var(--v);--cV:var(--u);--cM:var(--p);--enl:light-dark(#c25e00,#ffa94d)}
+:root{--re:light-dark(#c2185b,#f48fb1);--dx:light-dark(#4f7fc4,#8fb4ec);--q0:light-dark(#0b7285,#66d9e8);--q1:var(--q0);--q2:var(--q0);--cN:var(--v);--cV:var(--u);--cM:var(--p);--enl:light-dark(#c25e00,#ffa94d)}
 .stt{font-size:22px;margin:0 0 12px}
 .lsw{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}.lsw button{border:0;background:none;color:var(--mut);font:inherit;font-size:13px;font-weight:500;min-width:44px;min-height:36px;padding:0 10px;cursor:pointer}.lsw button[aria-pressed=true]{background:var(--p);color:var(--bg)}.lsw button:focus-visible{outline:2px solid var(--p);outline-offset:-2px}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:14px 16px;background:var(--panel);border-radius:12px}
@@ -77,7 +77,7 @@ svg text.m{font-family:'IBM Plex Mono',monospace;font-size:12.5px}
 svg text.mut{fill:var(--mut)}
 svg text.lt{font-family:'IBM Plex Mono',monospace;font-size:15.5px;font-weight:500}
 #sv{--k:1}#sv text{font-size:calc(13px*var(--k))}#sv text.lt{font-size:calc(15.5px*var(--k))}#sv .dm text{font-size:calc(13px*var(--k))}
-svg .qf{stroke:none;fill-opacity:.2}svg .qf.q0{fill:var(--q0)}#tipd{position:fixed;display:none;z-index:50;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:13px/1.45 'IBM Plex Mono',monospace;box-shadow:0 4px 14px rgba(0,0,0,.15);white-space:nowrap}svg .rq{stroke:var(--ink);stroke-width:1.8;stroke-dasharray:5 3;fill:none}svg .rqf{fill:var(--ink)}svg text.rqt{fill:var(--ink);stroke:var(--bg);stroke-width:3px;paint-order:stroke}.rq.q0{stroke:var(--q0)}.rqf.q0,svg text.rqt.q0{fill:var(--q0)}.rq.q1{stroke:var(--q1)}.rqf.q1,svg text.rqt.q1{fill:var(--q1)}.rq.q2{stroke:var(--q2)}.rqf.q2,svg text.rqt.q2{fill:var(--q2)}svg .qf.qx{fill:var(--mut)}svg .ld.qx{stroke:var(--ink)}svg .ldf.qx,svg text.qx{fill:var(--ink)}svg .qf.q1{fill:var(--q1)}svg .qf.q2{fill:var(--q2)}svg .sel .qf,svg .drag:hover .qf{fill-opacity:.32}
+svg .qf{stroke:none;fill-opacity:.2}svg .qf.q0{fill:var(--q0)}#tipd{position:fixed;display:none;z-index:50;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:13px/1.45 'IBM Plex Mono',monospace;box-shadow:0 4px 14px rgba(0,0,0,.15);white-space:nowrap}svg .rq{stroke:var(--q0);stroke-width:1.8;stroke-dasharray:5 3;fill:none}svg .rqf{fill:var(--q0)}svg text.rqt{fill:var(--q0);stroke:var(--bg);stroke-width:3px;paint-order:stroke}.rq.q0{stroke:var(--q0)}.rqf.q0,svg text.rqt.q0{fill:var(--q0)}.rq.q1{stroke:var(--q1)}.rqf.q1,svg text.rqt.q1{fill:var(--q1)}.rq.q2{stroke:var(--q2)}.rqf.q2,svg text.rqt.q2{fill:var(--q2)}svg .qf.qx{fill:var(--mut)}svg .ld.qx{stroke:var(--ink)}svg .ldf.qx,svg text.qx{fill:var(--ink)}svg .qf.q1{fill:var(--q1)}svg .qf.q2{fill:var(--q2)}svg .sel .qf,svg .drag:hover .qf{fill-opacity:.32}
 svg .ld.lp{stroke-width:3}svg .sel .ld.lp{stroke-width:3.6}svg .halo{stroke:var(--bg);stroke-width:8;fill:none}svg .haloF{fill:var(--bg);stroke:var(--bg);stroke-width:4}
 svg .beam{stroke:var(--fout);stroke-width:6;stroke-linecap:round}#sv .beam{stroke-width:5.5px;vector-effect:non-scaling-stroke}svg .qzero{stroke:var(--ink);stroke-width:2;stroke-linecap:round;vector-effect:non-scaling-stroke}
 svg .sup{fill:var(--fin);stroke:var(--fins);stroke-width:1.6;stroke-linejoin:round}
@@ -85,8 +85,8 @@ svg line.sup{fill:none}svg .hinge{fill:var(--bg)}
 svg .hat{stroke:var(--fins);stroke-width:1}
 svg .hdl{fill:var(--bg);stroke:var(--p);stroke-width:1.6;cursor:ew-resize}svg .hdl.rot{cursor:grab;fill:var(--bg);stroke:var(--p);opacity:.85}svg .drag:not(.sel):not(:hover) .hdl.rot{opacity:0}
 svg#sv.drop{outline:2px dashed var(--p);outline-offset:-4px;border-radius:8px}
-svg .ld{stroke:var(--ink);stroke-width:1.8;fill:none}
-svg .ldf{fill:var(--ink);stroke:none}
+svg .ld{stroke:var(--q0);stroke-width:1.8;fill:none}
+svg .ldf{fill:var(--q0);stroke:none}
 svg .ld.q0{stroke:var(--q0)}svg .ldf.q0,svg text.q0{fill:var(--q0)}svg .ld.q1{stroke:var(--q1)}svg .ldf.q1,svg text.q1{fill:var(--q1)}svg .ld.q2{stroke:var(--q2)}svg .ldf.q2,svg text.q2{fill:var(--q2)}
 .qn.q0{color:var(--q0)}.qn.q1{color:var(--q1)}.qn.q2{color:var(--q2)}
 svg .re{stroke:var(--re);stroke-width:2.2;fill:none}
@@ -503,7 +503,7 @@ I18N.es={
 "h.cara_derecha_n_hacia": "<b>Cara derecha:</b> N hacia la derecha, V hacia arriba y Mf antihorario. Coinciden con el criterio general de signos (x →, y ↑, giro antihorario +).",
 "h.cara_izquierda_n_hacia": "<b>Cara izquierda:</b> N hacia la izquierda, V hacia abajo y Mf horario. Son los mismos esfuerzos, con el sentido contrario.",
 "h.asi_la_rebanada_esta": "Así la rebanada está en equilibrio: el axil de una cara se anula con el de la otra, el cortante con el cortante y el flector con el flector (ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, ΣM = 0).",
-"h.al_recorrer_un_tramo": "<b>Al recorrer un tramo.</b> De izquierda a derecha (x) nos quedamos con la parte izquierda: en la sección se dibujan N, V y Mf como en la cara derecha de la rebanada (→, ↑, antihorario). De derecha a izquierda (x′) nos quedamos con la parte derecha: en la sección se dibujan como en la cara izquierda (←, ↓, horario). N y V cambian de sentido en el dibujo, pero siguen siendo positivos: son los mismos esfuerzos vistos desde la otra cara.",
+"h.al_recorrer_un_tramo": "<b>Al recorrer un tramo.</b> De izquierda a derecha (x) nos quedamos con el lado izquierdo: en la sección se dibujan N, V y Mf como en la cara derecha de la rebanada (→, ↑, antihorario). De derecha a izquierda (x′) nos quedamos con el lado derecho: en la sección se dibujan como en la cara izquierda (←, ↓, horario). N y V cambian de sentido en el dibujo, pero siguen siendo positivos: son los mismos esfuerzos vistos desde la otra cara.",
 "h.en_barras_inclinadas_quebrad": "En barras inclinadas, quebradas y pórticos se aplica lo mismo con los ejes locales de cada barra: «derecha» es el sentido de s, y «arriba», el de la perpendicular a s girada 90° en sentido antihorario (en una barra vertical con s hacia arriba, hacia la izquierda).",
 "h.grados_de_libertad_e": "Grados de libertad e isostatismo.",
 "h.una_estructura_en_el": "Una estructura en el plano tiene 3 grados de libertad: dos desplazamientos y un giro. Si sus vínculos, bien colocados, aportan tantas incógnitas como ecuaciones hay disponibles (las 3 de equilibrio más una por cada articulación interna), la estructura es <b>isostática</b>. Si tiene menos vínculos, o están mal colocados o mal condicionados, es un <b>mecanismo</b>. Si tiene más, es <b>hiperestática</b>. Hay que considerar siempre la combinación de vínculos externos e internos, como en las vigas Gerber. En una estructura hiperestática las ecuaciones de la estática ya no son suficientes para resolver el problema: en cursos más avanzados conocerás métodos complementarios que permiten obtener sus esfuerzos.",
@@ -654,7 +654,7 @@ I18N.es={
 "j.con": "Con",
 "j.ya_conocido": "ya conocido:",
 "j.f_x_0_suma": "ΣF<sub>x</sub> = 0 (suma de fuerzas horizontales igual a cero).",
-"j.inclinada_descompone": " Cada carga inclinada se descompone: la componente paralela a la viga pasa por {a} y no da momento; la perpendicular se multiplica por su distancia a {a}.",
+"j.inclinada_descompone": " Cada carga inclinada se descompone: la componente paralela a la viga pasa por {a} y no genera momento; la perpendicular se multiplica por su distancia a {a}.",
 "j.las_cargas_inclinadas_hv": "<p>Las cargas inclinadas se descomponen en horizontal y vertical con el ángulo agudo que forman con la horizontal: F<sub>x</sub> = F·cos α, F<sub>y</sub> = F·sen α. El signo de cada componente lo da el sentido de la carga.</p>",
 "j.las_cargas_inclinadas_se": "<p>Las cargas inclinadas se proyectan sobre la viga y su perpendicular con el ángulo agudo que forman con la viga: F<sub>x</sub> = F·cos α (paralela a la viga), F<sub>y</sub> = F·sen α (perpendicular). El signo de cada componente lo da el sentido de la carga.</p>",
 "j.resolviendo_el_sistema_de": "Resolviendo el sistema de las tres ecuaciones.",
@@ -694,7 +694,7 @@ I18N.es={
 "j.hay_menos_fuerzas_a": "Hay menos fuerzas a la derecha, así que se toma el tramo de la derecha: menos operaciones. {a}' se mide desde {b} hacia la izquierda.",
 "j.se_corta_en_una": "Se corta en una sección a distancia {a} del origen y se toma el tramo de la izquierda.",
 "j.viga_inclinada_las_fuerzas": "<b>Viga inclinada (θ = {a}°):</b> las fuerzas se proyectan sobre la barra (∥) y sobre su perpendicular (⊥); s se mide a lo largo de la barra. Las componentes paralelas a la barra generan esfuerzo axil (N), y las perpendiculares, cortante (V) y flector (M<sub>f</sub>). En ΣM, cada fuerza vertical u horizontal se multiplica directamente por su brazo: la distancia horizontal (s·cos θ) o la vertical (s·sen θ) hasta la sección.",
-"j.equilibrio_del_tramo_las": "<b>Equilibrio del tramo:</b> las fuerzas exteriores (puntuales en negro; cada repartida y su resultante en su color) se equilibran con los esfuerzos de la sección, dibujados en su sentido positivo: <span class=\"cN\">N</span>, <span class=\"cV\">V</span> y <span class=\"cM\">Mf</span>. ΣF<sub>{a}</sub> = 0 da <span class=\"cN\">N</span>, ΣF<sub>{b}</sub> = 0 da <span class=\"cV\">V</span> y ΣM = 0 en el punto de la sección da <span class=\"cM\">Mf</span>. Los esfuerzos a un lado de la sección se equilibran con los esfuerzos al otro lado, para que se mantenga el equilibrio estático, objetivo final del análisis estructural.",
+"j.equilibrio_del_tramo_las": "<b>Equilibrio del tramo:</b> las fuerzas exteriores (cargas en verde azulado y reacciones en violeta) se equilibran con los esfuerzos de la sección, dibujados en su sentido positivo: <span class=\"cN\">N</span>, <span class=\"cV\">V</span> y <span class=\"cM\">Mf</span>. ΣF<sub>{a}</sub> = 0 da <span class=\"cN\">N</span>, ΣF<sub>{b}</sub> = 0 da <span class=\"cV\">V</span> y ΣM = 0 en el punto de la sección da <span class=\"cM\">Mf</span>. Los esfuerzos a un lado de la sección se equilibran con los esfuerzos al otro lado, para que se mantenga el equilibrio estático, objetivo final del análisis estructural.",
 "j.con_las_fuerzas_de": "Con las fuerzas de la derecha: N = ΣF<sub>{a}</sub>, V = ΣF<sub>{b}</sub>, Mf = momento antihorario respecto a la sección, y dMf/d{c} = V.",
 "j.tramo_sin_esfuerzos": "Tramo sin esfuerzos.",
 "j.en_este_tramo_no": "En este tramo no actúa ninguna carga y, del lado que se ha tomado ({a} de la sección), tampoco hay fuerzas ni momentos: no hay nada que equilibrar.",
@@ -801,7 +801,7 @@ I18N.es={
 "q.faltan_apoyos_por_ejemplo": "Faltan apoyos: por ejemplo, cambia un apoyo móvil por uno fijo (con dos apoyos fijos y una articulación se forma un arco triarticulado).",
 "q.revisa_donde_estan_los": "Revisa dónde están los apoyos.",
 "q.estructura_hiperestatica_de_": "<b>Estructura hiperestática</b> de grado {a}: hay {b} incógnitas y solo {c} ecuaciones. Esta aplicación resuelve estructuras isostáticas: quita un apoyo o cambia su tipo.",
-"q.mecanismo_con_estos_apoyos2": "<b>Mecanismo.</b> Con estos apoyos y articulaciones la estructura (o una parte) puede moverse o girar. {a} Añade un apoyo, cambia su tipo o quita alguna articulación.",
+"q.mecanismo_con_estos_apoyos2": "<b>Mecanismo.</b> Con estos apoyos y articulaciones la estructura (o una subestructura) puede moverse o girar. {a} Añade un apoyo, cambia su tipo o quita alguna articulación.",
 "q.estructura_hiperestatica_de_2": "<b>Estructura hiperestática</b> de grado {a}. {b} Esta aplicación resuelve estructuras isostáticas: pon articulaciones en el contorno o quita un apoyo.",
 "q.barra_que_no_trabaja": "Barra que no trabaja: N = 0",
 "q.barra_arrastrala_para_moverl": "Barra {a}: arrástrala para moverla entera (se mueven sus dos nudos). Clic para seleccionarla (con Supr se quita)",
@@ -813,7 +813,7 @@ I18N.es={
 "q.doble_clic_nudo_rigido": ". Doble clic: nudo rígido ↔ articulado",
 "q.pulsa_para_bloquear_este": "Pulsa para bloquear este vínculo: la barra pasa a tener un nudo en él, que se queda quieto",
 "q.esquema_de_la_viga": "Esquema de la viga con sus fuerzas",
-"q.cada_fuerza_da_momento": "<b>{a}.</b> Las fuerzas verticales dan momento con su distancia horizontal al punto (Δx) y las horizontales, con la vertical (Δy). Una fuerza inclinada se proyecta en x e y, y cada componente va con su distancia; si es perpendicular a la barra que la une con el punto, basta la distancia medida sobre la barra. Las repartidas se sustituyen por su resultante en su centro de gravedad. Antihorario positivo.",
+"q.cada_fuerza_da_momento": "<b>{a}.</b> Las fuerzas verticales generan momento con su distancia horizontal al punto (Δx) y las horizontales, con la vertical (Δy). Una fuerza inclinada se proyecta en x e y, y cada componente va con su distancia; si es perpendicular a la barra que la une con el punto, basta la distancia medida sobre la barra. Las repartidas se sustituyen por su resultante en su centro de gravedad. Antihorario positivo.",
 "q.la_barra_es_una": "<b>La barra {a} es una biela.</b> Está articulada en sus dos extremos (en {b} y en el apoyo fijo de {c}) y no tiene cargas: solo puede transmitir una fuerza en su propia dirección. Por eso la reacción en {d} es una sola incógnita, {e}, en la dirección de la barra",
 "q.con_la_horizontal": " ({a}° con la horizontal)",
 "q.y_la_articulacion_de": ", y la articulación de {a} no da ecuación aparte para ella.",
@@ -835,20 +835,20 @@ I18N.es={
 "q.las_fuerzas_que_pasan": "Las fuerzas que pasan por el punto {a} no generan momento.",
 "q.resolviendo_el_sistema_de": "Resolviendo el sistema de las ecuaciones.",
 "q.rp_completa": "Estructura completa",
-"q.rp_parte": "Parte {a}",
+"q.rp_parte": "Subestructura {a}",
 "q.rp_punto": ".",
 "q.rp_contorno": ". Con las articulaciones que tiene es isostática.",
-"q.rp_intro": "<b>Se separa la estructura por sus uniones</b> en {a} partes: {b}. Al aislar una parte aparecen las fuerzas de unión (en naranja, a trazos) que le transmite el resto; en la otra parte actúan las mismas con sentido contrario. Se sigue el camino con menos operaciones: siempre que se puede, ecuaciones con una sola incógnita.",
-"q.rp_art": "En la articulación {a} la otra parte transmite {b}.",
+"q.rp_intro": "<b>Se separa la estructura por sus uniones</b> en {a} subestructuras: {b}. Al aislar una subestructura aparecen las fuerzas de unión (en naranja, a trazos) que le transmite el resto; en la otra subestructura actúan las mismas con sentido contrario. Se sigue el camino con menos operaciones: siempre que se puede, ecuaciones con una sola incógnita.",
+"q.rp_art": "En la articulación {a} la otra subestructura transmite {b}.",
 "q.rp_desl": "En {a} solo pasa la fuerza perpendicular al deslizamiento, {b}.",
 "q.rp_desl_m": "En {a} solo pasan la fuerza perpendicular al deslizamiento y el momento: {b}.",
 "q.rp_biela": "La pieza {a} es una biela (articulada en sus extremos y sin cargas): solo transmite su axil {b}, positivo a tracción.",
-"q.rp_contraria": "El valor de {a} ya se conoce por la otra parte; aquí se dibuja con sentido contrario.",
-"q.rp_ext_aqui": "La carga o el apoyo de {a} se cuenta en esta parte.",
-"q.rp_ext_otra": "La carga o el apoyo de {a} se cuenta en la otra parte, no en esta.",
+"q.rp_contraria": "El valor de {a} ya se conoce por la otra subestructura; aquí se dibuja con sentido contrario.",
+"q.rp_ext_aqui": "La carga o el apoyo de {a} se cuenta en esta subestructura.",
+"q.rp_ext_otra": "La carga o el apoyo de {a} se cuenta en la otra subestructura, no en esta.",
 "q.rp_proy": "Se proyectan las fuerzas sobre una recta que forma {a}° con la horizontal, perpendicular a {b}, que así no aparece en la ecuación.",
 "q.rp_dos": "Dos ecuaciones con dos incógnitas: {a} y {b}.",
-"q.rp_dos_txt": "Ni la estructura completa ni sus partes dan ahora una ecuación con una sola incógnita. Se eligen dos ecuaciones con las mismas dos incógnitas y se resuelven por sustitución.",
+"q.rp_dos_txt": "Ni la estructura completa ni sus subestructuras dan ahora una ecuación con una sola incógnita. Se eligen dos ecuaciones con las mismas dos incógnitas y se resuelven por sustitución.",
 "q.rp_despeja": "Se opera y se despeja {a}:",
 "q.rp_sustituye": "Se sustituye {a} por su expresión:",
 "q.rp_vuelve": "Con ese valor se calcula {a}:",
@@ -986,9 +986,9 @@ I18N.es={
 "q.barra_s_m_desde": "<b>Barra {a}{b}</b> · s = {c} m desde {d}{e}",
 "q.antes_despues_s_creciente": "antes | después (s creciente)",
 "q.no_se_han_podido2": "<div class=\"step\"><p>No se han podido calcular los esfuerzos de las barras.</p></div>",
-"q.leyes_de_esfuerzos_en": "<b>Leyes de esfuerzos en cada barra.</b> Cada barra tiene sus ejes locales: <b>s</b> a lo largo de la barra, medida desde su origen (el extremo de la izquierda; si la barra es vertical, el de abajo; en pórticos, el extremo desde el que el interior queda a la derecha de s, para que los valores positivos vayan por dentro), y la perpendicular. En cada sección, <span class=\"cN\">N</span> es la fuerza en la dirección de la barra (positiva si tracciona), <span class=\"cV\">V</span> la perpendicular y <span class=\"cM\">Mf</span> el momento; con el mismo criterio de signos que en la viga recta, mirando la barra con s hacia la derecha. Las fuerzas se proyectan sobre la barra (∥) y sobre su perpendicular (⊥), y cada componente vertical u horizontal da momento con su brazo: la distancia horizontal o vertical hasta la sección.",
-"q.contorno_cerrado_no_se": " <b>Contorno cerrado:</b> no se puede separar la estructura en dos partes con un solo corte, así que cada barra se estudia sola, con los esfuerzos de sus extremos obtenidos al resolver el sistema de nudos y barras.",
-"q.en_cada_tramo_se": " En cada tramo se corta la estructura por una sección y se toma la parte con menos fuerzas.",
+"q.leyes_de_esfuerzos_en": "<b>Leyes de esfuerzos en cada barra.</b> Cada barra tiene sus ejes locales: <b>s</b> a lo largo de la barra, medida desde su origen (el extremo de la izquierda; si la barra es vertical, el de abajo; en pórticos, el extremo desde el que el interior queda a la derecha de s, para que los valores positivos vayan por dentro), y la perpendicular. En cada sección, <span class=\"cN\">N</span> es la fuerza en la dirección de la barra (positiva si tracciona), <span class=\"cV\">V</span> la perpendicular y <span class=\"cM\">Mf</span> el momento; con el mismo criterio de signos que en la viga recta, mirando la barra con s hacia la derecha. Las fuerzas se proyectan sobre la barra (∥) y sobre su perpendicular (⊥), y cada componente vertical u horizontal genera momento con su brazo: la distancia horizontal o vertical hasta la sección.",
+"q.contorno_cerrado_no_se": " <b>Contorno cerrado:</b> no se puede separar la estructura en dos lados con un solo corte, así que cada barra se estudia sola, con los esfuerzos de sus extremos obtenidos al resolver el sistema de nudos y barras.",
+"q.en_cada_tramo_se": " En cada tramo se corta la estructura por una sección y se toma el lado con menos fuerzas.",
 "q.barra3": "Barra {a}{b} ·",
 "q.inclinada_con_la_horizontal": "inclinada {a} con la horizontal",
 "q.longitud_m2": "· longitud {a} m",
@@ -1010,32 +1010,32 @@ I18N.es={
 "q.carga_repartida_v_lineal": "Carga repartida: V lineal y Mf parabólica",
 "q.v_constante_y_mf": "V constante y Mf lineal",
 "q.mf_constante": "Mf constante",
-"q.se_corta_en_una": "Se corta en una sección del tramo y se toma la parte de la estructura del lado de {a} (origen de s): tiene menos fuerzas.",
-"q.se_corta_en_una2": "Se corta en una sección del tramo y se toma la parte de la estructura del lado de {a}: tiene menos fuerzas. Con las fuerzas de ese lado, los esfuerzos de la sección van en sentido contrario: N = ΣF<sub>∥</sub>, V = ΣF<sub>⊥</sub> y Mf = ΣM.",
+"q.se_corta_en_una": "Se corta en una sección del tramo y se toma el lado de {a} (origen de s): tiene menos fuerzas.",
+"q.se_corta_en_una2": "Se corta en una sección del tramo y se toma el lado de {a}: tiene menos fuerzas. Con las fuerzas de ese lado, los esfuerzos de la sección van en sentido contrario: N = ΣF<sub>∥</sub>, V = ΣF<sub>⊥</sub> y Mf = ΣM.",
 "q.barra_tramo_s_m": "Barra {a}{b} · tramo {c}{d} <span class=\"tri\">{e} ≤ s ≤ {f} m</span>",
-"q.con_la_parte_del": "<span class=\"trd\"> · con la parte del lado de ",
+"q.con_la_parte_del": "<span class=\"trd\"> · con el lado de ",
 "q.f_0_da_n": "{a} ΣF<sub>∥</sub> = 0 da <span class=\"cN\">N</span>, ΣF<sub>⊥</sub> = 0 da <span class=\"cV\">V</span> y ΣM = 0 en el punto de la sección da <span class=\"cM\">Mf</span> (momentos antihorarios positivos).{b}",
-"q.en_la_parte_que": "En la parte que se ha tomado no hay ninguna fuerza ni momento: no hay nada que equilibrar.",
+"q.en_la_parte_que": "En el lado que se ha tomado no hay ninguna fuerza ni momento: no hay nada que equilibrar.",
 "q.leyes_de_esfuerzos": "Leyes de esfuerzos. <span class=\"trk\">{a}.</span>",
 "q.despejando": "<p class=\"hint treqh\">Despejando:</p>",
 "q.en_cada_barra_se": "En cada barra se mide <span id=\"xvt\">s</span> desde su origen (el extremo de la izquierda o, si es vertical, el de abajo; en pórticos, el que deja el interior a la derecha de s).",
 "q.origen": "origen",
-"q.parte_de_la_estructura": "Parte de la estructura tomada en el corte, con sus fuerzas y los esfuerzos de la sección",
+"q.parte_de_la_estructura": "Lado de la estructura tomado en el corte, con sus fuerzas y los esfuerzos de la sección",
 "tr.en_una_estructura_articulada": "En una estructura articulada los vínculos exteriores son apoyos fijos, apoyos móviles o bielas: un empotramiento impediría el giro de las barras.",
 "tr.la_barra_tiene_longitud": "La barra {a} tiene longitud nula.",
 "tr.mecanismo_hay_barras_y": "<b>Mecanismo.</b> Hay {a} barras y {b} reacciones: {c} incógnitas para {d} ecuaciones (2 por cada uno de los {e} nudos). Faltan {f} barras o vínculos (b + r = 2n).",
 "tr.hiperestatica_hay_barras_y": "<b>Hiperestática.</b> Hay {a} barras y {b} reacciones: {c} incógnitas para {d} ecuaciones (2 por nudo). Sobran {e}: en clase solo resolvemos estructuras articuladas isostáticas (b + r = 2n).",
-"tr.mecanismo_forma_critica_se": "<b>Mecanismo (forma crítica).</b> Se cumple b + r = 2n ({a} + {b} = {c}), pero la disposición de barras y vínculos no es estable: alguna parte puede moverse. Revisa la triangulación y que las reacciones no sean concurrentes ni paralelas.",
+"tr.mecanismo_forma_critica_se": "<b>Mecanismo (forma crítica).</b> Se cumple b + r = 2n ({a} + {b} = {c}), pero la disposición de barras y vínculos no es estable: alguna subestructura puede moverse. Revisa la triangulación y que las reacciones no sean concurrentes ni paralelas.",
 "tr.el_punto_de_corte": "el punto de corte de las rectas de {a} y {b}",
 "tr.el_corte_debe_atravesar": "El corte debe atravesar entre 1 y 3 barras.",
-"tr.el_corte_no_separa": "El corte no separa la estructura en dos partes: hay que cortar más barras.",
+"tr.el_corte_no_separa": "El corte no separa la estructura en dos lados: hay que cortar más barras.",
 "tr.el_corte_deja_la": "El corte deja la estructura en más de dos trozos.",
 "tr.alguna_barra_del_corte": "Alguna barra del corte tiene sus dos extremos en el mismo lado.",
 "tr.las_tres_barras_cortadas": "Las tres barras cortadas son paralelas: el método de las secciones no permite obtener sus esfuerzos.",
 "tr.las_tres_barras_cortadas2": "Las tres barras cortadas son concurrentes en un punto: el método de las secciones no permite obtener sus esfuerzos.",
 "tr.las_dos_barras_cortadas": "Las dos barras cortadas son paralelas.",
 "tr.para_este_corte_hacen": "Para este corte hacen falta las reacciones, y no se han podido obtener con las ecuaciones de equilibrio global.",
-"tr.hay_reacciones_las_tres": "Hay {a} reacciones: las tres ecuaciones del equilibrio global no bastan, y hay que separar la estructura en partes.",
+"tr.hay_reacciones_las_tres": "Hay {a} reacciones: las tres ecuaciones del equilibrio global no bastan, y hay que separar la estructura en subestructuras.",
 "tr.con_el_metodo_de": "Con el método de los nudos se llega a un punto en que ningún nudo tiene como máximo dos incógnitas: hace falta el método de las secciones para seguir.",
 "tr.atencion_la_resolucion_paso": "Atención: la resolución paso a paso no coincide con la del sistema completo (diferencia ",
 "tu.algun_vinculo_no_esta": "algún vínculo no está en un nudo",
@@ -1071,15 +1071,15 @@ I18N.es={
 "tu.trabajo": "Trabajo",
 "tu.esquema_de_la_estructura": "Esquema de la estructura: pulsa tres barras para el corte",
 "tu.metodo_de_las_secciones": "Método de las secciones",
-"tu.se_corta_la_estructura": "Se corta la estructura por <b>tres barras</b> que no sean concurrentes ni paralelas, de modo que quede separada en dos partes. Las barras cortadas se sustituyen por sus esfuerzos axiles (a tracción, saliendo de la parte) y se plantea el equilibrio de la parte más sencilla.",
+"tu.se_corta_la_estructura": "Se corta la estructura por <b>tres barras</b> que no sean concurrentes ni paralelas, de modo que quede separada en dos lados. Las barras cortadas se sustituyen por sus esfuerzos axiles (a tracción, saliendo del lado que se estudia) y se plantea el equilibrio del lado más sencillo.",
 "tu.pulsa_en_el_esquema": "<b>Pulsa en el esquema las tres barras del corte</b> (pulsa otra vez una barra para quitarla).",
 "tu.faltan": " Faltan {a}.",
 "tu.corte_por": "Corte por",
-"tu.parte_de_los_nudos": ": parte de los nudos {a}.",
-"tu.se_toma_la_parte": "Se toma la parte con menos fuerzas; incluye vínculos, así que hacen falta sus reacciones (apartado 2).",
-"tu.se_toma_la_parte2": "Se toma la parte que no tiene vínculos: <b>no hace falta calcular las reacciones</b>.",
+"tu.parte_de_los_nudos": ": lado de los nudos {a}.",
+"tu.se_toma_la_parte": "Se toma el lado con menos fuerzas; incluye vínculos, así que hacen falta sus reacciones (apartado 2).",
+"tu.se_toma_la_parte2": "Se toma el lado que no tiene vínculos: <b>no hace falta calcular las reacciones</b>.",
 "tu.llevas": " Llevas {a}: {b}.",
-"tu.se_toma_la_parte3": "Se toma la parte con menos fuerzas. Las fuerzas de unión que actúan sobre ella ya se conocen.",
+"tu.se_toma_la_parte3": "Se toma el lado con menos fuerzas. Las fuerzas de unión que actúan sobre él ya se conocen.",
 "tu.momentos_respecto_a": "Momentos respecto a {a}{b}",
 "tu.donde_se_cortan_las": ", donde se cortan las rectas de {a}",
 "tu.solo_queda_brazo_m": ": solo queda {a} (brazo {b} m). Antihorario positivo.",
@@ -1088,31 +1088,31 @@ I18N.es={
 "tu.coincide_con_el_metodo": "Coincide con el método de los nudos ✓",
 "tu.no_coincide_con_el": "No coincide con el método de los nudos ({a} kN) ✗",
 "tu.url_trs": "url(#trs_{a})",
-"tu.parte_de_la_estructura": "Parte de la estructura separada por el corte",
+"tu.parte_de_la_estructura": "Lado de la estructura separado por el corte",
 "tu.data_trcut": "[data-trcut=\"{a}\"]",
-"tm.paso_1_fuerza_de": "Paso 1. Fuerza de unión en {a}, con la parte rígida",
+"tm.paso_1_fuerza_de": "Paso 1. Fuerza de unión en {a}, con la subestructura rígida",
 "tm.la_cercha_barras": "La cercha (barras",
-"tm.y_la_parte_rigida": ") y la parte rígida solo se tocan en <b>{a}</b>. Se separan y se aísla la <b>parte rígida</b>: en {b} actúa la fuerza que le transmite la cercha, de componentes X′<sub>{c}</sub> e Y′<sub>{d}</sub> (valores que aún no conocemos). Con las cargas y las reacciones que ya se han calculado, el equilibrio da:",
+"tm.y_la_parte_rigida": ") y la subestructura rígida solo se tocan en <b>{a}</b>. Se separan y se aísla la <b>subestructura rígida</b>: en {b} actúa la fuerza que le transmite la cercha, de componentes X′<sub>{c}</sub> e Y′<sub>{d}</sub> (valores que aún no conocemos). Con las cargas y las reacciones que ya se han calculado, el equilibrio da:",
 "tm.comprobacion_m_kn_m": "Comprobación ΣM<sub>{a}</sub> = <span class=\"rv\">{b} kN·m</span>",
 "tm.la_cercha_recibe_la": "La cercha recibe la fuerza <b>opuesta</b> (acción y reacción): X<sub>{a}</sub> = {b} kN e Y<sub>{c}</sub> = {d} kN. Con ella la cercha ya tiene todas sus fuerzas exteriores y se resuelve por nudos.",
-"tm.parte_rigida_con_la": "Parte rígida con la fuerza de unión",
-"tm.las_fuerzas_de_union": "Las fuerzas de unión en {a} ya se han obtenido en el paso anterior, con el equilibrio de la parte rígida. ",
-"tm.esta_parte_tiene_barras": "Esta parte tiene {a} barras rectas, articuladas en sus dos extremos y sin cargas a lo largo de ellas: solo trabajan a axil. Se une a la parte rígida en {b}.",
-"tm.se_separa_de_la": "<b>Se separa de la parte rígida</b>: en cada unión actúa una fuerza",
+"tm.parte_rigida_con_la": "Subestructura rígida con la fuerza de unión",
+"tm.las_fuerzas_de_union": "Las fuerzas de unión en {a} ya se han obtenido en el paso anterior, con el equilibrio de la subestructura rígida. ",
+"tm.esta_parte_tiene_barras": "Esta subestructura tiene {a} barras rectas, articuladas en sus dos extremos y sin cargas a lo largo de ellas: solo trabajan a axil. Se une a la subestructura rígida en {b}.",
+"tm.se_separa_de_la": "<b>Se separa de la subestructura rígida</b>: en cada unión actúa una fuerza",
 "tm.dos_componentes": "(dos componentes)",
-"tm.que_la_parte_rigida": "que la parte rígida ejerce sobre la articulada,",
+"tm.que_la_parte_rigida": "que la subestructura rígida ejerce sobre la articulada,",
 "tm.ahora_la_cercha_tiene": "Ahora la cercha tiene todas sus fuerzas exteriores conocidas: cargas, reacciones de sus apoyos y la fuerza de unión. Se resuelve por el método de los nudos; el último nudo, como las ecuaciones sobran, sirve de <b>comprobación</b>.",
-"tm.incognitas_esfuerzos_de_barr": "Incógnitas: {a} esfuerzos de barras y {b} componentes de unión = {c}; ecuaciones: 2 por cada uno de los {d} nudos = {e}. Como b + 2k = 2n, la parte articulada se resuelve sola, por el método de los nudos, con las cargas y las reacciones que actúan sobre ella.",
-"tm.verde_discontinuo_fuerzas_de": "Naranja discontinuo: fuerzas de unión que ejerce la parte rígida. Rosa: reacciones. Negro: cargas.",
-"tm.parte_articulada_separada_de": "Parte articulada separada de la rígida",
-"tm.metodo_de_los_nudos": "Método de los nudos en la parte articulada",
-"tm.esfuerzos_axiles_de_la": "Esfuerzos axiles de la parte articulada",
-"tm.parte_rigida_con_las": "Parte rígida con las acciones de la parte articulada",
-"tm.las_fuerzas_de_union2": "Las fuerzas de unión pasan a la parte rígida <b>con el sentido contrario</b> (acción y reacción):",
-"tm.con_ellas_y_con": ". Con ellas y con sus cargas y reacciones, la parte rígida debe quedar en equilibrio. Comprobación:",
-"tm.las_tres_sumas_son": "Las tres sumas son nulas: <b>la parte rígida está en equilibrio</b> ✓. Los diagramas N, V y Mf de toda la estructura se dibujan igual que en el resto de estructuras.",
+"tm.incognitas_esfuerzos_de_barr": "Incógnitas: {a} esfuerzos de barras y {b} componentes de unión = {c}; ecuaciones: 2 por cada uno de los {d} nudos = {e}. Como b + 2k = 2n, la subestructura articulada se resuelve sola, por el método de los nudos, con las cargas y las reacciones que actúan sobre ella.",
+"tm.verde_discontinuo_fuerzas_de": "Naranja discontinuo: fuerzas de unión que ejerce la subestructura rígida. Violeta: reacciones ya calculadas. Verde azulado: cargas.",
+"tm.parte_articulada_separada_de": "Subestructura articulada separada de la rígida",
+"tm.metodo_de_los_nudos": "Método de los nudos en la subestructura articulada",
+"tm.esfuerzos_axiles_de_la": "Esfuerzos axiles de la subestructura articulada",
+"tm.parte_rigida_con_las": "Subestructura rígida con las acciones de la subestructura articulada",
+"tm.las_fuerzas_de_union2": "Las fuerzas de unión pasan a la subestructura rígida <b>con el sentido contrario</b> (acción y reacción):",
+"tm.con_ellas_y_con": ". Con ellas y con sus cargas y reacciones, la subestructura rígida debe quedar en equilibrio. Comprobación:",
+"tm.las_tres_sumas_son": "Las tres sumas son nulas: <b>la subestructura rígida está en equilibrio</b> ✓. Los diagramas N, V y Mf de toda la estructura se dibujan igual que en el resto de estructuras.",
 "tm.las_sumas_no_son": "Las sumas no son nulas ✗: revisa la estructura.",
-"tm.parte_rigida_con_las2": "Parte rígida con las acciones de la articulada",
+"tm.parte_rigida_con_las2": "Subestructura rígida con las acciones de la articulada",
 "j.y_apoyos_deslizantes": " y apoyos deslizantes",
 "j.sin_calcular": " sin calcular",
 "j.como_una_parabola": "como una parábola",
@@ -1175,7 +1175,7 @@ I18N.es={
 "q.el_desp_y": "el desplazamiento en y′",
 "q.el_giro": "el giro",
 "q.articulada_min": "articulada",
-"q.carga_trapecial_nota": "Carga {a} ({b}): en el extremo de la parte tomada que queda más lejos de la sección vale {c} kN/m{d} y {e} {f} kN/m por cada metro hacia la sección. Su resultante parcial es un rectángulo {c}·u {g} un triángulo {f}·u²/2 (con u = {h}), con brazos u/2 y u/3 respecto a la sección.",
+"q.carga_trapecial_nota": "Carga {a} ({b}): en el extremo del lado tomado que queda más lejos de la sección vale {c} kN/m{d} y {e} {f} kN/m por cada metro hacia la sección. Su resultante parcial es un rectángulo {c}·u {g} un triángulo {f}·u²/2 (con u = {h}), con brazos u/2 y u/3 respecto a la sección.",
 "j.trapecial_min": "trapecial",
 "j.triangular_min": "triangular",
 "q.aumenta": "aumenta",
@@ -1199,7 +1199,7 @@ I18N.es={
 "tu.barra_a": "Barra {a}",
 "tu.un_momento": "un momento",
 "tu.el_punto": "el punto ",
-"tm.parte_articulada_n": "Parte articulada {a}: barras {b}",
+"tm.parte_articulada_n": "Subestructura articulada {a}: barras {b}",
 "q.en_la_barra": "en la barra {a}",
 "q.en_barra": "en {a}",
 "tu.con": "Con ",
@@ -1424,7 +1424,7 @@ I18N.gl={
 "h.cara_derecha_n_hacia": "<b>Cara dereita:</b> N cara á dereita, V cara arriba e Mf antihorario. Coinciden co criterio xeral de signos (x →, y ↑, xiro antihorario +).",
 "h.cara_izquierda_n_hacia": "<b>Cara esquerda:</b> N cara á esquerda, V cara abaixo e Mf horario. Son os mesmos esforzos, co sentido contrario.",
 "h.asi_la_rebanada_esta": "Así a rebanada está en equilibrio: o axial dunha cara anúlase co da outra, o cortante co cortante e o flector co flector (ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, ΣM = 0).",
-"h.al_recorrer_un_tramo": "<b>Ao percorrer un tramo.</b> De esquerda a dereita (x) quedamos coa parte esquerda: na sección debúxanse N, V e Mf como na cara dereita da rebanada (→, ↑, antihorario). De dereita a esquerda (x′) quedamos coa parte dereita: na sección debúxanse como na cara esquerda (←, ↓, horario). N e V cambian de sentido no debuxo, pero seguen sendo positivos: son os mesmos esforzos vistos desde a outra cara.",
+"h.al_recorrer_un_tramo": "<b>Ao percorrer un tramo.</b> De esquerda a dereita (x) quedamos co lado esquerdo: na sección debúxanse N, V e Mf como na cara dereita da rebanada (→, ↑, antihorario). De dereita a esquerda (x′) quedamos co lado dereito: na sección debúxanse como na cara esquerda (←, ↓, horario). N e V cambian de sentido no debuxo, pero seguen sendo positivos: son os mesmos esforzos vistos desde a outra cara.",
 "h.en_barras_inclinadas_quebrad": "En barras inclinadas, quebradas e pórticos aplícase o mesmo cos eixes locais de cada barra: «dereita» é o sentido de s, e «arriba», o da perpendicular a s xirada 90° en sentido antihorario (nunha barra vertical con s cara arriba, cara á esquerda).",
 "h.grados_de_libertad_e": "Graos de liberdade e isostatismo.",
 "h.una_estructura_en_el": "Unha estrutura no plano ten 3 graos de liberdade: dous desprazamentos e un xiro. Se os seus vínculos, ben colocados, achegan tantas incógnitas como ecuacións hai dispoñibles (as 3 de equilibrio máis unha por cada articulación interna), a estrutura é <b>isostática</b>. Se ten menos vínculos, ou están mal colocados ou mal condicionados, é un <b>mecanismo</b>. Se ten máis, é <b>hiperestática</b>. Hai que considerar sempre a combinación de vínculos externos e internos, como nas vigas Gerber. Nunha estrutura hiperestática as ecuacións da estática xa non abondan para resolver o problema: en cursos máis avanzados coñecerás métodos complementarios que permiten obter os seus esforzos.",
@@ -1566,7 +1566,7 @@ I18N.gl={
 "j.con": "Con",
 "j.ya_conocido": "xa coñecido:",
 "j.f_x_0_suma": "ΣF<sub>x</sub> = 0 (suma de forzas horizontais igual a cero).",
-"j.inclinada_descompone": " Cada carga inclinada descomponse: a compoñente paralela á viga pasa por {a} e non dá momento; a perpendicular multiplícase pola súa distancia a {a}.",
+"j.inclinada_descompone": " Cada carga inclinada descomponse: a compoñente paralela á viga pasa por {a} e non xera momento; a perpendicular multiplícase pola súa distancia a {a}.",
 "j.las_cargas_inclinadas_hv": "<p>As cargas inclinadas descompóñense en horizontal e vertical co ángulo agudo que forman coa horizontal: F<sub>x</sub> = F·cos α, F<sub>y</sub> = F·sen α. O signo de cada compoñente dáo o sentido da carga.</p>",
 "j.las_cargas_inclinadas_se": "<p>As cargas inclinadas proxéctanse sobre a viga e a súa perpendicular co ángulo agudo que forman coa viga: F<sub>x</sub> = F·cos α (paralela á viga), F<sub>y</sub> = F·sen α (perpendicular). O signo de cada compoñente dállo o sentido da carga.</p>",
 "j.resolviendo_el_sistema_de": "Resolvendo o sistema das tres ecuacións.",
@@ -1606,7 +1606,7 @@ I18N.gl={
 "j.hay_menos_fuerzas_a": "Hai menos forzas á dereita, así que se toma o tramo da dereita: menos operacións. {a}' mídese desde {b} cara á esquerda.",
 "j.se_corta_en_una": "Córtase nunha sección a distancia {a} da orixe e tómase o tramo da esquerda.",
 "j.viga_inclinada_las_fuerzas": "<b>Viga inclinada (θ = {a}°):</b> as forzas proxéctanse sobre a barra (∥) e sobre a súa perpendicular (⊥); s mídese ao longo da barra. As compoñentes paralelas á barra xeran esforzo axial (N), e as perpendiculares, cortante (V) e flector (M<sub>f</sub>). En ΣM, cada forza vertical ou horizontal multiplícase directamente polo seu brazo: a distancia horizontal (s·cos θ) ou a vertical (s·sen θ) ata a sección.",
-"j.equilibrio_del_tramo_las": "<b>Equilibrio do tramo:</b> as forzas exteriores (puntuais en negro; cada repartida e a súa resultante na súa cor) equilíbranse cos esforzos da sección, debuxados no seu sentido positivo: <span class=\"cN\">N</span>, <span class=\"cV\">V</span> e <span class=\"cM\">Mf</span>. ΣF<sub>{a}</sub> = 0 dá <span class=\"cN\">N</span>, ΣF<sub>{b}</sub> = 0 dá <span class=\"cV\">V</span> e ΣM = 0 no punto da sección dá <span class=\"cM\">Mf</span>. Os esforzos a un lado da sección equilíbranse cos esforzos ao outro lado, para que se manteña o equilibrio estático, obxectivo final da análise estrutural.",
+"j.equilibrio_del_tramo_las": "<b>Equilibrio do tramo:</b> as forzas exteriores (cargas en verde azulado e reaccións en violeta) equilíbranse cos esforzos da sección, debuxados no seu sentido positivo: <span class=\"cN\">N</span>, <span class=\"cV\">V</span> e <span class=\"cM\">Mf</span>. ΣF<sub>{a}</sub> = 0 dá <span class=\"cN\">N</span>, ΣF<sub>{b}</sub> = 0 dá <span class=\"cV\">V</span> e ΣM = 0 no punto da sección dá <span class=\"cM\">Mf</span>. Os esforzos a un lado da sección equilíbranse cos esforzos ao outro lado, para que se manteña o equilibrio estático, obxectivo final da análise estrutural.",
 "j.con_las_fuerzas_de": "Coas forzas da dereita: N = ΣF<sub>{a}</sub>, V = ΣF<sub>{b}</sub>, Mf = momento antihorario respecto á sección, e dMf/d{c} = V.",
 "j.tramo_sin_esfuerzos": "Tramo sen esforzos.",
 "j.en_este_tramo_no": "Neste tramo non actúa ningunha carga e, do lado que se tomou ({a} da sección), tampouco hai forzas nin momentos: non hai nada que equilibrar.",
@@ -1713,7 +1713,7 @@ I18N.gl={
 "q.faltan_apoyos_por_ejemplo": "Faltan apoios: por exemplo, cambia un apoio móbil por un fixo (con dous apoios fixos e unha articulación fórmase un arco triarticulado).",
 "q.revisa_donde_estan_los": "Revisa onde están os apoios.",
 "q.estructura_hiperestatica_de_": "<b>Estrutura hiperestática</b> de grao {a}: hai {b} incógnitas e só {c} ecuacións. Esta aplicación resolve estruturas isostáticas: quita un apoio ou cambia o seu tipo.",
-"q.mecanismo_con_estos_apoyos2": "<b>Mecanismo.</b> Con estes apoios e articulacións a estrutura (ou unha parte) pode moverse ou xirar. {a} Engade un apoio, cambia o seu tipo ou quita algunha articulación.",
+"q.mecanismo_con_estos_apoyos2": "<b>Mecanismo.</b> Con estes apoios e articulacións a estrutura (ou unha subestrutura) pode moverse ou xirar. {a} Engade un apoio, cambia o seu tipo ou quita algunha articulación.",
 "q.estructura_hiperestatica_de_2": "<b>Estrutura hiperestática</b> de grao {a}. {b} Esta aplicación resolve estruturas isostáticas: pon articulacións no contorno ou quita un apoio.",
 "q.barra_que_no_trabaja": "Barra que non traballa: N = 0",
 "q.barra_arrastrala_para_moverl": "Barra {a}: arrástraa para movela enteira (móvense os seus dous nós). Preme para seleccionala (con Supr quítase)",
@@ -1725,7 +1725,7 @@ I18N.gl={
 "q.doble_clic_nudo_rigido": ". Dobre clic: nó ríxido ↔ articulado",
 "q.pulsa_para_bloquear_este": "Preme para bloquear este vínculo: a barra pasa a ter un nó nel, que se queda quieto",
 "q.esquema_de_la_viga": "Esquema da viga coas súas forzas",
-"q.cada_fuerza_da_momento": "<b>{a}.</b> As forzas verticais dan momento coa súa distancia horizontal ao punto (Δx) e as horizontais, coa vertical (Δy). Unha forza inclinada proxéctase en x e y, e cada compoñente vai coa súa distancia; se é perpendicular á barra que a une co punto, abonda a distancia medida sobre a barra. As repartidas substitúense pola súa resultante no seu centro de gravidade. Antihorario positivo.",
+"q.cada_fuerza_da_momento": "<b>{a}.</b> As forzas verticais xeran momento coa súa distancia horizontal ao punto (Δx) e as horizontais, coa vertical (Δy). Unha forza inclinada proxéctase en x e y, e cada compoñente vai coa súa distancia; se é perpendicular á barra que a une co punto, abonda a distancia medida sobre a barra. As repartidas substitúense pola súa resultante no seu centro de gravidade. Antihorario positivo.",
 "q.la_barra_es_una": "<b>A barra {a} é unha biela.</b> Está articulada nos seus dous extremos (en {b} e no apoio fixo de {c}) e non ten cargas: só pode transmitir unha forza na súa propia dirección. Por iso a reacción en {d} é unha soa incógnita, {e}, na dirección da barra",
 "q.con_la_horizontal": " ({a}° coa horizontal)",
 "q.y_la_articulacion_de": ", e a articulación de {a} non dá ecuación aparte para ela.",
@@ -1747,20 +1747,20 @@ I18N.gl={
 "q.las_fuerzas_que_pasan": "As forzas que pasan polo punto {a} non xeran momento.",
 "q.resolviendo_el_sistema_de": "Resolvendo o sistema das ecuacións.",
 "q.rp_completa": "Estrutura completa",
-"q.rp_parte": "Parte {a}",
+"q.rp_parte": "Subestrutura {a}",
 "q.rp_punto": ".",
 "q.rp_contorno": ". Coas articulacións que ten é isostática.",
-"q.rp_intro": "<b>Sepárase a estrutura polas súas unións</b> en {a} partes: {b}. Ao illar unha parte aparecen as forzas de unión (en laranxa, a trazos) que lle transmite o resto; na outra parte actúan as mesmas con sentido contrario. Séguese o camiño con menos operacións: sempre que se pode, ecuacións cunha soa incógnita.",
-"q.rp_art": "Na articulación {a} a outra parte transmite {b}.",
+"q.rp_intro": "<b>Sepárase a estrutura polas súas unións</b> en {a} subestruturas: {b}. Ao illar unha subestrutura aparecen as forzas de unión (en laranxa, a trazos) que lle transmite o resto; na outra subestrutura actúan as mesmas con sentido contrario. Séguese o camiño con menos operacións: sempre que se pode, ecuacións cunha soa incógnita.",
+"q.rp_art": "Na articulación {a} a outra subestrutura transmite {b}.",
 "q.rp_desl": "En {a} só pasa a forza perpendicular ao deslizamento, {b}.",
 "q.rp_desl_m": "En {a} só pasan a forza perpendicular ao deslizamento e o momento: {b}.",
 "q.rp_biela": "A peza {a} é unha biela (articulada nos seus extremos e sen cargas): só transmite o seu axil {b}, positivo a tracción.",
-"q.rp_contraria": "O valor de {a} xa se coñece pola outra parte; aquí debúxase con sentido contrario.",
-"q.rp_ext_aqui": "A carga ou o apoio de {a} cóntase nesta parte.",
-"q.rp_ext_otra": "A carga ou o apoio de {a} cóntase na outra parte, non nesta.",
+"q.rp_contraria": "O valor de {a} xa se coñece pola outra subestrutura; aquí debúxase con sentido contrario.",
+"q.rp_ext_aqui": "A carga ou o apoio de {a} cóntase nesta subestrutura.",
+"q.rp_ext_otra": "A carga ou o apoio de {a} cóntase na outra subestrutura, non nesta.",
 "q.rp_proy": "Proxéctanse as forzas sobre unha recta que forma {a}° coa horizontal, perpendicular a {b}, que así non aparece na ecuación.",
 "q.rp_dos": "Dúas ecuacións con dúas incógnitas: {a} e {b}.",
-"q.rp_dos_txt": "Nin a estrutura completa nin as súas partes dan agora unha ecuación cunha soa incógnita. Escóllense dúas ecuacións coas mesmas dúas incógnitas e resólvense por substitución.",
+"q.rp_dos_txt": "Nin a estrutura completa nin as súas subestruturas dan agora unha ecuación cunha soa incógnita. Escóllense dúas ecuacións coas mesmas dúas incógnitas e resólvense por substitución.",
 "q.rp_despeja": "Opérase e despéxase {a}:",
 "q.rp_sustituye": "Substitúese {a} pola súa expresión:",
 "q.rp_vuelve": "Con ese valor calcúlase {a}:",
@@ -1898,9 +1898,9 @@ I18N.gl={
 "q.barra_s_m_desde": "<b>Barra {a}{b}</b> · s = {c} m desde {d}{e}",
 "q.antes_despues_s_creciente": "antes | despois (s crecente)",
 "q.no_se_han_podido2": "<div class=\"step\"><p>Non se puideron calcular os esforzos das barras.</p></div>",
-"q.leyes_de_esfuerzos_en": "<b>Leis de esforzos en cada barra.</b> Cada barra ten os seus eixes locais: <b>s</b> ao longo da barra, medida desde a súa orixe (o extremo da esquerda; se a barra é vertical, o de abaixo; en pórticos, o extremo desde o que o interior queda á dereita de s, para que os valores positivos vaian por dentro), e a perpendicular. En cada sección, <span class=\"cN\">N</span> é a forza na dirección da barra (positiva se tracciona), <span class=\"cV\">V</span> a perpendicular e <span class=\"cM\">Mf</span> o momento; co mesmo criterio de signos ca na viga recta, mirando a barra con s cara á dereita. As forzas proxéctanse sobre a barra (∥) e sobre a súa perpendicular (⊥), e cada compoñente vertical ou horizontal dá momento co seu brazo: a distancia horizontal ou vertical ata a sección.",
-"q.contorno_cerrado_no_se": " <b>Contorno pechado:</b> non se pode separar a estrutura en dúas partes cun só corte, así que cada barra estúdase soa, cos esforzos dos seus extremos obtidos ao resolver o sistema de nós e barras.",
-"q.en_cada_tramo_se": " En cada tramo córtase a estrutura por unha sección e tómase a parte con menos forzas.",
+"q.leyes_de_esfuerzos_en": "<b>Leis de esforzos en cada barra.</b> Cada barra ten os seus eixes locais: <b>s</b> ao longo da barra, medida desde a súa orixe (o extremo da esquerda; se a barra é vertical, o de abaixo; en pórticos, o extremo desde o que o interior queda á dereita de s, para que os valores positivos vaian por dentro), e a perpendicular. En cada sección, <span class=\"cN\">N</span> é a forza na dirección da barra (positiva se tracciona), <span class=\"cV\">V</span> a perpendicular e <span class=\"cM\">Mf</span> o momento; co mesmo criterio de signos ca na viga recta, mirando a barra con s cara á dereita. As forzas proxéctanse sobre a barra (∥) e sobre a súa perpendicular (⊥), e cada compoñente vertical ou horizontal xera momento co seu brazo: a distancia horizontal ou vertical ata a sección.",
+"q.contorno_cerrado_no_se": " <b>Contorno pechado:</b> non se pode separar a estrutura en dous lados cun só corte, así que cada barra estúdase soa, cos esforzos dos seus extremos obtidos ao resolver o sistema de nós e barras.",
+"q.en_cada_tramo_se": " En cada tramo córtase a estrutura por unha sección e tómase o lado con menos forzas.",
 "q.barra3": "Barra {a}{b} ·",
 "q.inclinada_con_la_horizontal": "inclinada {a} coa horizontal",
 "q.longitud_m2": "· lonxitude {a} m",
@@ -1922,32 +1922,32 @@ I18N.gl={
 "q.carga_repartida_v_lineal": "Carga repartida: V lineal e Mf parabólica",
 "q.v_constante_y_mf": "V constante e Mf lineal",
 "q.mf_constante": "Mf constante",
-"q.se_corta_en_una": "Córtase nunha sección do tramo e tómase a parte da estrutura do lado de {a} (orixe de s): ten menos forzas.",
-"q.se_corta_en_una2": "Córtase nunha sección do tramo e tómase a parte da estrutura do lado de {a}: ten menos forzas. Coas forzas dese lado, os esforzos da sección van en sentido contrario: N = ΣF<sub>∥</sub>, V = ΣF<sub>⊥</sub> e Mf = ΣM.",
+"q.se_corta_en_una": "Córtase nunha sección do tramo e tómase o lado de {a} (orixe de s): ten menos forzas.",
+"q.se_corta_en_una2": "Córtase nunha sección do tramo e tómase o lado de {a}: ten menos forzas. Coas forzas dese lado, os esforzos da sección van en sentido contrario: N = ΣF<sub>∥</sub>, V = ΣF<sub>⊥</sub> e Mf = ΣM.",
 "q.barra_tramo_s_m": "Barra {a}{b} · tramo {c}{d} <span class=\"tri\">{e} ≤ s ≤ {f} m</span>",
-"q.con_la_parte_del": "<span class=\"trd\"> · coa parte do lado de ",
+"q.con_la_parte_del": "<span class=\"trd\"> · co lado de ",
 "q.f_0_da_n": "{a} ΣF<sub>∥</sub> = 0 dá <span class=\"cN\">N</span>, ΣF<sub>⊥</sub> = 0 dá <span class=\"cV\">V</span> e ΣM = 0 no punto da sección dá <span class=\"cM\">Mf</span> (momentos antihorarios positivos).{b}",
-"q.en_la_parte_que": "Na parte que se tomou non hai ningunha forza nin momento: non hai nada que equilibrar.",
+"q.en_la_parte_que": "No lado que se tomou non hai ningunha forza nin momento: non hai nada que equilibrar.",
 "q.leyes_de_esfuerzos": "Leis de esforzos. <span class=\"trk\">{a}.</span>",
 "q.despejando": "<p class=\"hint treqh\">Despexando:</p>",
 "q.en_cada_barra_se": "En cada barra mídese <span id=\"xvt\">s</span> desde a súa orixe (o extremo da esquerda ou, se é vertical, o de abaixo; en pórticos, o que deixa o interior á dereita de s).",
 "q.origen": "orixe",
-"q.parte_de_la_estructura": "Parte da estrutura tomada no corte, coas súas forzas e os esforzos da sección",
+"q.parte_de_la_estructura": "Lado da estrutura tomado no corte, coas súas forzas e os esforzos da sección",
 "tr.en_una_estructura_articulada": "Nunha estrutura articulada os vínculos exteriores son apoios fixos, apoios móbiles ou bielas: un encastre impediría o xiro das barras.",
 "tr.la_barra_tiene_longitud": "A barra {a} ten lonxitude nula.",
 "tr.mecanismo_hay_barras_y": "<b>Mecanismo.</b> Hai {a} barras e {b} reaccións: {c} incógnitas para {d} ecuacións (2 por cada un dos {e} nós). Faltan {f} barras ou vínculos (b + r = 2n).",
 "tr.hiperestatica_hay_barras_y": "<b>Hiperestática.</b> Hai {a} barras e {b} reaccións: {c} incógnitas para {d} ecuacións (2 por nó). Sobran {e}: na clase só resolvemos estruturas articuladas isostáticas (b + r = 2n).",
-"tr.mecanismo_forma_critica_se": "<b>Mecanismo (forma crítica).</b> Cúmprese b + r = 2n ({a} + {b} = {c}), pero a disposición de barras e vínculos non é estable: algunha parte pode moverse. Revisa a triangulación e que as reaccións non sexan concorrentes nin paralelas.",
+"tr.mecanismo_forma_critica_se": "<b>Mecanismo (forma crítica).</b> Cúmprese b + r = 2n ({a} + {b} = {c}), pero a disposición de barras e vínculos non é estable: algunha subestrutura pode moverse. Revisa a triangulación e que as reaccións non sexan concorrentes nin paralelas.",
 "tr.el_punto_de_corte": "o punto de corte das rectas de {a} e {b}",
 "tr.el_corte_debe_atravesar": "O corte debe atravesar entre 1 e 3 barras.",
-"tr.el_corte_no_separa": "O corte non separa a estrutura en dúas partes: hai que cortar máis barras.",
+"tr.el_corte_no_separa": "O corte non separa a estrutura en dous lados: hai que cortar máis barras.",
 "tr.el_corte_deja_la": "O corte deixa a estrutura en máis de dous anacos.",
 "tr.alguna_barra_del_corte": "Algunha barra do corte ten os seus dous extremos no mesmo lado.",
 "tr.las_tres_barras_cortadas": "As tres barras cortadas son paralelas: o método das seccións non permite obter os seus esforzos.",
 "tr.las_tres_barras_cortadas2": "As tres barras cortadas son concorrentes nun punto: o método das seccións non permite obter os seus esforzos.",
 "tr.las_dos_barras_cortadas": "As dúas barras cortadas son paralelas.",
 "tr.para_este_corte_hacen": "Para este corte fan falta as reaccións, e non se puideron obter coas ecuacións de equilibrio global.",
-"tr.hay_reacciones_las_tres": "Hai {a} reaccións: as tres ecuacións do equilibrio global non abondan, e hai que separar a estrutura en partes.",
+"tr.hay_reacciones_las_tres": "Hai {a} reaccións: as tres ecuacións do equilibrio global non abondan, e hai que separar a estrutura en subestruturas.",
 "tr.con_el_metodo_de": "Co método dos nós chégase a un punto en que ningún nó ten como máximo dúas incógnitas: fai falta o método das seccións para seguir.",
 "tr.atencion_la_resolucion_paso": "Atención: a resolución paso a paso non coincide coa do sistema completo (diferenza ",
 "tu.algun_vinculo_no_esta": "algún vínculo non está nun nó",
@@ -1983,15 +1983,15 @@ I18N.gl={
 "tu.trabajo": "Traballo",
 "tu.esquema_de_la_estructura": "Esquema da estrutura: preme tres barras para o corte",
 "tu.metodo_de_las_secciones": "Método das seccións",
-"tu.se_corta_la_estructura": "Córtase a estrutura por <b>tres barras</b> que non sexan concorrentes nin paralelas, de modo que quede separada en dúas partes. As barras cortadas substitúense polos seus esforzos axiais (a tracción, saíndo da parte) e plantéxase o equilibrio da parte máis sinxela.",
+"tu.se_corta_la_estructura": "Córtase a estrutura por <b>tres barras</b> que non sexan concorrentes nin paralelas, de modo que quede separada en dous lados. As barras cortadas substitúense polos seus esforzos axiais (a tracción, saíndo do lado que se estuda) e plantéxase o equilibrio do lado máis sinxelo.",
 "tu.pulsa_en_el_esquema": "<b>Preme no esquema as tres barras do corte</b> (preme outra vez unha barra para quitala).",
 "tu.faltan": " Faltan {a}.",
 "tu.corte_por": "Corte por",
-"tu.parte_de_los_nudos": ": parte dos nós {a}.",
-"tu.se_toma_la_parte": "Tómase a parte con menos forzas; inclúe vínculos, así que fan falta as súas reaccións (apartado 2).",
-"tu.se_toma_la_parte2": "Tómase a parte que non ten vínculos: <b>non fai falta calcular as reaccións</b>.",
+"tu.parte_de_los_nudos": ": lado dos nós {a}.",
+"tu.se_toma_la_parte": "Tómase o lado con menos forzas; inclúe vínculos, así que fan falta as súas reaccións (apartado 2).",
+"tu.se_toma_la_parte2": "Tómase o lado que non ten vínculos: <b>non fai falta calcular as reaccións</b>.",
 "tu.llevas": " Levas {a}: {b}.",
-"tu.se_toma_la_parte3": "Tómase a parte con menos forzas. As forzas de unión que actúan sobre ela xa se coñecen.",
+"tu.se_toma_la_parte3": "Tómase o lado con menos forzas. As forzas de unión que actúan sobre el xa se coñecen.",
 "tu.momentos_respecto_a": "Momentos respecto a {a}{b}",
 "tu.donde_se_cortan_las": ", onde se cortan as rectas de {a}",
 "tu.solo_queda_brazo_m": ": só queda {a} (brazo {b} m). Antihorario positivo.",
@@ -2000,31 +2000,31 @@ I18N.gl={
 "tu.coincide_con_el_metodo": "Coincide co método dos nós ✓",
 "tu.no_coincide_con_el": "Non coincide co método dos nós ({a} kN) ✗",
 "tu.url_trs": "url(#trs_{a})",
-"tu.parte_de_la_estructura": "Parte da estrutura separada polo corte",
+"tu.parte_de_la_estructura": "Lado da estrutura separado polo corte",
 "tu.data_trcut": "[data-trcut=\"{a}\"]",
-"tm.paso_1_fuerza_de": "Paso 1. Forza de unión en {a}, coa parte ríxida",
+"tm.paso_1_fuerza_de": "Paso 1. Forza de unión en {a}, coa subestrutura ríxida",
 "tm.la_cercha_barras": "A cercha (barras",
-"tm.y_la_parte_rigida": ") e a parte ríxida só se tocan en <b>{a}</b>. Sepáranse e illase a <b>parte ríxida</b>: en {b} actúa a forza que lle transmite a cercha, de compoñentes X′<sub>{c}</sub> e Y′<sub>{d}</sub> (valores que aínda non coñecemos). Coas cargas e as reaccións que xa se calcularon, o equilibrio dá:",
+"tm.y_la_parte_rigida": ") e a subestrutura ríxida só se tocan en <b>{a}</b>. Sepáranse e illase a <b>subestrutura ríxida</b>: en {b} actúa a forza que lle transmite a cercha, de compoñentes X′<sub>{c}</sub> e Y′<sub>{d}</sub> (valores que aínda non coñecemos). Coas cargas e as reaccións que xa se calcularon, o equilibrio dá:",
 "tm.comprobacion_m_kn_m": "Comprobación ΣM<sub>{a}</sub> = <span class=\"rv\">{b} kN·m</span>",
 "tm.la_cercha_recibe_la": "A cercha recibe a forza <b>oposta</b> (acción e reacción): X<sub>{a}</sub> = {b} kN e Y<sub>{c}</sub> = {d} kN. Con ela a cercha xa ten todas as súas forzas exteriores e resólvese por nós.",
-"tm.parte_rigida_con_la": "Parte ríxida coa forza de unión",
-"tm.las_fuerzas_de_union": "As forzas de unión en {a} xa se obtiveron no paso anterior, co equilibrio da parte ríxida. ",
-"tm.esta_parte_tiene_barras": "Esta parte ten {a} barras rectas, articuladas nos seus dous extremos e sen cargas ao longo delas: só traballan a axial. Únese á parte ríxida en {b}.",
-"tm.se_separa_de_la": "<b>Sepárase da parte ríxida</b>: en cada unión actúa unha forza",
+"tm.parte_rigida_con_la": "Subestrutura ríxida coa forza de unión",
+"tm.las_fuerzas_de_union": "As forzas de unión en {a} xa se obtiveron no paso anterior, co equilibrio da subestrutura ríxida. ",
+"tm.esta_parte_tiene_barras": "Esta subestrutura ten {a} barras rectas, articuladas nos seus dous extremos e sen cargas ao longo delas: só traballan a axial. Únese á subestrutura ríxida en {b}.",
+"tm.se_separa_de_la": "<b>Sepárase da subestrutura ríxida</b>: en cada unión actúa unha forza",
 "tm.dos_componentes": "(dúas compoñentes)",
-"tm.que_la_parte_rigida": "que a parte ríxida exerce sobre a articulada,",
+"tm.que_la_parte_rigida": "que a subestrutura ríxida exerce sobre a articulada,",
 "tm.ahora_la_cercha_tiene": "Agora a cercha ten todas as súas forzas exteriores coñecidas: cargas, reaccións dos seus apoios e a forza de unión. Resólvese polo método dos nós; o último nó, como as ecuacións sobran, serve de <b>comprobación</b>.",
-"tm.incognitas_esfuerzos_de_barr": "Incógnitas: {a} esforzos de barras e {b} compoñentes de unión = {c}; ecuacións: 2 por cada un dos {d} nós = {e}. Como b + 2k = 2n, a parte articulada resólvese soa, polo método dos nós, coas cargas e as reaccións que actúan sobre ela.",
-"tm.verde_discontinuo_fuerzas_de": "Laranxa descontinuo: forzas de unión que exerce a parte ríxida. Rosa: reaccións. Negro: cargas.",
-"tm.parte_articulada_separada_de": "Parte articulada separada da ríxida",
-"tm.metodo_de_los_nudos": "Método dos nós na parte articulada",
-"tm.esfuerzos_axiles_de_la": "Esforzos axiais da parte articulada",
-"tm.parte_rigida_con_las": "Parte ríxida coas accións da parte articulada",
-"tm.las_fuerzas_de_union2": "As forzas de unión pasan á parte ríxida <b>co sentido contrario</b> (acción e reacción):",
-"tm.con_ellas_y_con": ". Con elas e coas súas cargas e reaccións, a parte ríxida debe quedar en equilibrio. Comprobación:",
-"tm.las_tres_sumas_son": "As tres sumas son nulas: <b>a parte ríxida está en equilibrio</b> ✓. Os diagramas N, V e Mf de toda a estrutura debúxanse igual ca no resto de estruturas.",
+"tm.incognitas_esfuerzos_de_barr": "Incógnitas: {a} esforzos de barras e {b} compoñentes de unión = {c}; ecuacións: 2 por cada un dos {d} nós = {e}. Como b + 2k = 2n, a subestrutura articulada resólvese soa, polo método dos nós, coas cargas e as reaccións que actúan sobre ela.",
+"tm.verde_discontinuo_fuerzas_de": "Laranxa descontinuo: forzas de unión que exerce a subestrutura ríxida. Violeta: reaccións xa calculadas. Verde azulado: cargas.",
+"tm.parte_articulada_separada_de": "Subestrutura articulada separada da ríxida",
+"tm.metodo_de_los_nudos": "Método dos nós na subestrutura articulada",
+"tm.esfuerzos_axiles_de_la": "Esforzos axiais da subestrutura articulada",
+"tm.parte_rigida_con_las": "Subestrutura ríxida coas accións da subestrutura articulada",
+"tm.las_fuerzas_de_union2": "As forzas de unión pasan á subestrutura ríxida <b>co sentido contrario</b> (acción e reacción):",
+"tm.con_ellas_y_con": ". Con elas e coas súas cargas e reaccións, a subestrutura ríxida debe quedar en equilibrio. Comprobación:",
+"tm.las_tres_sumas_son": "As tres sumas son nulas: <b>a subestrutura ríxida está en equilibrio</b> ✓. Os diagramas N, V e Mf de toda a estrutura debúxanse igual ca no resto de estruturas.",
 "tm.las_sumas_no_son": "As sumas non son nulas ✗: revisa a estrutura.",
-"tm.parte_rigida_con_las2": "Parte ríxida coas accións da articulada",
+"tm.parte_rigida_con_las2": "Subestrutura ríxida coas accións da articulada",
 "j.y_apoyos_deslizantes": " e apoios deslizantes",
 "j.sin_calcular": " sen calcular",
 "j.como_una_parabola": "como unha parábola",
@@ -2087,7 +2087,7 @@ I18N.gl={
 "q.el_desp_y": "o desprazamento en y′",
 "q.el_giro": "o xiro",
 "q.articulada_min": "articulada",
-"q.carga_trapecial_nota": "Carga {a} ({b}): no extremo da parte tomada que queda máis lonxe da sección vale {c} kN/m{d} e {e} {f} kN/m por cada metro cara á sección. A súa resultante parcial é un rectángulo {c}·u {g} un triángulo {f}·u²/2 (con u = {h}), con brazos u/2 e u/3 respecto á sección.",
+"q.carga_trapecial_nota": "Carga {a} ({b}): no extremo do lado tomado que queda máis lonxe da sección vale {c} kN/m{d} e {e} {f} kN/m por cada metro cara á sección. A súa resultante parcial é un rectángulo {c}·u {g} un triángulo {f}·u²/2 (con u = {h}), con brazos u/2 e u/3 respecto á sección.",
 "j.trapecial_min": "trapecial",
 "j.triangular_min": "triangular",
 "q.aumenta": "aumenta",
@@ -2111,7 +2111,7 @@ I18N.gl={
 "tu.barra_a": "Barra {a}",
 "tu.un_momento": "un momento",
 "tu.el_punto": "o punto ",
-"tm.parte_articulada_n": "Parte articulada {a}: barras {b}",
+"tm.parte_articulada_n": "Subestrutura articulada {a}: barras {b}",
 "q.en_la_barra": "na barra {a}",
 "q.en_barra": "en {a}",
 "tu.con": "Con ",
@@ -2336,7 +2336,7 @@ I18N.en={
 "h.cara_derecha_n_hacia": "<b>Right face:</b> N to the right, V upwards and Mf counterclockwise. They follow the general sign criterion (x →, y ↑, counterclockwise +).",
 "h.cara_izquierda_n_hacia": "<b>Left face:</b> N to the left, V downwards and Mf clockwise. They are the same internal forces, with the opposite sense.",
 "h.asi_la_rebanada_esta": "So the slice is in equilibrium: the axial force on one face cancels that on the other, the shear with the shear and the bending moment with the bending moment (ΣF<sub>x</sub> = 0, ΣF<sub>y</sub> = 0, ΣM = 0).",
-"h.al_recorrer_un_tramo": "<b>When running along a segment.</b> From left to right (x) we keep the left part: at the section N, V and Mf are drawn as on the right face of the slice (→, ↑, counterclockwise). From right to left (x′) we keep the right part: at the section they are drawn as on the left face (←, ↓, clockwise). N and V change direction in the drawing but remain positive: they are the same internal forces seen from the other face.",
+"h.al_recorrer_un_tramo": "<b>When running along a segment.</b> From left to right (x) we keep the left side: at the section N, V and Mf are drawn as on the right face of the slice (→, ↑, counterclockwise). From right to left (x′) we keep the right side: at the section they are drawn as on the left face (←, ↓, clockwise). N and V change direction in the drawing but remain positive: they are the same internal forces seen from the other face.",
 "h.en_barras_inclinadas_quebrad": "On inclined members, broken beams and frames the same applies with the local axes of each member: “right” is the sense of s, and “up” is that of the perpendicular to s rotated 90° counterclockwise (on a vertical member with s pointing up, to the left).",
 "h.grados_de_libertad_e": "Degrees of freedom and static determinacy.",
 "h.una_estructura_en_el": "A structure in the plane has 3 degrees of freedom: two displacements and a rotation. If its supports, well placed, provide as many unknowns as there are equations available (the 3 of equilibrium plus one for each internal hinge), the structure is <b>statically determinate</b>. If it has fewer supports, or they are badly placed or badly conditioned, it is a <b>mechanism</b>. If it has more, it is <b>statically indeterminate</b>. Always consider the combination of external and internal supports, as in Gerber beams. In a statically indeterminate structure the equations of statics are no longer enough to solve the problem: in more advanced courses you will learn complementary methods to obtain its internal forces.",
@@ -2515,10 +2515,10 @@ I18N.en={
 "j.tramo_m": "Segment {a}{b} <span class=\"tri\">{c} ≤ {d} ≤ {e} m</span>",
 "j.desde_la_derecha": "<span class=\"trd\"> · from the right</span>",
 "j.coordenada_local_del_tramo": "<b>Local coordinate of the segment:</b> with a triangular load it is easier to measure {a} from {b}, the start of the segment{c}; this way the base of the partial triangle is simply {d}.",
-"j.hay_menos_fuerzas_a": "There are fewer forces on the right, so the right-hand part is taken: fewer operations. {a}' is measured from {b} towards the left.",
-"j.se_corta_en_una": "A cut is made at a section at distance {a} from the origin and the left-hand part is taken.",
+"j.hay_menos_fuerzas_a": "There are fewer forces on the right, so the right side is taken: fewer operations. {a}' is measured from {b} towards the left.",
+"j.se_corta_en_una": "A cut is made at a section at distance {a} from the origin and the left side is taken.",
 "j.viga_inclinada_las_fuerzas": "<b>Inclined beam (θ = {a}°):</b> the forces are projected onto the member (∥) and onto its perpendicular (⊥); s is measured along the member. The components parallel to the member produce axial force (N), and the perpendicular ones, shear (V) and bending moment (M<sub>f</sub>). In ΣM, each vertical or horizontal force is multiplied directly by its arm: the horizontal distance (s·cos θ) or the vertical one (s·sin θ) to the section.",
-"j.equilibrio_del_tramo_las": "<b>Equilibrium of the segment:</b> the external forces (point loads in black; each distributed load and its resultant in its colour) are balanced by the internal forces at the section, drawn with their positive sense: <span class=\"cN\">N</span>, <span class=\"cV\">V</span> and <span class=\"cM\">Mf</span>. ΣF<sub>{a}</sub> = 0 gives <span class=\"cN\">N</span>, ΣF<sub>{b}</sub> = 0 gives <span class=\"cV\">V</span> and ΣM = 0 about the point of the section gives <span class=\"cM\">Mf</span>. The internal forces on one side of the section are balanced by those on the other side, so that static equilibrium is maintained, the ultimate goal of structural analysis.",
+"j.equilibrio_del_tramo_las": "<b>Equilibrium of the segment:</b> the external forces (loads in teal and reactions in violet) are balanced by the internal forces at the section, drawn with their positive sense: <span class=\"cN\">N</span>, <span class=\"cV\">V</span> and <span class=\"cM\">Mf</span>. ΣF<sub>{a}</sub> = 0 gives <span class=\"cN\">N</span>, ΣF<sub>{b}</sub> = 0 gives <span class=\"cV\">V</span> and ΣM = 0 about the point of the section gives <span class=\"cM\">Mf</span>. The internal forces on one side of the section are balanced by those on the other side, so that static equilibrium is maintained, the ultimate goal of structural analysis.",
 "j.con_las_fuerzas_de": "With the forces on the right: N = ΣF<sub>{a}</sub>, V = ΣF<sub>{b}</sub>, Mf = counterclockwise moment about the section, and dMf/d{c} = V.",
 "j.tramo_sin_esfuerzos": "Segment without internal forces.",
 "j.en_este_tramo_no": "No load acts on this segment and, on the side taken ({a} of the section), there are no forces or moments either: there is nothing to balance.",
@@ -2625,7 +2625,7 @@ I18N.en={
 "q.faltan_apoyos_por_ejemplo": "Supports are missing: for example, replace a roller support by a pinned one (with two pinned supports and a hinge a three-hinged arch is formed).",
 "q.revisa_donde_estan_los": "Check where the supports are.",
 "q.estructura_hiperestatica_de_": "<b>Statically indeterminate structure</b> of degree {a}: there are {b} unknowns and only {c} equations. This app solves statically determinate structures: remove a support or change its type.",
-"q.mecanismo_con_estos_apoyos2": "<b>Mechanism.</b> With these supports and hinges the structure (or a part of it) can move or rotate. {a} Add a support, change its type or remove a hinge.",
+"q.mecanismo_con_estos_apoyos2": "<b>Mechanism.</b> With these supports and hinges the structure (or a substructure of it) can move or rotate. {a} Add a support, change its type or remove a hinge.",
 "q.estructura_hiperestatica_de_2": "<b>Statically indeterminate structure</b> of degree {a}. {b} This app solves statically determinate structures: put hinges in the contour or remove a support.",
 "q.barra_que_no_trabaja": "Member that carries no load: N = 0",
 "q.barra_arrastrala_para_moverl": "Member {a}: drag it to move it whole (both its joints move). Click to select it (Del removes it)",
@@ -2637,7 +2637,7 @@ I18N.en={
 "q.doble_clic_nudo_rigido": ". Double-click: rigid ↔ hinged joint",
 "q.pulsa_para_bloquear_este": "Click to lock this link: the member gets a joint at it, which stays still",
 "q.esquema_de_la_viga": "Sketch of the beam with its forces",
-"q.cada_fuerza_da_momento": "<b>{a}.</b> Vertical forces give a moment with their horizontal distance to the point (Δx) and horizontal ones with the vertical distance (Δy). An inclined force is resolved into x and y, and each component goes with its own distance; if it is perpendicular to the member joining it to the point, the distance measured along the member is enough. Distributed loads are replaced by their resultant at their centroid. Counterclockwise positive.",
+"q.cada_fuerza_da_momento": "<b>{a}.</b> Vertical forces produce a moment with their horizontal distance to the point (Δx) and horizontal ones with the vertical distance (Δy). An inclined force is resolved into x and y, and each component goes with its own distance; if it is perpendicular to the member joining it to the point, the distance measured along the member is enough. Distributed loads are replaced by their resultant at their centroid. Counterclockwise positive.",
 "q.la_barra_es_una": "<b>Member {a} is a link.</b> It is hinged at both ends (at {b} and at the pinned support at {c}) and carries no loads: it can only transmit a force along its own direction. So the reaction at {d} is a single unknown, {e}, along the direction of the member",
 "q.con_la_horizontal": " ({a}° with the horizontal)",
 "q.y_la_articulacion_de": ", and the hinge at {a} gives no separate equation for it.",
@@ -2659,20 +2659,20 @@ I18N.en={
 "q.las_fuerzas_que_pasan": "Forces passing through point {a} produce no moment.",
 "q.resolviendo_el_sistema_de": "Solving the system of equations.",
 "q.rp_completa": "Whole structure",
-"q.rp_parte": "Part {a}",
+"q.rp_parte": "Substructure {a}",
 "q.rp_punto": ".",
 "q.rp_contorno": ". With its hinges it is statically determinate.",
-"q.rp_intro": "<b>The structure is separated at its connections</b> into {a} parts: {b}. When a part is isolated, the connection forces (dashed orange) exerted by the rest appear; on the other part the same forces act in the opposite sense. The path with the fewest operations is followed: whenever possible, equations with a single unknown.",
-"q.rp_art": "At hinge {a} the other part transmits {b}.",
+"q.rp_intro": "<b>The structure is separated at its connections</b> into {a} substructures: {b}. When a substructure is isolated, the connection forces (dashed orange) exerted by the rest appear; on the other substructure the same forces act in the opposite sense. The path with the fewest operations is followed: whenever possible, equations with a single unknown.",
+"q.rp_art": "At hinge {a} the other substructure transmits {b}.",
 "q.rp_desl": "At {a} only the force perpendicular to the sliding direction passes, {b}.",
 "q.rp_desl_m": "At {a} only the force perpendicular to the sliding direction and the moment pass: {b}.",
 "q.rp_biela": "Piece {a} is a two-force member (hinged at its ends and unloaded): it only transmits its axial force {b}, positive in tension.",
-"q.rp_contraria": "The value of {a} is already known from the other part; here it is drawn in the opposite sense.",
-"q.rp_ext_aqui": "The load or support at {a} is counted on this part.",
-"q.rp_ext_otra": "The load or support at {a} is counted on the other part, not on this one.",
+"q.rp_contraria": "The value of {a} is already known from the other substructure; here it is drawn in the opposite sense.",
+"q.rp_ext_aqui": "The load or support at {a} is counted on this substructure.",
+"q.rp_ext_otra": "The load or support at {a} is counted on the other substructure, not on this one.",
 "q.rp_proy": "The forces are projected on a line at {a}° to the horizontal, perpendicular to {b}, which therefore does not appear in the equation.",
 "q.rp_dos": "Two equations with two unknowns: {a} and {b}.",
-"q.rp_dos_txt": "Neither the whole structure nor its parts now give an equation with a single unknown. Two equations with the same two unknowns are chosen and solved by substitution.",
+"q.rp_dos_txt": "Neither the whole structure nor its substructures now give an equation with a single unknown. Two equations with the same two unknowns are chosen and solved by substitution.",
 "q.rp_despeja": "Simplify and solve for {a}:",
 "q.rp_sustituye": "Substitute the expression for {a}:",
 "q.rp_vuelve": "With that value, {a} is obtained:",
@@ -2810,9 +2810,9 @@ I18N.en={
 "q.barra_s_m_desde": "<b>Member {a}{b}</b> · s = {c} m from {d}{e}",
 "q.antes_despues_s_creciente": "before | after (increasing s)",
 "q.no_se_han_podido2": "<div class=\"step\"><p>The internal forces of the members could not be calculated.</p></div>",
-"q.leyes_de_esfuerzos_en": "<b>Internal force laws on each member.</b> Each member has its local axes: <b>s</b> along the member, measured from its origin (the left end; if the member is vertical, the lower one; on frames, the end from which the interior lies to the right of s, so that positive values are drawn inside), and the perpendicular. At each section, <span class=\"cN\">N</span> is the force along the member (positive if in tension), <span class=\"cV\">V</span> the perpendicular one and <span class=\"cM\">Mf</span> the moment; with the same sign criterion as for the straight beam, looking at the member with s pointing right. The forces are projected onto the member (∥) and onto its perpendicular (⊥), and each vertical or horizontal component gives a moment with its arm: the horizontal or vertical distance to the section.",
-"q.contorno_cerrado_no_se": " <b>Closed contour:</b> the structure cannot be split into two parts with a single cut, so each member is studied on its own, with the end forces obtained by solving the system of joints and members.",
-"q.en_cada_tramo_se": " In each segment the structure is cut by a section and the part with fewer forces is taken.",
+"q.leyes_de_esfuerzos_en": "<b>Internal force laws on each member.</b> Each member has its local axes: <b>s</b> along the member, measured from its origin (the left end; if the member is vertical, the lower one; on frames, the end from which the interior lies to the right of s, so that positive values are drawn inside), and the perpendicular. At each section, <span class=\"cN\">N</span> is the force along the member (positive if in tension), <span class=\"cV\">V</span> the perpendicular one and <span class=\"cM\">Mf</span> the moment; with the same sign criterion as for the straight beam, looking at the member with s pointing right. The forces are projected onto the member (∥) and onto its perpendicular (⊥), and each vertical or horizontal component produces a moment with its arm: the horizontal or vertical distance to the section.",
+"q.contorno_cerrado_no_se": " <b>Closed contour:</b> the structure cannot be split into two sides with a single cut, so each member is studied on its own, with the end forces obtained by solving the system of joints and members.",
+"q.en_cada_tramo_se": " In each segment the structure is cut by a section and the side with fewer forces is taken.",
 "q.barra3": "Member {a}{b} ·",
 "q.inclinada_con_la_horizontal": "inclined {a} to the horizontal",
 "q.longitud_m2": "· length {a} m",
@@ -2834,32 +2834,32 @@ I18N.en={
 "q.carga_repartida_v_lineal": "Distributed load: V linear and Mf parabolic",
 "q.v_constante_y_mf": "V constant and Mf linear",
 "q.mf_constante": "Mf constant",
-"q.se_corta_en_una": "A cut is made at a section of the segment and the part of the structure on the side of {a} (origin of s) is taken: it has fewer forces.",
-"q.se_corta_en_una2": "A cut is made at a section of the segment and the part of the structure on the side of {a} is taken: it has fewer forces. With the forces on that side, the internal forces at the section act in the opposite sense: N = ΣF<sub>∥</sub>, V = ΣF<sub>⊥</sub> and Mf = ΣM.",
+"q.se_corta_en_una": "A cut is made at a section of the segment and the side of {a} (origin of s) is taken: it has fewer forces.",
+"q.se_corta_en_una2": "A cut is made at a section of the segment and the side of {a} is taken: it has fewer forces. With the forces on that side, the internal forces at the section act in the opposite sense: N = ΣF<sub>∥</sub>, V = ΣF<sub>⊥</sub> and Mf = ΣM.",
 "q.barra_tramo_s_m": "Member {a}{b} · segment {c}{d} <span class=\"tri\">{e} ≤ s ≤ {f} m</span>",
-"q.con_la_parte_del": "<span class=\"trd\"> · with the part on the side of ",
+"q.con_la_parte_del": "<span class=\"trd\"> · with the side of ",
 "q.f_0_da_n": "{a} ΣF<sub>∥</sub> = 0 gives <span class=\"cN\">N</span>, ΣF<sub>⊥</sub> = 0 gives <span class=\"cV\">V</span> and ΣM = 0 about the point of the section gives <span class=\"cM\">Mf</span> (counterclockwise moments positive).{b}",
-"q.en_la_parte_que": "In the part taken there is no force or moment: there is nothing to balance.",
+"q.en_la_parte_que": "On the side taken there is no force or moment: there is nothing to balance.",
 "q.leyes_de_esfuerzos": "Internal force laws. <span class=\"trk\">{a}.</span>",
 "q.despejando": "<p class=\"hint treqh\">Solving:</p>",
 "q.en_cada_barra_se": "On each member <span id=\"xvt\">s</span> is measured from its origin (the left end or, if vertical, the lower one; on frames, the one that leaves the interior to the right of s).",
 "q.origen": "origin",
-"q.parte_de_la_estructura": "Part of the structure taken at the cut, with its forces and the internal forces at the section",
+"q.parte_de_la_estructura": "Side of the structure taken at the cut, with its forces and the internal forces at the section",
 "tr.en_una_estructura_articulada": "In a truss the external supports are pinned supports, roller supports or links: a fixed support would prevent the rotation of the members.",
 "tr.la_barra_tiene_longitud": "Member {a} has zero length.",
 "tr.mecanismo_hay_barras_y": "<b>Mechanism.</b> There are {a} members and {b} reactions: {c} unknowns for {d} equations (2 for each of the {e} joints). {f} members or supports are missing (b + r = 2n).",
 "tr.hiperestatica_hay_barras_y": "<b>Statically indeterminate.</b> There are {a} members and {b} reactions: {c} unknowns for {d} equations (2 per joint). {e} too many: in class we only solve statically determinate trusses (b + r = 2n).",
-"tr.mecanismo_forma_critica_se": "<b>Mechanism (critical form).</b> b + r = 2n holds ({a} + {b} = {c}), but the arrangement of members and supports is not stable: some part can move. Check the triangulation and that the reactions are neither concurrent nor parallel.",
+"tr.mecanismo_forma_critica_se": "<b>Mechanism (critical form).</b> b + r = 2n holds ({a} + {b} = {c}), but the arrangement of members and supports is not stable: some substructure can move. Check the triangulation and that the reactions are neither concurrent nor parallel.",
 "tr.el_punto_de_corte": "the intersection point of the lines of {a} and {b}",
 "tr.el_corte_debe_atravesar": "The cut must pass through 1 to 3 members.",
-"tr.el_corte_no_separa": "The cut does not split the structure into two parts: more members must be cut.",
+"tr.el_corte_no_separa": "The cut does not split the structure into two sides: more members must be cut.",
 "tr.el_corte_deja_la": "The cut leaves the structure in more than two pieces.",
 "tr.alguna_barra_del_corte": "Some member of the cut has both ends on the same side.",
 "tr.las_tres_barras_cortadas": "The three cut members are parallel: the method of sections cannot give their forces.",
 "tr.las_tres_barras_cortadas2": "The three cut members are concurrent at one point: the method of sections cannot give their forces.",
 "tr.las_dos_barras_cortadas": "The two cut members are parallel.",
 "tr.para_este_corte_hacen": "The reactions are needed for this cut, and they could not be obtained with the global equilibrium equations.",
-"tr.hay_reacciones_las_tres": "There are {a} reactions: the three global equilibrium equations are not enough, and the structure must be separated into parts.",
+"tr.hay_reacciones_las_tres": "There are {a} reactions: the three global equilibrium equations are not enough, and the structure must be separated into substructures.",
 "tr.con_el_metodo_de": "With the method of joints a point is reached where no joint has at most two unknowns: the method of sections is needed to continue.",
 "tr.atencion_la_resolucion_paso": "Warning: the step-by-step solution does not match that of the complete system (difference ",
 "tu.algun_vinculo_no_esta": "some support is not at a joint",
@@ -2895,15 +2895,15 @@ I18N.en={
 "tu.trabajo": "Behaviour",
 "tu.esquema_de_la_estructura": "Sketch of the structure: click three members for the cut",
 "tu.metodo_de_las_secciones": "Method of sections",
-"tu.se_corta_la_estructura": "The structure is cut through <b>three members</b> that are neither concurrent nor parallel, so that it is separated into two parts. The cut members are replaced by their axial forces (in tension, leaving the part) and the equilibrium of the simpler part is set up.",
+"tu.se_corta_la_estructura": "The structure is cut through <b>three members</b> that are neither concurrent nor parallel, so that it is separated into two sides. The cut members are replaced by their axial forces (in tension, pointing away from the side studied) and the equilibrium of the simpler side is set up.",
 "tu.pulsa_en_el_esquema": "<b>Click the three members of the cut in the sketch</b> (click a member again to remove it).",
 "tu.faltan": " {a} missing.",
 "tu.corte_por": "Cut through",
-"tu.parte_de_los_nudos": ": part of joints {a}.",
-"tu.se_toma_la_parte": "The part with fewer forces is taken; it includes supports, so their reactions are needed (section 2).",
-"tu.se_toma_la_parte2": "The part without supports is taken: <b>the reactions do not need to be calculated</b>.",
+"tu.parte_de_los_nudos": ": side of joints {a}.",
+"tu.se_toma_la_parte": "The side with fewer forces is taken; it includes supports, so their reactions are needed (section 2).",
+"tu.se_toma_la_parte2": "The side without supports is taken: <b>the reactions do not need to be calculated</b>.",
 "tu.llevas": " Selected {a}: {b}.",
-"tu.se_toma_la_parte3": "The part with fewer forces is taken. The connection forces acting on it are already known.",
+"tu.se_toma_la_parte3": "The side with fewer forces is taken. The connection forces acting on it are already known.",
 "tu.momentos_respecto_a": "Moments about {a}{b}",
 "tu.donde_se_cortan_las": ", where the lines of {a} meet",
 "tu.solo_queda_brazo_m": ": only {a} remains (arm {b} m). Counterclockwise positive.",
@@ -2912,31 +2912,31 @@ I18N.en={
 "tu.coincide_con_el_metodo": "It agrees with the method of joints ✓",
 "tu.no_coincide_con_el": "It does not agree with the method of joints ({a} kN) ✗",
 "tu.url_trs": "url(#trs_{a})",
-"tu.parte_de_la_estructura": "Part of the structure separated by the cut",
+"tu.parte_de_la_estructura": "Side of the structure separated by the cut",
 "tu.data_trcut": "[data-trcut=\"{a}\"]",
-"tm.paso_1_fuerza_de": "Step 1. Connection force at {a}, with the rigid part",
+"tm.paso_1_fuerza_de": "Step 1. Connection force at {a}, with the rigid substructure",
 "tm.la_cercha_barras": "The truss (members",
-"tm.y_la_parte_rigida": ") and the rigid part touch only at <b>{a}</b>. They are separated and the <b>rigid part</b> is isolated: at {b} acts the force transmitted to it by the truss, with components X′<sub>{c}</sub> and Y′<sub>{d}</sub> (values we do not know yet). With the loads and reactions already calculated, equilibrium gives:",
+"tm.y_la_parte_rigida": ") and the rigid substructure touch only at <b>{a}</b>. They are separated and the <b>rigid substructure</b> is isolated: at {b} acts the force transmitted to it by the truss, with components X′<sub>{c}</sub> and Y′<sub>{d}</sub> (values we do not know yet). With the loads and reactions already calculated, equilibrium gives:",
 "tm.comprobacion_m_kn_m": "Check ΣM<sub>{a}</sub> = <span class=\"rv\">{b} kN·m</span>",
 "tm.la_cercha_recibe_la": "The truss receives the <b>opposite</b> force (action and reaction): X<sub>{a}</sub> = {b} kN and Y<sub>{c}</sub> = {d} kN. With it the truss has all its external forces and is solved by joints.",
-"tm.parte_rigida_con_la": "Rigid part with the connection force",
-"tm.las_fuerzas_de_union": "The connection forces at {a} were already obtained in the previous step, with the equilibrium of the rigid part. ",
-"tm.esta_parte_tiene_barras": "This part has {a} straight members, hinged at both ends and without loads along them: they only carry axial force. It is joined to the rigid part at {b}.",
-"tm.se_separa_de_la": "<b>It is separated from the rigid part</b>: at each connection acts a force",
+"tm.parte_rigida_con_la": "Rigid substructure with the connection force",
+"tm.las_fuerzas_de_union": "The connection forces at {a} were already obtained in the previous step, with the equilibrium of the rigid substructure. ",
+"tm.esta_parte_tiene_barras": "This substructure has {a} straight members, hinged at both ends and without loads along them: they only carry axial force. It is joined to the rigid substructure at {b}.",
+"tm.se_separa_de_la": "<b>It is separated from the rigid substructure</b>: at each connection acts a force",
 "tm.dos_componentes": "(two components)",
-"tm.que_la_parte_rigida": "that the rigid part exerts on the hinged one,",
+"tm.que_la_parte_rigida": "that the rigid substructure exerts on the hinged one,",
 "tm.ahora_la_cercha_tiene": "Now the truss has all its external forces known: loads, support reactions and the connection force. It is solved by the method of joints; the last joint, since there are surplus equations, serves as a <b>check</b>.",
-"tm.incognitas_esfuerzos_de_barr": "Unknowns: {a} member forces and {b} connection components = {c}; equations: 2 for each of the {d} joints = {e}. Since b + 2k = 2n, the hinged part can be solved on its own, by the method of joints, with the loads and reactions acting on it.",
-"tm.verde_discontinuo_fuerzas_de": "Dashed orange: connection forces exerted by the rigid part. Pink: reactions. Black: loads.",
-"tm.parte_articulada_separada_de": "Hinged part separated from the rigid one",
-"tm.metodo_de_los_nudos": "Method of joints on the hinged part",
-"tm.esfuerzos_axiles_de_la": "Axial forces of the hinged part",
-"tm.parte_rigida_con_las": "Rigid part with the actions of the hinged part",
-"tm.las_fuerzas_de_union2": "The connection forces pass to the rigid part <b>with the opposite sense</b> (action and reaction):",
-"tm.con_ellas_y_con": ". With them and with its loads and reactions, the rigid part must be in equilibrium. Check:",
-"tm.las_tres_sumas_son": "The three sums are zero: <b>the rigid part is in equilibrium</b> ✓. The N, V and Mf diagrams of the whole structure are drawn as in the rest of structures.",
+"tm.incognitas_esfuerzos_de_barr": "Unknowns: {a} member forces and {b} connection components = {c}; equations: 2 for each of the {d} joints = {e}. Since b + 2k = 2n, the hinged substructure can be solved on its own, by the method of joints, with the loads and reactions acting on it.",
+"tm.verde_discontinuo_fuerzas_de": "Dashed orange: connection forces exerted by the rigid substructure. Violet: reactions already calculated. Teal: loads.",
+"tm.parte_articulada_separada_de": "Hinged substructure separated from the rigid one",
+"tm.metodo_de_los_nudos": "Method of joints on the hinged substructure",
+"tm.esfuerzos_axiles_de_la": "Axial forces of the hinged substructure",
+"tm.parte_rigida_con_las": "Rigid substructure with the actions of the hinged substructure",
+"tm.las_fuerzas_de_union2": "The connection forces pass to the rigid substructure <b>with the opposite sense</b> (action and reaction):",
+"tm.con_ellas_y_con": ". With them and with its loads and reactions, the rigid substructure must be in equilibrium. Check:",
+"tm.las_tres_sumas_son": "The three sums are zero: <b>the rigid substructure is in equilibrium</b> ✓. The N, V and Mf diagrams of the whole structure are drawn as in the rest of structures.",
 "tm.las_sumas_no_son": "The sums are not zero ✗: check the structure.",
-"tm.parte_rigida_con_las2": "Rigid part with the actions of the hinged one",
+"tm.parte_rigida_con_las2": "Rigid substructure with the actions of the hinged one",
 "j.y_apoyos_deslizantes": " and sliding supports",
 "j.sin_calcular": " not calculated yet",
 "j.como_una_parabola": "like a parabola",
@@ -2999,7 +2999,7 @@ I18N.en={
 "q.el_desp_y": "displacement along y′",
 "q.el_giro": "rotation",
 "q.articulada_min": "hinged",
-"q.carga_trapecial_nota": "Load {a} ({b}): at the end of the part taken that is farthest from the section it is {c} kN/m{d} and {e} {f} kN/m for each metre towards the section. Its partial resultant is a rectangle {c}·u {g} a triangle {f}·u²/2 (with u = {h}), with arms u/2 and u/3 with respect to the section.",
+"q.carga_trapecial_nota": "Load {a} ({b}): at the end of the side taken that is farthest from the section it is {c} kN/m{d} and {e} {f} kN/m for each metre towards the section. Its partial resultant is a rectangle {c}·u {g} a triangle {f}·u²/2 (with u = {h}), with arms u/2 and u/3 with respect to the section.",
 "j.trapecial_min": "trapezoidal",
 "j.triangular_min": "triangular",
 "q.aumenta": "increases",
@@ -3023,7 +3023,7 @@ I18N.en={
 "tu.barra_a": "Member {a}",
 "tu.un_momento": "a moment",
 "tu.el_punto": "the point ",
-"tm.parte_articulada_n": "Hinged part {a}: members {b}",
+"tm.parte_articulada_n": "Hinged substructure {a}: members {b}",
 "q.en_la_barra": "on member {a}",
 "q.en_barra": "on {a}",
 "tu.con": "With ",
@@ -3472,7 +3472,7 @@ function loadSVG(l,Y){const sel=SEL===l.id?' sel':'';let g=l._free?'<g>':`<g cla
   let tip;if(dy<-0.01)tip=[X,Y+5];else if(Math.abs(dy)<=0.01)tip=[X,Y-14];else tip=[X,top];const tail=[tip[0]-dx*len,tip[1]-dy*len];
   g+=`<rect x="${r2(Math.min(tip[0],tail[0])-10)}" y="${r2(Math.min(tip[1],tail[1])-10)}" width="${r2(Math.abs(tail[0]-tip[0])+20)}" height="${r2(Math.abs(tail[1]-tip[1])+20)}" fill="transparent"/>`+(nq?arrow(tail[0],tail[1],tip[0],tip[1],'halo','haloF',12):'')+arrow(tail[0],tail[1],tip[0],tip[1],'ld lp','ldf',12);
   let hnd='';if(!l._free){const hx=tip[0]-dx*(len+34),hy=tip[1]-dy*(len+34);hnd+=`<line class="rgd" x1="${r2(tail[0])}" y1="${r2(tail[1])}" x2="${r2(hx)}" y2="${r2(hy)}"/><circle class="hdl rot" data-h="r" data-tx="${r2(tip[0])}" data-ty="${r2(tip[1])}" cx="${r2(hx)}" cy="${r2(hy)}" r="6"><title>${_t('j.arrastra_para_girar_la')}</title></circle>`}
-  const hy_=l._free?tail[1]:tip[1]-dy*(len+34),ty=dy<-0.01?hy_+16*FS:Math.min(hy_,tip[1])-(l._free?7:9);const nearR=tail[0]>W-150,anc=nearR?'end':(dx<-0.01?'start':dx>0.01?'end':'start');g+=`<text x="${r2(tail[0]+(nearR?-2:dx<-0.01?4:dx>0.01?-4:6))}" y="${r2(ty)}" text-anchor="${anc}" class="lt">${nmS(l.id)} = ${fx(+l.P)} kN${ldTx(l)}</text>`;g+=hnd}
+  const hy_=l._free?tail[1]:tip[1]-dy*(len+34),ty=dy<-0.01?hy_+16*FS:Math.min(hy_,tip[1])-(l._free?7:9);const nearR=tail[0]>W-150,anc=nearR?'end':(dx<-0.01?'start':dx>0.01?'end':'start');g+=`<text x="${r2(tail[0]+(nearR?-2:dx<-0.01?4:dx>0.01?-4:6))}" y="${r2(ty)}" text-anchor="${anc}" class="lt q0">${nmS(l.id)} = ${fx(+l.P)} kN${ldTx(l)}</text>`;g+=hnd}
  else if(l.t==='q'&&pryR(l)){
   const lo=l._o||l,qo=qObj(l),m=Math.hypot(qo.cx,qo.cy)||1,ux=qo.cx/m,uy=-qo.cy/m,o=[-ux,-uy],lev=LV[l.id]||0,c='q'+(lev%3),h=QH*qBandF(l),A=[sx(+l.x1),Y],B=[sx(+l.x2),Y],[P0,P1]=pryBase(A,B,o,PRYG+lev*(QH+6)),
    wm=Math.max(Math.abs(qo.w0),Math.abs(qo.w1),1e-12),hA=h*Math.abs(qo.w0)/wm,hB=h*Math.abs(qo.w1)/wm,T0=[P0[0]+o[0]*hA,P0[1]+o[1]*hA],T1=[P1[0]+o[0]*hB,P1[1]+o[1]*hB],pl=(a,b)=>`<line x1="${r2(a[0])}" y1="${r2(a[1])}" x2="${r2(b[0])}" y2="${r2(b[1])}" class="ld ${c}"/>`;
@@ -3504,7 +3504,7 @@ function loadSVG(l,Y){const sel=SEL===l.id?' sel':'';let g=l._free?'<g>':`<g cla
     g+=`<text x="${r2(cx)}" y="${r2(ty)}" text-anchor="middle" class="lt ${c}">${txt}</text>`}
    else{const left=X1>110;g+=`<text x="${left?X1-10:X2+10}" y="${yt+6}" text-anchor="${left?'end':'start'}" class="lt ${c}">${txt}</text>`}}
   if(!l._free)g+=`<rect class="hdl ${c}" data-h="1" x="${r2(X1+off(Math.max(H0,10))-5)}" y="${r2(y0-1-Math.max(H0,10)-5)}" width="10" height="10" rx="2"/><rect class="hdl ${c}" data-h="2" x="${r2(X2+off(Math.max(H1,10))-5)}" y="${r2(y0-1-Math.max(H1,10)-5)}" width="10" height="10" rx="2"/>`}
- else{const X=sx(+l.x);g+=`<circle cx="${X}" cy="${Y}" r="22" fill="transparent"/>`+momSVG(X,Y,Mv(l));g+=`<text x="${X}" y="${Y-26}" text-anchor="middle" class="lt">${nmS(l.id)} = ${fx(Math.abs(+l.M))} kN·m</text>`}
+ else{const X=sx(+l.x);g+=`<circle cx="${X}" cy="${Y}" r="22" fill="transparent"/>`+momSVG(X,Y,Mv(l));g+=`<text x="${X}" y="${Y-26}" text-anchor="middle" class="lt q0">${nmS(l.id)} = ${fx(Math.abs(+l.M))} kN·m</text>`}
  return g+'</g>'}
 // cotas como en la aplicación de inercias: línea con puntos rellenos, parciales y total; editables con un clic
 function cotas(P,Y,y0,edit,pre,f,ecls){pre=pre||'';f=f||1;let g='<g class="dm">';const two=P.length>2,Y2=Y+24*FS,yb=two?Y2:Y,y0f=typeof y0==='function'?y0:()=>y0;
@@ -3703,7 +3703,7 @@ function arcP(cx,cy,a1,a2,r){let d=a2-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-M
 function projPure(nm,cx,cy){const nh=nm.replace(/<tspan[^>]*>(.*?)<\/tspan>/,'<sub>$1</sub>');const par=Math.abs(cy)<0.02,th=THD*Math.PI/180,c=Math.cos(th),s_=Math.sin(th),C=[92,84],P=(lx,ly)=>[C[0]+lx*c-ly*s_,C[1]-(lx*s_+ly*c)],T=P(-cx*58,-cy*58);
  const ln=(a,b,cl)=>`<line x1="${r2(a[0])}" y1="${r2(a[1])}" x2="${r2(b[0])}" y2="${r2(b[1])}" class="${cl}"/>`;
  let g=ln(P(-80,0),P(80,0),'pjb')+ln(P(0,-62),P(0,62),'pjn')+arrow(T[0],T[1],C[0],C[1],'ld','ldf',8);
- const tl=[T[0]+(T[0]<C[0]?-4:4),T[1]+(T[1]<C[1]?-4:12)];g+=`<text x="${r2(tl[0])}" y="${r2(tl[1])}" text-anchor="${T[0]<C[0]?'end':'start'}" class="pjf">${nm}</text>`;
+ const tl=[T[0]+(T[0]<C[0]?-4:4),T[1]+(T[1]<C[1]?-4:12)];g+=`<text x="${r2(tl[0])}" y="${r2(tl[1])}" text-anchor="${T[0]<C[0]?'end':'start'}" class="pjf q0">${nm}</text>`;
  g+=`<text x="${r2(P(78,0)[0])}" y="${r2(P(78,0)[1]-6)}" text-anchor="middle" class="pjk">∥</text><text x="${r2(P(0,60)[0]+6)}" y="${r2(P(0,60)[1]+4)}" class="pjk">⊥</text>`;
  return `<figure class="pj"><svg viewBox="0 0 184 168" role="img" aria-label="${_t('j.fuerza_a_la_barra',{a:par?_t('j.paralela'):_t('j.perpendicular')})}">${g}</svg><figcaption>${par?`${_t('j.axil_entera',{a:nh})}<br>${_t('j.cortante_0')}`:`${_t('j.axil_0')}<br>${_t('j.cortante_entera',{a:nh})}`}</figcaption></figure>`}
 function projSVG(nm,cx,cy){const nh=nm.replace(/<tspan[^>]*>(.*?)<\/tspan>/,'<sub>$1</sub>');const m=Math.hypot(cx,cy);if(m<1e-12)return '';cx/=m;cy/=m;if(Math.abs(cx)<0.02||Math.abs(cy)<0.02)return projPure(nm,cx,cy);
@@ -3715,7 +3715,7 @@ function projSVG(nm,cx,cy){const nh=nm.replace(/<tspan[^>]*>(.*?)<\/tspan>/,'<su
  g+=ln(T,Ax,'dcl')+ln(T,Pp,'dcl')+arrow(Ax[0],Ax[1],C[0],C[1],'dca','dcf',6)+arrow(Pp[0],Pp[1],C[0],C[1],'dcp','dcpf',6)+arrow(T[0],T[1],C[0],C[1],'ld','ldf',8);
  g+=`<path d="${arcP(C[0],C[1],aP,aF,17)}" class="dcarc"/><path d="${arcP(C[0],C[1],aA,aF,27)}" class="dcarc2"/>`;
  g+=`<text x="${r2(C[0]+Math.cos(b1)*31)}" y="${r2(C[1]+Math.sin(b1)*31+4)}" text-anchor="middle" class="dct">${angTx(phi)}</text><text x="${r2(C[0]+Math.cos(b2)*43)}" y="${r2(C[1]+Math.sin(b2)*43+4)}" text-anchor="middle" class="dct2">${angTx(90-phi)}</text>`;
- const tl=[T[0]+(T[0]<C[0]?-4:4),T[1]+(T[1]<C[1]?-4:12)];g+=`<text x="${r2(tl[0])}" y="${r2(tl[1])}" text-anchor="${T[0]<C[0]?'end':'start'}" class="pjf">${nm}</text>`;
+ const tl=[T[0]+(T[0]<C[0]?-4:4),T[1]+(T[1]<C[1]?-4:12)];g+=`<text x="${r2(tl[0])}" y="${r2(tl[1])}" text-anchor="${T[0]<C[0]?'end':'start'}" class="pjf q0">${nm}</text>`;
  g+=`<text x="${r2(P(78,0)[0])}" y="${r2(P(78,0)[1]-6)}" text-anchor="middle" class="pjk">∥</text><text x="${r2(P(0,60)[0]+6)}" y="${r2(P(0,60)[1]+4)}" class="pjk">⊥</text>`;
  const t=Math.abs(THD),cp=Math.abs(phi-(90-t))<0.05,tt=cp?'θ':trgTx(phi),fN=cp?'cos':SEN(),fV=cp?SEN():'cos';
  return `<figure class="pj"><svg viewBox="0 0 184 168" role="img" aria-label="${_t('j.proyeccion_de_la_fuerza')}">${g}</svg><figcaption>${_t('j.axil',{a:nh,b:fN,c:tt})}<br>${_t('j.cortante',{a:nh,b:fV,c:tt})}</figcaption></figure>`}
@@ -3761,8 +3761,8 @@ function sketch(R,lo,hi,xp,name,kn,real,cut,eje){const DX=DEC&&TILT()&&cut&&real
   const fo=f.l._o||f.l,tx=`${nmS(f.l.id)}${real||!cut?` = ${fx(+f.l.P)} kN${ldTx(fo)}`:''}`,wd=(real||!cut?(`P1 = ${fx(+f.l.P)} kN${ldTx(fo)}`).length:2)*6.4,tx0=tip[0]-dx*Lf;
   let anc=Math.abs(dx)<.05?'middle':dx<0?'end':'start',lx=Math.abs(dx)<.05?tx0:tx0+(dx<0?-3:3);if(lx+wd/2>W-4&&anc==='middle'){anc='end';lx=tx0+4}if(anc==='start'&&lx+wd>W-2){anc='end';lx=tx0-3}
   const x0=anc==='middle'?lx-wd/2:anc==='end'?lx-wd:lx;let ly=Math.min(tip[1]-dy*Lf,tip[1])-4;while(boxes.some(b=>x0<b[1]+4&&x0+wd>b[0]-4&&Math.abs(ly-b[2])<14))ly-=15;boxes.push([x0,x0+wd,ly]);
-  g+=`<text x="${r2(lx)}" y="${r2(ly)}" text-anchor="${anc}" class="lbm" style="font-size:12px">${tx}</text>`});
- R.C.forEach(c=>{if(inS(c.x))g+=momSVG(X(c.x),Y,c.c,'ld','ldf',10)+`<text x="${r2(X(c.x))}" y="${Y-18}" text-anchor="middle" style="font-size:12px">${nmS(c.l.id)}${real?` = ${fx(Math.abs(+c.l.M))} kN·m`:''}</text>`});
+  g+=`<text x="${r2(lx)}" y="${r2(ly)}" text-anchor="${anc}" class="lbm q0" style="font-size:12px">${tx}</text>`});
+ R.C.forEach(c=>{if(inS(c.x))g+=momSVG(X(c.x),Y,c.c,'ld','ldf',10)+`<text x="${r2(X(c.x))}" y="${Y-18}" text-anchor="middle" class="q0" style="font-size:12px">${nmS(c.l.id)}${real?` = ${fx(Math.abs(+c.l.M))} kN·m`:''}</text>`});
  if(cut&&cut.res)cut.res.forEach((r,i,A_)=>{const nR=A_.length,L0=Math.max(40,(NLV-1)*QG+38,MLIFT),Lr=L0+18*i,yTop=Y-4-L0-18*(nR-1)-24,px=X(r.x),dx=r.dx*(r.up?-1:1),dy=r.dy*(r.up?-1:1),up=dy<0,tip=up?[px+dx*Lr,Y-4+dy*Lr]:[px,Y-4],tl=up?[px,Y-4]:[tip[0]-dx*Lr,tip[1]-dy*Lr],tw=r.t.replace(/<[^>]+>/g,'').length*6.6,lxr=Math.min(Math.max(up?tip[0]:tl[0],4+tw/2),W-4-tw/2);
   const sL=cut.mir?1:-1,top=Math.min(tl[1],tip[1]),tx_=(tl[1]<tip[1]?tl[0]:tip[0])+sL*6;if(DX&&r.ga)ARM.push([r.x,r.ga,r.d]);if(DX)DG+=decIn(tl,tip,r.rn||r.t.split(' = ')[0]);if(DH){const n_=r.t.split(' = ')[0];g+=dec(tl,tip,n_.replace(/<[^>]+>/g,'').length<15?n_:r.rn||n_)}g+=arrow(tl[0],tl[1],tip[0],tip[1],'rq '+(r.c||''),'rqf '+(r.c||''),7)+`<text x="${r2(tx_)}" y="${r2(top+10)}" text-anchor="${sL<0?'end':'start'}" class="rqt ${r.c||''}" style="font-size:12px;font-weight:700">${r.t}</text>`;
   if(r.d&&!A_.slice(0,i).some(o=>o.d===r.d&&Math.abs(o.x-r.x)<1e-9)){const nd=A_.slice(0,i).filter((o,j)=>o.d&&!A_.slice(0,j).some(p=>p.d===o.d&&Math.abs(p.x-o.x)<1e-9)).length,yd=yTop-16*nd,xc=X(cut.xs);g+=`<g class="dm"><line x1="${px}" y1="${yd}" x2="${xc}" y2="${yd}"/>`+[px,xc].map(x=>`<circle cx="${x}" cy="${yd}" r="2.6" class="tk"/>`).join('')+`<text x="${r2((px+xc)/2)}" y="${yd-4}" text-anchor="middle" class="lbm" style="font-size:12px">${r.d}</text></g>`}});
@@ -3778,8 +3778,8 @@ function sketch(R,lo,hi,xp,name,kn,real,cut,eje){const DX=DEC&&TILT()&&cut&&real
  if(real&&!cut){const yc=Y+86,P=R.P;g+=`<g class="cs" style="font-size:12px">`;const dim=(a,b,y)=>{g+=`<line x1="${X(a)}" y1="${y}" x2="${X(b)}" y2="${y}" style="stroke:var(--mut);stroke-width:1"/><text x="${r2((X(a)+X(b))/2)}" y="${y-4}" text-anchor="middle" style="fill:var(--mut)" dy="-2">${fm2(b-a)}</text>`;[a,b].forEach(x=>g+=`<circle cx="${X(x)}" cy="${y}" r="2.6" style="fill:var(--ink)"/>`)};
   for(let i=0;i<P.length-1;i++)if(P[i+1]-P[i]>1e-6)dim(P[i],P[i+1],yc);if(P.length>2)dim(P[0],P[P.length-1],yc+24);
   P.forEach((x,i)=>g+=`<text x="${X(x)}" y="${Y+62}" text-anchor="middle" style="font-size:12px;font-weight:700">${LET[i]||''}</text>`);g+='</g>'}
- const lab=(x,y,t,anc='start',cl='re')=>`<text x="${r2(x)}" y="${r2(y)}" text-anchor="${anc}" class="lbm ${cl==='ld'?'':cl}" style="font-size:13px">${t}</text>`;
- R.U.forEach(u=>{if(!inS(u.x))return;if(real&&Math.abs(u.v)<5e-4)return;const k=real||knh(u),A=cut?'ld':k?'rk':'re',F=cut?'ldf':k?'rkf':'ref',x=X(u.x),ng=real&&u.v<0,nm=`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>${k?' = '+fx(real?Math.abs(u.v):u.v)+(u.cm||u.k==='m'?' kN·m':' kN'):''}`;
+ const lab=(x,y,t,anc='start',cl='re')=>`<text x="${r2(x)}" y="${r2(y)}" text-anchor="${anc}" class="lbm ${cl}" style="font-size:13px">${t}</text>`;
+ R.U.forEach(u=>{if(!inS(u.x))return;if(real&&Math.abs(u.v)<5e-4)return;const k=real||knh(u),A=cut||k?'rk':'re',F=cut||k?'rkf':'ref',x=X(u.x),ng=real&&u.v<0,nm=`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>${k?' = '+fx(real?Math.abs(u.v):u.v)+(u.cm||u.k==='m'?' kN·m':' kN'):''}`;
   if(u.k==='y')g+=(ng?arrow(x,Y+4,x,Y+40,A,F,7):arrow(x,Y+40,x,Y+4,A,F,7))+lab(x+5,Y+40,nm,'start',A);
   else if(u.k==='x')g+=(ng?arrow(x+2,Y+18,x-34,Y+18,A,F,7):arrow(x-34,Y+18,x+2,Y+18,A,F,7))+lab(x-4,Y+34,nm,'end',A);
   else if(u.k==='m')g+=momSVG(x,Y,ng?-1:1,A,F,15)+(xp!==null&&Math.abs(u.x-xp)<1e-6?lab(x-17,Y-17,nm,'end',A):lab(x,Y-24,nm,'middle',A));
@@ -4071,8 +4071,8 @@ function caseSVG(c){const w=240,y=34,x0=24,x1=216;let g=`<line x1="${x0}" y1="${
  const tri=X=>`<path d="M${X} ${y+2}L${X-8} ${y+15}L${X+8} ${y+15}Z" class="sup"/>`;
  if(c.sup==='bi')g+=tri(x0)+tri(x1)+`<circle cx="${x1-4}" cy="${y+18}" r="2.5" class="sup"/><circle cx="${x1+4}" cy="${y+18}" r="2.5" class="sup"/>`;
  else{g+=`<line x1="${x0}" y1="${y-16}" x2="${x0}" y2="${y+16}" class="sup" style="stroke-width:2"/>`;for(let k=-14;k<=10;k+=6)g+=`<line x1="${x0}" y1="${y+k}" x2="${x0-6}" y2="${y+k+5}" class="hat"/>`}
- if(c.ld==='P'){const X=c.sup==='bi'?x0+(x1-x0)*0.62:x1;g+=arrow(X,y-28,X,y-3,'ld','ldf',7)+`<text x="${X+6}" y="${y-18}" class="m">P</text>`}
- else{g+=`<line x1="${x0}" y1="${y-20}" x2="${x1}" y2="${y-20}" class="ld"/>`;for(let X=x0;X<=x1+1;X+=24)g+=arrow(X,y-20,X,y-3,'ld','ldf',5);g+=`<text x="${x1+6}" y="${y-16}" class="m">q</text>`}
+ if(c.ld==='P'){const X=c.sup==='bi'?x0+(x1-x0)*0.62:x1;g+=arrow(X,y-28,X,y-3,'ld','ldf',7)+`<text x="${X+6}" y="${y-18}" class="m q0">P</text>`}
+ else{g+=`<line x1="${x0}" y1="${y-20}" x2="${x1}" y2="${y-20}" class="ld"/>`;for(let X=x0;X<=x1+1;X+=24)g+=arrow(X,y-20,X,y-3,'ld','ldf',5);g+=`<text x="${x1+6}" y="${y-16}" class="m q0">q</text>`}
  const b=y+44;let pts=[];for(let k=0;k<=40;k++){const t=k/40;let m;if(c.id==='bp'){const a=.62;m=t<a?t/a:(1-t)/(1-a)}else if(c.id==='bq')m=4*t*(1-t);else if(c.id==='vp')m=-(1-t);else m=-(1-t)*(1-t);pts.push([x0+(x1-x0)*t,b+m*30*(m<0?1:1)])}
  g+=`<line x1="${x0}" y1="${b}" x2="${x1}" y2="${b}" style="stroke:var(--ink)"/><path d="M${x0} ${b}${pts.map(p=>'L'+r2(p[0])+' '+r2(p[1])).join('')}L${x1} ${b}Z" style="fill:var(--cM);fill-opacity:.12;stroke:var(--cM);stroke-width:1.6"/>`;
  return `<svg viewBox="0 0 ${w} ${b+38}">${g}</svg>`}
@@ -4143,7 +4143,7 @@ function popRender(){const pop=$('pop');if(QB()&&typeof POP==='number'){const o=
   // línea 1: letra del punto, tipos de vínculo (también nudo rígido y articulado) y, a la derecha, quitar; línea 2: posición y ángulo
   h=`<p class="pt">${_t('j.vinculo_en',{a:letterAt(P,o.x)})}</p><div class="row ptl"><span class="nm">${letterAt(P,o.x)}</span><span class="tys">${T.map(k=>`<button type="button" class="ib${o.t===k?' on':''}" data-settype="${k}" aria-pressed="${o.t===k}" title="${SUPN[k]}" aria-label="${SUPN[k]}">${ICON[k]}</button>`).join('')}</span>${QB()?`<span class="u qbn">${qTramoTxt(o,P)}</span>`:''}<button class="del" data-del="${o.id}" type="button" aria-label="${_t('j.quitar')}" title="${_t('j.quitar')}">✕</button></div><div class="row prs">${rowSup({...o,_pop:2},P,true).replace(/<button class="del"[^>]*>✕<\/button>/,'').replace('<span class="qbrk"></span>','').replace(/<span class="u qbn"[\s\S]*?<\/span><span class="u" data-dst/,'<span class="u" data-dst')}</div>`}
  else{let rl=rowLd(o);if(QB()&&rl.includes('<span class="seg"')){rl=rl.replace('<span class="qbrk"></span>','');const p=rl.indexOf('<span class="seg"');rl=rl.slice(0,p)+'<span class="qbrk"></span>'+rl.slice(p)}h=`<p class="pt">${o.t==='q'&&o.sh&&o.sh!=='u'?_t('j.carga_triangular'):ADDN[o.t]} ${nmH(o.id)}</p><div class="row">${rl}</div>`}
- pop.style.setProperty('--pc',S.sup.includes(o)?'var(--fins)':o.t==='q'?`var(--q${(LV[o.id]||0)%3})`:'var(--ink)');
+ pop.style.setProperty('--pc',S.sup.includes(o)?'var(--fins)':'var(--q0)');
  pop.innerHTML=h+'<button type="button" class="pcl" data-popclose aria-label="'+_t('j.cerrar')+'">✕</button>';pop.hidden=false;popPlace()}
 let POPOFF=null;// desplazamiento manual de la ventana flotante (se arrastra por su título)
 function popTools(){const pop=$('pop');if(pop.hidden||pop.querySelector('.pur'))return;pop.insertAdjacentHTML('beforeend',`<span class="pur"><button type="button" data-pundo title="${_t('j.deshacer_ctrl_z')}" aria-label="${_t('j.deshacer')}"${HIST.length?'':' disabled'}><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button><button type="button" data-predo title="${_t('j.rehacer_ctrl_y')}" aria-label="${_t('j.rehacer')}"${REDO.length?'':' disabled'}><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button></span>`)}
@@ -4756,7 +4756,7 @@ function qLoadSVG(l,R,free){const sel=!free&&SEL===l.id?' sel':'';let g=free?'<g
   const tx_=ldTx(l),ang=free&&/⊥/.test(tx_)?'':tx_,an=dx>0.2?'end':dx<-0.2?'start':'middle',ty=dy>0.2?tail[1]-8:dy<-0.2?tail[1]+18:tail[1]+5;
   // el rótulo no se monta sobre el de otra carga puntual
   let tx=tail[0]+(an==='end'?-4:an==='start'?4:0),tyy=ty;if(!free){const w=(`${fx(+l.P)} kN${ang}`.length+5)*8.4,x0=an==='end'?tx-w:an==='start'?tx:tx-w/2;for(let it=0;it<6&&QLBL.some(r=>x0<r[2]&&x0+w>r[0]&&Math.abs(tyy-r[1])<18);it++)tyy+=dy<-0.2?18:-18;QLBL.push([x0,tyy,x0+w])}
-  g+=`<text x="${r2(tx)}" y="${r2(tyy)}" text-anchor="${an}" class="lt">${nmS(l.id)} = ${fx(+l.P)} kN${ang}</text>`}
+  g+=`<text x="${r2(tx)}" y="${r2(tyy)}" text-anchor="${an}" class="lt q0">${nmS(l.id)} = ${fx(+l.P)} kN${ang}</text>`}
  else if(l.t==='q'){const q=qObjQ(l),lev=LV[l.id]||0,c='q'+(lev%3),[A0,A1]=qS(q.x1),[B0,B1]=qS(q.x2),gd=q.g,t=[gd.ct,-gd.sn];let[ux,uy]=qScr([q.cx,q.cy]);
   // la banda se dibuja del lado del que viene la carga; si la carga es casi paralela a la barra, hacia su normal
   let o=[-ux,-uy];if(Math.abs(o[0]*t[0]+o[1]*t[1])>0.94){o=[-t[1],t[0]];if(o[1]>0)o=[-o[0],-o[1]]}
@@ -4776,7 +4776,7 @@ function qLoadSVG(l,R,free){const sel=!free&&SEL===l.id?' sel':'';let g=free?'<g
   g+=`<text x="${r2(mx)}" y="${r2(my)}" text-anchor="${an}" class="lt ${c}">${nmS(l.id)}${qLab(l)}${ang}</text>`;
   if(!free)g+=`<rect class="hdl ${c}" data-h="1" x="${r2(T0[0]-5)}" y="${r2(T0[1]-5)}" width="10" height="10" rx="2"/><rect class="hdl ${c}" data-h="2" x="${r2(T1[0]-5)}" y="${r2(T1[1]-5)}" width="10" height="10" rx="2"/>`}
  else{const[X,Y]=qS(+l.x);g+=`<circle cx="${r2(X)}" cy="${r2(Y)}" r="22" fill="transparent"/>`+momSVG(X,Y,Mv(l));const f=qFree(X,Y,34),sx=(f.px-X)/34,an=sx>.5?'start':sx<-.5?'end':'middle';// a un lado de la barra, el texto empieza fuera del arco del momento
-   g+=`<text x="${r2(an==='middle'?f.px:X+Math.sign(sx)*28)}" y="${r2(f.py+4)}" text-anchor="${an}" class="lt">${nmS(l.id)} = ${fx(Math.abs(+l.M))} kN·m</text>`}
+   g+=`<text x="${r2(an==='middle'?f.px:X+Math.sign(sx)*28)}" y="${r2(f.py+4)}" text-anchor="${an}" class="lt q0">${nmS(l.id)} = ${fx(Math.abs(+l.M))} kN·m</text>`}
  return g+'</g>'}
 // vínculo exterior en su punto, con su orientación global (el empotramiento, perpendicular a su barra)
 function qSupSVG(s,X,Y){if(s.t==='gen')return genSVG(s,X,Y,bGQ(s));if(s.t==='emp'){const end=qEndS(+s.x),g=qSegAt(+s.x),d=end?1:-1;let w=`<line x1="${r2(X)}" y1="${r2(Y-26)}" x2="${r2(X)}" y2="${r2(Y+26)}" class="sup" style="stroke-width:2.2"/>`;for(let k=-24;k<=20;k+=8)w+=`<line x1="${r2(X)}" y1="${r2(Y+k)}" x2="${r2(X+8*d)}" y2="${r2(Y+k+7)}" class="hat"/>`;
@@ -5886,9 +5886,9 @@ function qCutSVG(R,g,sm,side,cyc,ARM,QL){ARM=ARM||[];QL=QL||[];const sd=cyc?null
   const dirC=(a,b,x,y)=>Math.abs(a*g.dct+b*g.dsn)<1e-4*Math.hypot(a,b)&&!!qDirecta([Xs,Ys],[x,y],a,b);// perpendicular a la barra: entra entera, sin componentes
   const enO=x=>cyc&&side>0&&Math.hypot(qP(+x)[0]-E.x,qP(+x)[1]-E.y)<1e-6;
   R.PF.forEach(f=>{if(!inPart(f.x)||enO(f.x))return;const[PX,PY]=T(f.X,f.Y);if(f.kind==='re'){f.us.forEach(u=>{if(u.cm||Math.abs(u.v)<1e-9)return;const d=Math.sign(u.v),[dx,dy]=qScr([u.cx*d,u.cy*d]),A_=qArrPts([PX,PY],[dx,dy],Math.abs(u.cx*u.cy)>1e-6?78:46,SG),tip=A_.tip,tl=A_.tl,ld=[A_.lab[0]-PX,A_.lab[1]-PY];const inc=Math.abs(u.cx*u.cy)>1e-6;if(inc&&!dirC(u.cx,u.cy,f.X,f.Y))o+=qDecSVG(tl,tip,`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>`,Math.abs(u.v),null,null,X);o+=arrow(tl[0],tl[1],tip[0],tip[1],'rk','rkf',8)+`<text x="${r2(A_.lab[0]+(!inc&&Math.abs(dy)>0.7?6:0))}" y="${r2(A_.lab[1]+4)}" text-anchor="${!inc&&Math.abs(dy)>0.7?'start':ld[0]<0?'end':'start'}" class="rk">${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan> = ${fx(Math.abs(u.v))} kN</text>`});return}
-   const[dx,dy]=qScr([f.fx,f.fy]),inc=Math.abs(f.fx*f.fy)>1e-6,A_=qArrPts([PX,PY],[dx,dy],inc?78:46,SG),tip=A_.tip,tl=A_.tl,ld=[A_.lab[0]-PX,A_.lab[1]-PY];if(inc&&!dirC(f.fx,f.fy,f.X,f.Y))o+=qDecSVG(tl,tip,nmS(f.l.id),Math.hypot(f.fx,f.fy),null,null,X);o+=arrow(tl[0],tl[1],tip[0],tip[1],'ld lp','ldf',10)+`<text x="${r2(A_.lab[0])}" y="${r2(A_.lab[1]+(ld[1]<-8?-2:ld[1]>8?12:4))}" text-anchor="${Math.abs(ld[0])<8?'middle':ld[0]<0?'end':'start'}" class="lt">${nmS(f.l.id)} = ${fx(Math.hypot(f.fx,f.fy))} kN</text>`});
+   const[dx,dy]=qScr([f.fx,f.fy]),inc=Math.abs(f.fx*f.fy)>1e-6,A_=qArrPts([PX,PY],[dx,dy],inc?78:46,SG),tip=A_.tip,tl=A_.tl,ld=[A_.lab[0]-PX,A_.lab[1]-PY];if(inc&&!dirC(f.fx,f.fy,f.X,f.Y))o+=qDecSVG(tl,tip,nmS(f.l.id),Math.hypot(f.fx,f.fy),null,null,X);o+=arrow(tl[0],tl[1],tip[0],tip[1],'ld lp','ldf',10)+`<text x="${r2(A_.lab[0])}" y="${r2(A_.lab[1]+(ld[1]<-8?-2:ld[1]>8?12:4))}" text-anchor="${Math.abs(ld[0])<8?'middle':ld[0]<0?'end':'start'}" class="lt q0">${nmS(f.l.id)} = ${fx(Math.hypot(f.fx,f.fy))} kN</text>`});
   R.PC.forEach(c=>{if(!inPart(c.x)||enO(c.x))return;const[PX,PY]=T(...qP(c.x));if(c.kind==='re'){if(Math.abs(c.um.v)<1e-9)return;o+=momSVG(PX,PY,Math.sign(c.um.v),'rk','rkf',18)+`<text x="${r2(PX+22)}" y="${r2(PY-18)}" class="rk">${c.um.n[0]}<tspan baseline-shift="sub" font-size="75%">${c.um.n.slice(1)}</tspan> = ${fx(Math.abs(c.um.v))} kN·m</text>`;return}
-   o+=momSVG(PX,PY,Math.sign(c.c),'ld','ldf',16)+`<text x="${r2(PX+20)}" y="${r2(PY-18)}" class="lt">${nmS(c.l.id)} = ${fx(Math.abs(c.c))} kN·m</text>`});
+   o+=momSVG(PX,PY,Math.sign(c.c),'ld','ldf',16)+`<text x="${r2(PX+20)}" y="${r2(PY-18)}" class="lt q0">${nmS(c.l.id)} = ${fx(Math.abs(c.c))} kN·m</text>`});
   // barra tomada sola: esfuerzos del extremo de origen (calculados con el sistema) que el resto de la estructura ejerce sobre la barra, con sentido contrario al positivo
   if(cyc&&side>0){const e0=qSec(R,g,0,1),nE=letterAt(R.P,qFl(g)?g.s1:g.s0),[ex,ey]=T(E.x,E.y),tx=g.dct,ty=-g.dsn,vx0=g.dsn,vy0=g.dct;
    const lbl=(nm,v,u)=>`<tspan>${nm}</tspan><tspan baseline-shift="sub" font-size="75%">${nE}</tspan> = ${fx(v)} ${u}`;
@@ -6017,7 +6017,7 @@ function joints(M,C,RV){const G=C.G,R=C.R,N=M.nodes,n=N.length,Nb=Array(G.length
  const unkAt=k=>[...barsAt(k).filter(g=>Nb[g.i]==null).map(g=>{const[ux,uy]=uAt(g,k);return{kind:'N',i:g.i,n:g.name,ux,uy}}),
   ...R.map((r,j)=>({r,j})).filter(o=>o.r.k===k&&RV[o.j]==null).map(o=>({kind:'R',j:o.j,n:o.r.name,ux:o.r.ux,uy:o.r.uy}))];
  const forcesAt=k=>{let sx=0,sy=0;const known=[];
-  M.F.forEach(f=>{if(f.k===k&&Math.hypot(f.fx,f.fy)>1e-12){sx+=f.fx;sy+=f.fy;known.push({kind:'F',n:f.n,fx:f.fx,fy:f.fy,re:f.re})}});
+  M.F.forEach(f=>{if(f.k===k&&Math.hypot(f.fx,f.fy)>1e-12){sx+=f.fx;sy+=f.fy;known.push({kind:'F',n:f.n,fx:f.fx,fy:f.fy,re:f.re,ifc:f.ifc})}});
   R.forEach((r,j)=>{if(r.k===k&&RV[j]!=null){sx+=RV[j]*r.ux;sy+=RV[j]*r.uy;if(Math.abs(RV[j])>1e-12)known.push({kind:'R',n:r.name,fx:RV[j]*r.ux,fy:RV[j]*r.uy,v:RV[j],ux:r.ux,uy:r.uy})}});
   barsAt(k).forEach(g=>{if(Nb[g.i]!=null){const[ux,uy]=uAt(g,k);sx+=Nb[g.i]*ux;sy+=Nb[g.i]*uy;known.push({kind:'N',i:g.i,n:g.name,v:Nb[g.i],ux,uy,fx:Nb[g.i]*ux,fy:Nb[g.i]*uy})}});
   return{sx,sy,known}};
@@ -6195,8 +6195,8 @@ function trNodeSVG(T,o){const W=240,Hh=240,cx=W/2,cy=Hh/2,L=70,ar=(x1,y1,x2,y2,c
    g+=`<line x1="${r2(ox)}" y1="${r2(oy)}" x2="${r2(ox)}" y2="${cy}" class="trleg" style="stroke:${c}"/><line x1="${r2(ox)}" y1="${r2(oy)}" x2="${cx}" y2="${r2(oy)}" class="trleg" style="stroke:${c}"/>`
    +`<text x="${r2(ox+sx*5)}" y="${r2((oy+cy)/2+4)}" text-anchor="${sx>0?'start':'end'}" class="trlegl" style="fill:${c}">${SEN()} θ</text>`
    +`<text x="${r2((ox+cx)/2)}" y="${r2(oy+(sy>0?-6:14))}" text-anchor="middle" class="trlegl" style="fill:${c}">cos θ</text>`}}};
- o.known.forEach(f=>{if(f.kind==='F')put(f.fx,f.fy,false,f.re?'var(--re)':'var(--ink)',false,`${f.n}`);else if(f.kind==='R')put(f.fx,f.fy,false,'var(--re)',false,f.n);else{if(Math.abs(f.v)<5e-5)return;put(f.ux*Math.sign(f.v),f.uy*Math.sign(f.v),f.v>0,'var(--mut)',false,`N${'<sub>'+f.n+'</sub>'}`,true)}});
- o.U.forEach(u=>put(u.ux,u.uy,true,u.kind==='R'?'var(--re)':'var(--cN)',true,ulab(u),u.kind==='N'));
+ o.known.forEach(f=>{const c=trKC(T,f),en=c==='var(--enl)';if(f.kind!=='N')put(f.fx,f.fy,false,c,en,`${f.n}`);else{if(Math.abs(f.v)<5e-5)return;put(f.ux*Math.sign(f.v),f.uy*Math.sign(f.v),f.v>0,c,false,`N${'<sub>'+f.n+'</sub>'}`,true)}});
+ o.U.forEach(u=>put(u.ux,u.uy,true,u.kind==='R'?(T.M.mixed?'var(--enl)':'var(--re)'):'var(--cN)',true,ulab(u),u.kind==='N'));
  // rótulo del nudo: en la diagonal más alejada de barras y fuerzas
  const dirs=[];G.forEach(b=>{if(b.a===o.k||b.b===o.k){const sg=b.a===o.k?1:-1;dirs.push(Math.atan2(sg*b.uy,sg*b.ux))}});o.known.forEach(f=>{if(f.kind!=='N'&&Math.hypot(f.fx,f.fy)>1e-9)dirs.push(Math.atan2(-f.fy,-f.fx))});
  let bestA=Math.PI/4,bestD=-1;[1,3,5,7].forEach(k=>{const a=k*Math.PI/4,d=Math.min(9,...dirs.map(t=>{let z=Math.abs(a-t)%(2*Math.PI);return z>Math.PI?2*Math.PI-z:z}));if(d>bestD+1e-9){bestD=d;bestA=a}});
@@ -6214,8 +6214,8 @@ function trRot(){const seg=[],R=[],box=[1/0,1/0,-1/0,-1/0],grow=(a,b,c,d)=>{box[
   put(C,t,fs){const w=wd(t,fs)/2+2,h=fs*.62;let best=null;C.forEach(([x,y],i)=>{const r=[x-w,y-h,x+w,y+h];let c=i*.5;R.forEach(q=>{const a=Math.min(r[2],q[2])-Math.max(r[0],q[0]),b=Math.min(r[3],q[3])-Math.max(r[1],q[1]);if(a>0&&b>0)c+=60+a*b});seg.forEach(q=>{const l=cut(q,r);if(l>0)c+=12+l});if(!best||c<best.c)best={c,x,y,r}});R.push(best.r);grow(...best.r);return[best.x,best.y]}}}
 /* polígono de fuerzas cerrado del nudo (método gráfico): las fuerzas, a escala, una a continuación de otra */
 function trPolySVG(T,o){const V=[];
- o.known.forEach(f=>{if(Math.hypot(f.fx,f.fy)>1e-9)V.push({x:f.fx,y:f.fy,c:f.kind==='F'?(f.re?'var(--re)':'var(--ink)'):f.kind==='R'?'var(--re)':'var(--mut)',n:f.kind==='N'?trN(f.n):f.n,v:f.kind==='F'?Math.hypot(f.fx,f.fy):Math.abs(f.v)})});
- o.U.forEach(u=>{if(Math.abs(u.v)>5e-5)V.push({x:u.v*u.ux,y:u.v*u.uy,c:u.kind==='R'?'var(--re)':'var(--cN)',n:ulab(u),v:Math.abs(u.v),nw:1})});
+ o.known.forEach(f=>{if(Math.hypot(f.fx,f.fy)>1e-9)V.push({x:f.fx,y:f.fy,c:trKC(T,f),n:f.kind==='N'?trN(f.n):f.n,v:f.kind==='F'?Math.hypot(f.fx,f.fy):Math.abs(f.v)})});
+ o.U.forEach(u=>{if(Math.abs(u.v)>5e-5)V.push({x:u.v*u.ux,y:u.v*u.uy,c:trKC(T,u),n:ulab(u),v:Math.abs(u.v),nw:1})});
  if(!V.length)return'';let x=0,y=0;const pts=[[0,0]];V.forEach(v=>{x+=v.x;y+=v.y;pts.push([x,y])});
  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),sc=170/Math.max(x1-x0,y1-y0,1e-9);
  const TX=v=>20+(v-x0)*sc+(170-(x1-x0)*sc)/2,TY=v=>20+(y1-v)*sc+(170-(y1-y0)*sc)/2;const cols=new Set(V.map(v=>v.c));
@@ -6255,7 +6255,8 @@ function trHTML(T){const N=T.M.nodes,G=T.G;let h='';
  h+=`<div class="trsec">${trSecHTML(T)}</div>`;return h}
 /* método de las secciones */
 // en una parte articulada separada (T.M.mixed) las incógnitas R son fuerzas de unión y las reacciones de sus vínculos llegan como fuerzas conocidas
-const trExtK=(T,f)=>f.ifc||(f.R&&T.M.mixed)?'enl':f.re||f.R?'re':'ink';
+// color de una fuerza conocida: unión, reacción ya calculada o carga; en las barras, según su signo
+const trExtK=(T,f)=>f.ifc||(f.R&&T.M.mixed)?'enl':f.re||f.R?'p':'q0',trBarC=v=>v<0?'var(--u)':'var(--cN)',trKC=(T,f)=>f.kind==='N'?trBarC(f.v):`var(--${trExtK(T,{...f,R:f.kind==='R'})})`;
 function trSecWhy(T,C){const k=C.ext.map(f=>trExtK(T,f)),re=k.includes('re'),enl=k.includes('enl');
  return re?_t('tu.se_toma_la_parte'):enl?_t('tu.se_toma_la_parte3'):_t('tu.se_toma_la_parte2')}
 // ¿hay algún corte válido por tres barras?
@@ -6380,7 +6381,7 @@ const R_P=()=>points();
 function tmHTML(parts){let h='';
  parts.forEach((q,ix)=>{const T=q.T,M=q.M,nm=M.nodes.map(n=>n.n),ni=q.inter.map(k=>letterAt(R_P(),QGm.vs[k])),no=q.only.map(k=>letterAt(R_P(),QGm.vs[k]));
   const ids=new Set(q.bars.map(g=>g.i)),title=_t('tm.parte_articulada_n',{a:ix+1,b:q.bars.map(g=>qBarName(g,R_P())).join(', ')});
-  const rarr0=[];q.rig.forEach(f=>{if(Math.hypot(f.fx,f.fy)<1e-9)return;rarr0.push({X:f.X,Y:f.Y,fx:f.fx,fy:f.fy,c:f.act?'var(--enl)':f.re?'var(--re)':'var(--ink)',d:!!f.act,L:f.act?48:40,t:`${f.q?'R':f.n} = ${f.act?fx(f.v):fx(Math.hypot(f.fx,f.fy))}`})});
+  const rarr0=[];q.rig.forEach(f=>{if(Math.hypot(f.fx,f.fy)<1e-9)return;rarr0.push({X:f.X,Y:f.Y,fx:f.fx,fy:f.fy,c:f.act?'var(--enl)':f.re?'var(--p)':'var(--q0)',d:!!f.act,L:f.act?48:40,t:`${f.q?'R':f.n} = ${f.act?fx(f.v):fx(Math.hypot(f.fx,f.fy))}`})});
   const ids0=new Set(q.bars.map(g=>g.i)),rb0=new Set(QGm.sg.map(b=>b.i).filter(i=>!ids0.has(i))),rn0=new Set(QGm.sg.filter(b=>!ids0.has(b.i)).flatMap(b=>[b.ia,b.ib]));
   if(q.modeB){const a=q.act[0],ot=q.rig.filter(f=>!f.act),tx=ot.filter(f=>Math.abs(f.fx)>1e-9),ty=ot.filter(f=>Math.abs(f.fy)>1e-9),J=(L,c)=>L.length?L.map(f=>`${f.n} (${fx(f[c])})`).join(' + '):'0';
    h+=`<h3 style="margin:18px 0 6px">${title}</h3><div class="step sk2 tmp"><div><h3>${_t('tm.paso_1_fuerza_de',{a:a.n})}</h3><p>${_t('tm.la_cercha_barras')} ${q.bars.map(g=>qBarName(g,R_P())).join(', ')}${_t('tm.y_la_parte_rigida',{a:a.n,b:a.n,c:a.n,d:a.n})}</p>`+
@@ -6388,7 +6389,7 @@ function tmHTML(parts){let h='';
    `<p>${_t('tm.la_cercha_recibe_la',{a:a.n,b:fx(a.X),c:a.n,d:fx(a.Y)})}</p></div>${tmSVG({bars:rb0,nodes:rn0,arrows:rarr0,aria:_t('tm.parte_rigida_con_la')})}</div>`}
   else h+=`<h3 style="margin:18px 0 6px">${title}</h3>`;
   // 1) separación
-  const arr=[];M.F.forEach(f=>{const P=M.nodes[f.k],k=q.V[f.k];arr.push({X:S.Q.pts[k].x,Y:S.Q.pts[k].y,fx:f.fx,fy:f.fy,c:f.ifc?'var(--enl)':f.re?'var(--re)':'var(--ink)',d:!!f.ifc,t:`${f.n} = ${fx(f.ifc?(f.fx||f.fy):Math.hypot(f.fx,f.fy))}`})});
+  const arr=[];M.F.forEach(f=>{const P=M.nodes[f.k],k=q.V[f.k];arr.push({X:S.Q.pts[k].x,Y:S.Q.pts[k].y,fx:f.fx,fy:f.fy,c:f.ifc?'var(--enl)':f.re?'var(--p)':'var(--q0)',d:!!f.ifc,t:`${f.n} = ${fx(f.ifc?(f.fx||f.fy):Math.hypot(f.fx,f.fy))}`})});
   if(!q.modeB)q.act.forEach(a=>{const P=S.Q.pts[a.k];if(Math.abs(a.X)>1e-9)arr.push({X:P.x,Y:P.y,fx:a.X,fy:0,c:'var(--enl)',d:true,L:48,t:`X<sub>${a.n}</sub> = ${fx(a.X)}`});if(Math.abs(a.Y)>1e-9)arr.push({X:P.x,Y:P.y,fx:0,fy:a.Y,c:'var(--enl)',d:true,L:48,t:`Y<sub>${a.n}</sub> = ${fx(a.Y)}`})});
   h+=`<div class="step sk2 tmp"><div><p>${q.modeB?_t('tm.las_fuerzas_de_union',{a:ni.join(_t('j.y_sep'))}):''}${_t('tm.esta_parte_tiene_barras',{a:M.bars.length,b:ni.join(_t('j.y_sep'))})}${q.modeB?'':` ${_t('tm.se_separa_de_la')} ${q.inter.length>1?_t('tm.dos_componentes'):''} ${_t('tm.que_la_parte_rigida')} ${q.inter.map((k,i)=>_t('tm.x_e_y',{a:ni[i]})).join(_t('j.y_sep'))}.`}</p>`+
    (q.modeB?`<p>${_t('tm.ahora_la_cercha_tiene')}</p>`:`<p>${_t('tm.incognitas_esfuerzos_de_barr',{a:T.info.b,b:T.info.r,c:T.info.b+T.info.r,d:T.info.n,e:T.info.ne})}</p>`)+`<p class="mut">${_t('tm.verde_discontinuo_fuerzas_de')}</p></div>${tmSVG({bars:ids,nodes:new Set(q.V),arrows:arr,aria:_t('tm.parte_articulada_separada_de')})}</div>`;
@@ -6397,7 +6398,7 @@ function tmHTML(parts){let h='';
   h+=`<div class="step"><h3>${_t('tm.esfuerzos_axiles_de_la')}</h3><table class="trt"><thead><tr><th>${_t('tu.barra')}</th><th>N (kN)</th><th>${_t('tu.trabajo')}</th></tr></thead><tbody>${T.G.map((b,i)=>{const v=T.J.N[i];return`<tr><td>${b.name}</td><td class="m">${fx(v)}</td><td>${trWork(v)}</td></tr>`}).join('')}</tbody></table></div>`;
   if(trCanCut(T))h+=`<div class="trsec" data-tm="${ix}">${trSecHTML(T)}</div>`;
   // 3) parte rígida con las acciones
-  const rarr=[];q.rig.forEach(f=>{if(Math.hypot(f.fx,f.fy)<1e-9)return;rarr.push({X:f.X,Y:f.Y,fx:f.fx,fy:f.fy,c:f.act?'var(--enl)':f.re?'var(--re)':'var(--ink)',d:!!f.act,L:f.act?48:40,t:`${f.q?'R':f.n} = ${f.act?fx(f.v):fx(Math.hypot(f.fx,f.fy))}`})});
+  const rarr=[];q.rig.forEach(f=>{if(Math.hypot(f.fx,f.fy)<1e-9)return;rarr.push({X:f.X,Y:f.Y,fx:f.fx,fy:f.fy,c:f.act?'var(--enl)':f.re?'var(--p)':'var(--q0)',d:!!f.act,L:f.act?48:40,t:`${f.q?'R':f.n} = ${f.act?fx(f.v):fx(Math.hypot(f.fx,f.fy))}`})});
   const rb=new Set(QGm.sg.map(b=>b.i).filter(i=>!ids.has(i))),rn=new Set(QGm.sg.filter(b=>!ids.has(b.i)).flatMap(b=>[b.ia,b.ib]));
   const ok=Math.abs(q.res.sx)<1e-6&&Math.abs(q.res.sy)<1e-6&&Math.abs(q.res.sm)<1e-6;
   if(q.modeB)return;

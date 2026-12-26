@@ -55,12 +55,13 @@ A aplicación reproduce o cálculo que fai un estudante a man. Este criterio val
 
 ### Revisión da v.06.3
 
-- **Reaccións paso a paso en todos os exemplos:** cando as ecuacións habituais non abondan, a estrutura sepárase en partes polas súas unións e séguese o camiño con menos operacións.
+- **Reaccións paso a paso en todos os exemplos:** cando as ecuacións habituais non abondan, a estrutura sepárase en subestruturas polas súas unións e séguese o camiño con menos operacións.
 - **Ecuacións sen proxeccións innecesarias:** unha forza paralela ao eixe entra enteira (sen sen 90°), e a que non ten compoñente ou pasa polo punto de momentos non se escribe.
 - **Cargas inclinadas:** debúxanse coa súa resultante e coas súas compoñentes, e os esquemas de momentos inclúen a descomposición e as cotas.
 - **Cargas repartidas:** o valor é sempre por metro de barra (total q·L). Global e Local só indican desde onde se mide o ángulo.
-- **Método das seccións** tamén na parte articulada das estruturas compostas.
+- **Método das seccións** tamén na subestrutura articulada das estruturas compostas.
 - **Aviso** cando a xeometría está preto dunha configuración crítica.
+- **Cores comúns coas outras aplicacións:** cargas en verde azulado, reaccións xa calculadas en violeta, incógnitas en rosa, unións en laranxa descontinuo, tracción en verde e compresión en laranxa avermellado.
 - **«Baleirar»** deixa un pórtico de dous piares e unha viga, sen vínculos nin cargas.
 - **Articulacións:** «Articulada» solta todas as barras do nó, e un momento aplicado xusto nunha articulación pide colocarse a un lado.
 - **Presentación:** rótulos separados nos esquemas e no debuxo, ecuacións completas no móbil e todos os textos traducidos ao cambiar de idioma.
