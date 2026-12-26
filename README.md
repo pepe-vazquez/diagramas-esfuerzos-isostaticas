@@ -4,7 +4,7 @@
 
 Aplicación web interactiva para calcular y dibujar las reacciones, las leyes de esfuerzos y los diagramas de axiles (N), cortantes (V) y momentos flectores (Mf) de estructuras isostáticas planas: vigas, vigas quebradas, pórticos y estructuras de barras. Muestra la resolución paso a paso, para que el estudiantado pueda comprobar un ejercicio resuelto a mano. Se ha preparado como herramienta de aprendizaje para la materia **Fundamentos Físicos para la Arquitectura 1** de la Escuela Técnica Superior de Arquitectura de A Coruña (Universidade da Coruña).
 
-**Abrir la aplicación:** https://pepe-vazquez.github.io/diagramas-esfuerzos-isostaticas/
+**Abrir la aplicación:** https://pepe-vazquez.github.io/diagramas-esfuerzos-isostaticas
 
 La aplicación es un único archivo, `index.html`. No necesita instalación ni conexión a ningún servidor propio y funciona en cualquier navegador actual, en ordenador, tableta o móvil.
 
