@@ -361,12 +361,12 @@ const SEN=()=>LANG==='en'?'sin':'sen';
 // factor de proyección de una fuerza (d: ángulo agudo en grados). Si la fuerza va entera en esa dirección no se escribe nada: ni sen 90° ni cos 0°
 // Momento de una fuerza (fx_, fy_) aplicada a (dx, dy) del punto: el alumno solo puede medir distancias horizontales, verticales o a lo largo de una barra.
 //  · fuerza vertical: por la distancia horizontal; fuerza horizontal: por la vertical;
-//  · fuerza perpendicular a la barra que une el punto con la fuerza (enB): por la distancia medida sobre la barra;
+//  · distancia perpendicular directa (enB), que se mide sobre una barra perpendicular a la fuerza: por esa distancia (ver qDirecta);
 //  · cualquier otra: se proyecta en x e y, y cada componente va con su distancia. Nunca por la distancia perpendicular a la línea de acción.
 // Devuelve los términos {v: momento con signo, tr: '·sen α' o '·cos α', d: distancia, k: 'x' (cota horizontal), 'y' (vertical) o 'b' (sobre la barra)}
 function momC(dx,dy,fx_,fy_,enB){const F=Math.hypot(fx_,fy_),D=Math.hypot(dx,dy),e=8.7e-5*F,M=dx*fy_-dy*fx_;if(F<1e-12||Math.abs(M)<5e-3*F)return[];
  if(Math.abs(fx_)<e)return[{v:M,tr:'',d:Math.abs(dx),k:'x'}];if(Math.abs(fy_)<e)return[{v:M,tr:'',d:Math.abs(dy),k:'y'}];
- if(enB&&Math.abs(dx*fx_+dy*fy_)<1e-4*F*D)return[{v:M,tr:'',d:D,k:'b'}];
+ if(enB&&(enB===2||Math.abs(dx*fx_+dy*fy_)<1e-4*F*D))return[{v:M,tr:'',d:Math.abs(M)/F,k:'b'}];
  const a=Math.atan2(Math.abs(fy_),Math.abs(fx_))*180/Math.PI;return[{v:dx*fy_,tr:PJ('sen',a),d:Math.abs(dx),k:'x'},{v:-dy*fx_,tr:PJ('cos',a),d:Math.abs(dy),k:'y'}].filter(o=>o.d>=5e-3)}
 const PJ=(k,d)=>(k==='cos'?d<.005:d>89.995)?'':`·${k==='cos'?'cos':SEN()} ${fx(d)}°`;
 function _t(k,p){let s=I18N[LANG][k];if(s===undefined)s=I18N.es[k];if(s===undefined)return k;
@@ -4920,6 +4920,10 @@ function qBarDirsAt(P,SG){const D=[];SG.forEach(([a,b])=>{const L=Math.hypot(b[0
 function qArrPts(P,d,len,SG,gap=5){const D=qBarDirsAt(P,SG),pull=D.some(t=>-d[0]*t[0]-d[1]*t[1]>0.85);return pull?{tl:[P[0]+d[0]*gap,P[1]+d[1]*gap],tip:[P[0]+d[0]*(gap+len),P[1]+d[1]*(gap+len)],lab:[P[0]+d[0]*(gap+len+12),P[1]+d[1]*(gap+len+12)]}:{tip:[P[0]-d[0]*gap,P[1]-d[1]*gap],tl:[P[0]-d[0]*(gap+len),P[1]-d[1]*(gap+len)],lab:[P[0]-d[0]*(gap+len+10),P[1]-d[1]*(gap+len+10)]}}
 // ¿los puntos p y q están unidos por barras en línea recta? Entonces su distancia se mide sobre la barra
 function qEnBar(p,q){for(let i=1;i<10;i++){const x=p[0]+(q[0]-p[0])*i/10,y=p[1]+(q[1]-p[1])*i/10;if(!QGm.sg.some(g=>dSeg(x,y,[g.a.x,g.a.y,g.b.x,g.b.y])<1e-4))return false}return true}
+// ¿la distancia perpendicular de O a la fuerza (a,b) aplicada en p es directa? Lo es si se lee sobre las barras sin calcular nada: el pie de la perpendicular
+// está unido a O por barras en línea recta y es el punto de aplicación o el otro extremo de una barra que sigue la recta de acción. Si no, se proyecta en x e y
+function qDirecta(O,p,a,b){const F2=a*a+b*b;if(F2<1e-24)return false;const t=((O[0]-p[0])*a+(O[1]-p[1])*b)/F2,f=[p[0]+t*a,p[1]+t*b],en=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1])<1e-4*Math.max(1,Math.hypot(O[0]-f[0],O[1]-f[1]));
+ return(en(f,p)||S.Q.pts.some(v=>en(f,[v.x,v.y]))&&qEnBar(p,f))&&qEnBar(O,f)?2:false}
 // repartida recortada al intervalo [A,B] (en la parte tomada), como carga trapecial si no es uniforme
 function qClipL(l,A,B){const q=qObjQ(l);if(A<=q.x1+1e-9&&B>=q.x2-1e-9)return l;const w=x=>q.w0+q.k*(x-q.x1),f=q.fac||1;return q.sh==='u'?{...l,x1:A,x2:B}:{...l,x1:A,x2:B,sh:'tz',q0:w(A)/f,q1:w(B)/f}}
 // resultante de una repartida en [A,B]: flecha discontinua en su centro de gravedad, con su valor
@@ -4965,7 +4969,7 @@ function qCmpSVG(P,fx_,fy_,eje,c){const F=Math.hypot(fx_,fy_);if(Math.abs(fx_)<1
  return arrow(tl[0],tl[1],P[0],P[1],'rq '+c,'rqf '+c,7)+`<text x="${r2(tl[0]+(eje==='x'?-sg*4:0))}" y="${r2(tl[1]+(eje==='x'?4:sg<0?-5:13))}" text-anchor="${eje==='y'?'middle':sg>0?'end':'start'}" class="rqt cmp ${c}" style="font-weight:700">${fx(F)}·${eje==='y'?SEN():'cos'} ${fx(Math.atan2(Math.abs(fy_),Math.abs(fx_))*180/Math.PI)}° = ${fx(Math.abs(v))} kN</text>`}
 function qFreeSVG(R,xO,known,pt,nocot,eje){const P=points(),inP=x=>qInPart(pt,x);let g='',arm='';const DU=new Set(),SGF=QGm.sg.map(h=>[[QX(h.a.x),QY(h.a.y)],[QX(h.b.x),QY(h.b.y)]]);const ST={},O=xO!=null?qS(xO):null;ST.band=R.Q.some(q=>qQIn(pt,q));const atH=x=>pt.hs?pt.hs.some(h=>Math.abs(x-h)<1e-9):Math.abs(x-pt.h)<1e-9,US=pt&&pt.us?[...R.U.filter(u=>inP(u.x)),...pt.us]:R.U.filter(u=>inP(u.x)),isK=u=>u.sg?u.kn:!!(known&&known.has(u));ST.pts=R.P.filter(x=>!pt||inP(x)||atH(x)).map(qS);
  // cotas de los brazos de una fuerza; devuelve si hay que dibujar sus componentes
- const arms=(X,Y,a,b,P_,u)=>{const[X0,Y0]=qP(xO),L=momC(X-X0,Y-Y0,a,b,qEnBar([X0,Y0],[X,Y]));L.forEach(o=>arm+=qArmDim(O,P_,o.k==='x'?[0,Math.sign(u[1])]:o.k==='y'?[Math.sign(u[0]),0]:u,fm2(o.d),ST));return L.some(o=>o.tr)};
+ const arms=(X,Y,a,b,P_,u)=>{const[X0,Y0]=qP(xO),L=momC(X-X0,Y-Y0,a,b,qDirecta([X0,Y0],[X,Y],a,b));L.forEach(o=>arm+=qArmDim(O,P_,o.k==='x'?[0,Math.sign(u[1])]:o.k==='y'?[Math.sign(u[0]),0]:u,fm2(o.d),ST));return L.some(o=>o.tr)};
  (pt&&pt.pcs?[...QGm.sg.map(s=>({...s,off:1})),...pt.pcs.map(p=>{const[ax,ay]=qP(p.a),[bx,by]=qP(p.b);return{a:p.a===p.g.s0?p.g.a:{x:ax,y:ay},b:p.b===p.g.s1?p.g.b:{x:bx,y:by},on:1}})]:QGm.sg).forEach(s=>{if(s.off&&pt.pcs.some(p=>p.g.i===s.i&&p.a===s.s0&&p.b===s.s1))return;const on=!pt||s.on||(!s.off&&inP((s.s0+s.s1)/2));g+=`<line x1="${r2(QX(s.a.x))}" y1="${r2(QY(s.a.y))}" x2="${r2(QX(s.b.x))}" y2="${r2(QY(s.b.y))}" ${on?'class="beam"':'style="stroke:var(--line);stroke-width:2;stroke-dasharray:5 4"'}/>`});
  S.Q.pts.forEach((v,k)=>{if(QGm.deg[k]<2)return;if(pt&&!inP(QGm.vs[k])&&!atH(QGm.vs[k]))return;const o=S.sup.find(o=>(o.t==='nudo'||o.t==='art')&&Math.abs(+o.x-QGm.vs[k])<1e-6);g+=o&&o.t==='art'?`<circle cx="${r2(QX(v.x))}" cy="${r2(QY(v.y))}" r="6" class="art"/>`:'';
   if(o&&o.t==='nudo'&&qRelIdx(k)){const X=QX(v.x),Y=QY(v.y);g+=(qRelPlan(k).solo?'':`<rect x="${r2(X-4)}" y="${r2(Y-4)}" width="8" height="8" class="nud"/>`)+qRelMarks(k,X,Y)}});
@@ -5104,7 +5108,7 @@ function rpHTML(R,pl){const{M,L,val}=pl,{V,mc,X}=M,P=R.P,full=2**M.nm-1,known=ne
   const Qs=new Map();q.T.forEach(t=>{if(t.x.t==='Q'){const g=Qs.get(t.x.q);if(g){g.a=Math.min(g.a,t.x.a);g.b=Math.max(g.b,t.x.b)}else Qs.set(t.x.q,{a:t.x.a,b:t.x.b})}});
   const F=q.T.filter(t=>t.x.t==='F').map(t=>({...t,m:Math.hypot(t.fx,t.fy),y:nmH(t.x.f.l.id)})).map(t=>({...t,n:fx(t.m)}));
   Qs.forEach((g,o)=>{const r=qR(o,g.a,g.b),[X0,Y0]=qP(r.xc),all=g.a<=o.x1+1e-6&&g.b>=o.x2-1e-6&&o.sh!=='tz',ln=fm2(o.len*o.fac)+(o.tri?'/2':''),m=Math.abs(r.R)*Math.hypot(o.cx,o.cy);if(m<1e-12)return;F.push({X:X0,Y:Y0,fx:o.cx*r.R,fy:o.cy*r.R,m,y:all?`${nmH(o.l.id)}·${ln}`:fx(m),n:all?`${fx(+o.l.q)}·${ln}`:fx(m)})});
-  const mv=(X,Y,a,b)=>momC(X-O.X,Y-O.Y,a,b,qEnBar([O.X,O.Y],[X,Y])).map(o=>({v:o.v,s:`${o.tr}·${fm2(o.d)}`}));
+  const mv=(X,Y,a,b)=>momC(X-O.X,Y-O.Y,a,b,qDirecta([O.X,O.Y],[X,Y],a,b)).map(o=>({v:o.v,s:`${o.tr}·${fm2(o.d)}`}));
   F.forEach(f=>{if(q.kind==='m'){mv(f.X,f.Y,f.fx,f.fy).forEach(o=>T.push({v:o.v,y:f.y+o.s,n:f.n+o.s}));return}const v=cQ(f.fx,f.fy);if(Math.abs(v)<1e-6*f.m)return;const s=ob(f.fx,f.fy);T.push({v,y:f.y+s,n:f.n+s})});
   if(q.kind==='m')q.T.forEach(t=>{if(t.c!=null)T.push({v:t.c,y:nmH(t.x.c.l.id),n:fx(Math.abs(t.c))})});
   q.c.forEach((c,i)=>{const w=q.W.find(w=>w.i===i),ps=q.kind==='m'&&!V[i].cm?mv(w.a.X,w.a.Y,w.a.cx*w.g,w.a.cy*w.g):null,s=V[i].cm||ps?'':ob(w.a.cx,w.a.cy);if(ps){ps.forEach(o=>T.push({v:o.v,y:nam(i)+o.s,n:(known.has(i)?kv(i):nam(i))+o.s}));return}T.push({v:c,y:nam(i)+s,n:(known.has(i)?kv(i):nam(i))+s})});return T};
@@ -5150,7 +5154,7 @@ function reacStepsQ(R){const el=$('reac');if(!R.ok){el.innerHTML=_t('j.corrige_l
   if(full&&q.sh!=='tz'){const t=qTx(q);return{r,F,y:t.y,n:t.n}}const v=fx(F);return{r,F,y:v,n:v}};
  // momentos respecto a (X0, Y0) de las fuerzas con s entre lo y hi: ver momC
  const momT=(xp,pt)=>{const T=[],us=[],[X0,Y0]=qP(xp),inS=x=>qInPart(pt,x);
-  const mL=(X,Y,a,b,n,y)=>momC(X-X0,Y-Y0,a,b,qEnBar([X0,Y0],[X,Y])).forEach(o=>{const s=`${o.tr}·${fm2(o.d)}`;T.push({v:o.v,n:n+s,y:y+s})});
+  const mL=(X,Y,a,b,n,y)=>momC(X-X0,Y-Y0,a,b,qDirecta([X0,Y0],[X,Y],a,b)).forEach(o=>{const s=`${o.tr}·${fm2(o.d)}`;T.push({v:o.v,n:n+s,y:y+s})});
   R.F.forEach(f=>{if(inS(f.x))mL(f.X,f.Y,f.fx,f.fy,fx(Math.hypot(f.fx,f.fy)),nmH(f.l.id))});
   R.Q.forEach(q=>{const iv=qQIn(pt,q);if(!iv)return;const t=qRes(q,iv[0],iv[1]);if(Math.abs(t.r.R)<1e-12)return;const[X,Y]=qP(t.r.xc);mL(X,Y,q.cx*t.r.R,q.cy*t.r.R,t.n,t.y)});
   R.C.forEach(c=>{if(inS(c.x))T.push({v:c.c,n:fx(Math.abs(c.c)),y:nmH(c.l.id)})});
@@ -5158,7 +5162,7 @@ function reacStepsQ(R){const el=$('reac');if(!R.ok){el.innerHTML=_t('j.corrige_l
   if(pt)R.C.forEach(c=>{if(inS(c.x))return;const[X,Y]=qP(c.x);if(Math.hypot(X-X0,Y-Y0)>1e-6)return;let m=0,k=1;const ad=(v,F)=>{m+=v;k=Math.max(k,Math.abs(F))};
    R.F.forEach(f=>{if(inS(f.x))ad((f.X-X0)*f.fy-(f.Y-Y0)*f.fx,Math.hypot(f.fx,f.fy))});R.Q.forEach(q=>{const iv=qQIn(pt,q);if(!iv)return;const r=qR(q,iv[0],iv[1]),[x,y]=qP(r.xc);ad(((x-X0)*q.cy-(y-Y0)*q.cx)*r.R,r.R)});R.C.forEach(o=>{if(inS(o.x))m+=o.c});R.U.forEach(u=>{if(inS(u.x))ad(u.cm?u.v:((u.X-X0)*u.cy-(u.Y-Y0)*u.cx)*u.v,u.v)});
    if(Math.abs(m)>1e-6*k&&Math.abs(m+c.c)<1e-6*k)T.push({v:c.c,n:fx(Math.abs(c.c)),y:nmH(c.l.id)})});
-  R.U.forEach(u=>{if(!inS(u.x))return;if(u.cm){T.push({v:1,n:known.has(u)?kv(u):un(u),y:un(u)});us.push(u);return}const m=momC(u.X-X0,u.Y-Y0,u.cx,u.cy,qEnBar([X0,Y0],[u.X,u.Y]));m.forEach(o=>{const s=`${o.tr}·${fm2(o.d)}`;T.push({v:o.v,n:(known.has(u)?kv(u):un(u))+s,y:un(u)+s})});if(m.length)us.push(u)});
+  R.U.forEach(u=>{if(!inS(u.x))return;if(u.cm){T.push({v:1,n:known.has(u)?kv(u):un(u),y:un(u)});us.push(u);return}const m=momC(u.X-X0,u.Y-Y0,u.cx,u.cy,qDirecta([X0,Y0],[u.X,u.Y],u.cx,u.cy));m.forEach(o=>{const s=`${o.tr}·${fm2(o.d)}`;T.push({v:o.v,n:(known.has(u)?kv(u):un(u))+s,y:un(u)+s})});if(m.length)us.push(u)});
   return{T,us}};
  const solve=us=>{const nw=us.filter(u=>!known.has(u));if(nw.length!==1)return'';const u=nw[0];known.add(u);return `<div class="eq res">${unR(u.n)} = <span class="rv">${fx(u.v)} ${unit(u)}</span></div>`};
  const fig=(xO,pt,eje)=>{const V0=QV,p=S.Q.pts,xs=p.map(v=>v.x),ys=p.map(v=>v.y),w=Math.max(...xs)-Math.min(...xs),hh=Math.max(...ys)-Math.min(...ys),K=Math.min(330/Math.max(w,1e-6),220/Math.max(hh,1e-6),80);QV={K,ox:-Math.min(...xs)*K,oy:Math.max(...ys)*K};
@@ -5798,19 +5802,22 @@ function qTramos(R){const el=$('tramos');if(!R.ok||!R.EL){el.innerHTML=R.ok?_t('
    if(!cyc){const sf=qSideForces(R,g,sm);side=sf.nR<sf.nL?-1:1;F=side>0?sf.L:sf.R}else F=qCycForces(R,g,sm);
    const sg=side>0?1:-1;// lado izquierdo: N = −Σ∥ ; derecho: N = +Σ∥
    const PAR=[],PER=[],MOM=[],ARM=[],QL=[],NOTE=[];
+   // fuerza inclinada perpendicular a la barra: entera en el cortante y, en el momento, por la distancia medida sobre la barra
+   const dirB=(y,fxv,fyv,X,Y)=>{const F_=Math.hypot(fxv,fyv);if(F_<1e-12||hor||ver||Math.abs(fxv*g.dct+fyv*g.dsn)>1e-4*F_)return false;const u=(X-A0.x)*g.dct+(Y-A0.y)*g.dsn,f=[A0.x+u*g.dct,A0.y+u*g.dsn];if(u<-1e-6||u>g.len+1e-6||!qDirecta(qBarXY(g,sm),[X,Y],fxv,fyv))return false;
+    const b1=Math.sign(-fxv*g.dsn+fyv*g.dct),d=u-sm,at=d>0?`(${fm2(u)} − s)`:u<1e-6?'s':`(s − ${fm2(u)})`;PER.push([b1,y]);MOM.push([b1*Math.sign(d),`${y}·${at}`]);if(at!=='s')ARM.push({X:f[0],Y:f[1],k:'b',t:at});return true};
    const comp2=(sx,sy,fxv,fyv,X,Y)=>{// componentes globales con sus símbolos
     if(Math.abs(fxv)>1e-12){const s0=Math.sign(fxv);if(!ver)PAR.push([s0*Math.sign(c)||s0,hor?sx:`${sx}·${cosT}`]);if(!hor)PER.push([-s0*Math.sign(sn),ver?sx:`${sx}·${senT}`]);const[as,at]=qArm(Y-A0.y,-sn,senT);if(as){MOM.push([-s0*as,`${sx}·${at}`]);ARM.push({X,Y,k:'x',t:at})}}
     if(Math.abs(fyv)>1e-12){const s0=Math.sign(fyv);if(!hor)PAR.push([s0*Math.sign(sn),ver?sy:`${sy}·${senT}`]);if(!ver)PER.push([s0*sc_,hor?sy:`${sy}·${cosT}`]);const[as,at]=qArm(X-A0.x,-c,cosT);if(as){MOM.push([s0*as,`${sy}·${at}`]);ARM.push({X,Y,k:'y',t:at})}}};
    const sym=(l,cc)=>symF(l,cc);
-   if(F){F.Fs.forEach(f=>{if(f.kind==='re'){f.us.forEach(u=>{if(u.cm)return;const cr=u.cx*sn-u.cy*c;if(u.k==='b'&&Math.abs(cr)<1e-9){const dt=u.cx*c+u.cy*sn,[X_,Y_]=[f.X,f.Y],off=Math.abs((X_-A0.x)*sn-(Y_-A0.y)*c);if(off<1e-6){PAR.push([Math.sign(dt),unS(u)]);return}}comp2(symU(u,'x'),symU(u,'y'),u.cx,u.cy,f.X,f.Y)});return}
+   if(F){F.Fs.forEach(f=>{if(f.kind==='re'){f.us.forEach(u=>{if(u.cm)return;const cr=u.cx*sn-u.cy*c;if(u.k==='b'&&Math.abs(cr)<1e-9){const dt=u.cx*c+u.cy*sn,[X_,Y_]=[f.X,f.Y],off=Math.abs((X_-A0.x)*sn-(Y_-A0.y)*c);if(off<1e-6){PAR.push([Math.sign(dt),unS(u)]);return}}if(!dirB(unS(u),u.cx,u.cy,f.X,f.Y))comp2(symU(u,'x'),symU(u,'y'),u.cx,u.cy,f.X,f.Y)});return}
      const l=f.l;if(l.ref==='b'){const hg=qSegAt(+l.x);if(hg.i===g.i){const[a1,b1]=comp({P:+l.P,dir:l.dir||'d',a:l.a??60}).map(v=>v*rv);if(Math.abs(a1)>1e-12)PAR.push([Math.sign(a1),sym(l,'x')]);if(Math.abs(b1)>1e-12){PER.push([Math.sign(b1),sym(l,'y')]);const d=qS2sc(g,+l.x)-sm;MOM.push([Math.sign(b1)*Math.sign(d),`${sym(l,'y')}·${d>0?`(${fm2(qS2sc(g,+l.x))} − s)`:`(s − ${fm2(qS2sc(g,+l.x))})`}`])}return}
-      comp2(fx(Math.abs(f.fx)),fx(Math.abs(f.fy)),f.fx,f.fy,f.X,f.Y);return}
-     comp2(sym(l,'x'),sym(l,'y'),f.fx,f.fy,f.X,f.Y)});
+      if(!dirB(nmH(l.id)+(l._f||''),f.fx,f.fy,f.X,f.Y))comp2(fx(Math.abs(f.fx)),fx(Math.abs(f.fy)),f.fx,f.fy,f.X,f.Y);return}
+     if(!dirB(nmH(l.id)+(l._f||''),f.fx,f.fy,f.X,f.Y))comp2(sym(l,'x'),sym(l,'y'),f.fx,f.fy,f.X,f.Y)});
     F.Cs.forEach(cc=>{if(Math.abs(cc.c)<1e-12)return;MOM.push([cc.kind==='re'?1:Math.sign(cc.c),cc.kind==='re'?unS(cc.um):nmH(cc.l.id)])});
-    F.Qs.forEach(({q,A,B,part})=>{if((q.fac??1)<1e-9)return;const nm=nmH(q.l.id),loc=q.l.ref==='b'&&q.g.i===g.i;
+    F.Qs.forEach(({q,A,B,part})=>{if((q.fac??1)<1e-9)return;const nm=nmH(q.l.id),loc=q.g.i===g.i&&(q.l.ref==='b'||(q.fac??1)===1&&!hor&&!ver&&Math.abs(q.cx*g.dct+q.cy*g.dsn)<1e-4*Math.hypot(q.cx,q.cy));
      if(!part||q.g.i!==g.i){const{R:Rq,xc}=qR(q,A,B),[X,Y]=qP(xc),Lq=(B-A)*(q.fac||1),sh=q.sh,tr=sh==='tr'||sh==='tl',Rs=sh==='tz'?fx(Math.abs(Rq)):`${nm}·${fm2(Lq)}${tr?'/2':''}`;QL.push({q,A,B,lab:`${sh==='tz'?'R':Rs} = ${fx(Math.abs(Rq)*Math.hypot(q.cx,q.cy))} kN`});
       if(loc){if(Math.abs(q.cy*0)>1){}const[a1,b1]=[q.cx*g.dct+q.cy*g.dsn,-q.cx*g.dsn+q.cy*g.dct];const lb=Math.atan2(Math.abs(b1),Math.abs(a1))*180/Math.PI,fa=PJ('cos',lb),fb=PJ('sen',lb);if(Math.abs(a1)>8.7e-5)PAR.push([Math.sign(a1*Rq),Rs+fa]);if(Math.abs(b1)>8.7e-5){PER.push([Math.sign(b1*Rq),Rs+fb]);const d=qS2sc(g,xc)-sm;MOM.push([Math.sign(b1*Rq)*Math.sign(d),`${Rs}${fb}·${d>0?`(${fm2(qS2sc(g,xc))} − s)`:`(s − ${fm2(qS2sc(g,xc))})`}`])}return}
-      const ax=Math.abs(q.cx)<1e-9||Math.abs(q.cy)<1e-9;const qi=Math.atan2(Math.abs(q.cy),Math.abs(q.cx))*180/Math.PI;comp2(Rs+(ax?'':PJ('cos',qi)),Rs+(ax?'':PJ('sen',qi)),q.cx*Rq,q.cy*Rq,X,Y);return}
+      if(dirB(Rs,q.cx*Rq,q.cy*Rq,X,Y))return;const ax=Math.abs(q.cx)<1e-9||Math.abs(q.cy)<1e-9,qi=Math.atan2(Math.abs(q.cy),Math.abs(q.cx))*180/Math.PI;comp2(Rs+(ax?'':PJ('cos',qi)),Rs+(ax?'':PJ('sen',qi)),q.cx*Rq,q.cy*Rq,X,Y);return}
      // repartida que llega a la sección: tramo cargado de longitud u
      const c1=qS2sc(g,fl?B:A),c2=qS2sc(g,fl?A:B),U=side>0?(c1<1e-9?'s':`(s − ${fm2(c1)})`):`(${fm2(c2)} − s)`,uni=q.sh==='u';
       let wFr=0,kkr=0;if(!uni){const fc=q.fac||1,secB=B<q.x2-1e-9,far=secB?A:B,wf=q.w0+q.k*(far-q.x1),kt=secB?q.k:-q.k;wFr=wf/fc;kkr=kt/(fc*fc)}// carga no uniforme: intensidad en el extremo lejano de la corte y variación hacia la sección
@@ -5872,13 +5879,14 @@ function qCutSVG(R,g,sm,side,cyc,ARM,QL){ARM=ARM||[];QL=QL||[];const sd=cyc?null
   // articulaciones y nudos de la parte
   S.Q.pts.forEach((v,k)=>{if(QGm.deg[k]<2)return;const sv=QGm.vs[k];if(!inPart(sv)&&!(Math.abs(v.x-E.x)<1e-9&&Math.abs(v.y-E.y)<1e-9))return;const ob=S.sup.find(o=>(o.t==='nudo'||o.t==='art')&&Math.abs(+o.x-sv)<1e-6);if(ob&&ob.t==='art')o+=`<circle cx="${r2(QX(v.x))}" cy="${r2(QY(v.y))}" r="6" class="art"/>`;else if(ob&&ob.t==='nudo'&&qRelPlan(k)&&qRelPlan(k).solo)o+=`<circle cx="${r2(QX(v.x))}" cy="${r2(QY(v.y))}" r="6" class="art"/>`});
   // repartidas de la parte: banda rellena y resultante con su valor
-  ST.band=QL.length>0||cyc&&R.Q.some(q=>q.g.i===g.i);const noLab=t=>t.replace(/<text[^>]*class="lt q\d"[^>]*>[\s\S]*?<\/text>/,'');QL.forEach(({q,A,B,lab})=>{o+=noLab(qLoadSVG(qClipL(q.l,A,B),R,true));const rs=qResSVG(q,A,B,lab,1);if(rs)o+=rs.svg+qDecSVG(rs.tl,rs.tip,lab.split(' = ')[0].replace(/<sub>(.*?)<\/sub>/g,'<tspan baseline-shift="sub" font-size="75%">$1</tspan>'),null,null,q.l.ref==='b'&&q.g.i===g.i?[g.dct,-g.dsn]:null,X)});
+  ST.band=QL.length>0||cyc&&R.Q.some(q=>q.g.i===g.i);const noLab=t=>t.replace(/<text[^>]*class="lt q\d"[^>]*>[\s\S]*?<\/text>/,'');QL.forEach(({q,A,B,lab})=>{o+=noLab(qLoadSVG(qClipL(q.l,A,B),R,true));const rs=qResSVG(q,A,B,lab,1);if(rs)o+=rs.svg+qDecSVG(rs.tl,rs.tip,lab.split(' = ')[0].replace(/<sub>(.*?)<\/sub>/g,'<tspan baseline-shift="sub" font-size="75%">$1</tspan>'),null,null,q.g.i===g.i&&(q.l.ref==='b'||Math.abs(q.cx*g.dct+q.cy*g.dsn)<1e-4*Math.hypot(q.cx,q.cy))?[g.dct,-g.dsn]:null,X)});
   if(cyc&&!QL.length)R.Q.forEach(q=>{if(q.g.i!==g.i)return;const sc=qSc2s(g,sm),A=side>0===!qFl(g)?q.x1:Math.max(q.x1,sc),B=side>0===!qFl(g)?Math.min(q.x2,sc):q.x2;if(B-A<1e-9)return;o+=noLab(qLoadSVG(qClipL(q.l,A,B),R,true));const r=qR(q,A,B),rs=qResSVG(q,A,B,`R = ${fx(Math.abs(r.R)*Math.hypot(q.cx,q.cy))} kN`);if(rs)o+=rs.svg});
   // fuerzas puntuales y reacciones (con su sentido real y su valor)
   // barra tomada sola: lo que actúa en su origen (reacción o carga del nudo) ya está en los esfuerzos de ese extremo
+  const dirC=(a,b,x,y)=>Math.abs(a*g.dct+b*g.dsn)<1e-4*Math.hypot(a,b)&&!!qDirecta([Xs,Ys],[x,y],a,b);// perpendicular a la barra: entra entera, sin componentes
   const enO=x=>cyc&&side>0&&Math.hypot(qP(+x)[0]-E.x,qP(+x)[1]-E.y)<1e-6;
-  R.PF.forEach(f=>{if(!inPart(f.x)||enO(f.x))return;const[PX,PY]=T(f.X,f.Y);if(f.kind==='re'){f.us.forEach(u=>{if(u.cm||Math.abs(u.v)<1e-9)return;const d=Math.sign(u.v),[dx,dy]=qScr([u.cx*d,u.cy*d]),A_=qArrPts([PX,PY],[dx,dy],Math.abs(u.cx*u.cy)>1e-6?78:46,SG),tip=A_.tip,tl=A_.tl,ld=[A_.lab[0]-PX,A_.lab[1]-PY];const inc=Math.abs(u.cx*u.cy)>1e-6;if(inc)o+=qDecSVG(tl,tip,`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>`,Math.abs(u.v),null,null,X);o+=arrow(tl[0],tl[1],tip[0],tip[1],'rk','rkf',8)+`<text x="${r2(A_.lab[0]+(!inc&&Math.abs(dy)>0.7?6:0))}" y="${r2(A_.lab[1]+4)}" text-anchor="${!inc&&Math.abs(dy)>0.7?'start':ld[0]<0?'end':'start'}" class="rk">${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan> = ${fx(Math.abs(u.v))} kN</text>`});return}
-   const[dx,dy]=qScr([f.fx,f.fy]),inc=Math.abs(f.fx*f.fy)>1e-6,A_=qArrPts([PX,PY],[dx,dy],inc?78:46,SG),tip=A_.tip,tl=A_.tl,ld=[A_.lab[0]-PX,A_.lab[1]-PY];if(inc)o+=qDecSVG(tl,tip,nmS(f.l.id),Math.hypot(f.fx,f.fy),null,null,X);o+=arrow(tl[0],tl[1],tip[0],tip[1],'ld lp','ldf',10)+`<text x="${r2(A_.lab[0])}" y="${r2(A_.lab[1]+(ld[1]<-8?-2:ld[1]>8?12:4))}" text-anchor="${Math.abs(ld[0])<8?'middle':ld[0]<0?'end':'start'}" class="lt">${nmS(f.l.id)} = ${fx(Math.hypot(f.fx,f.fy))} kN</text>`});
+  R.PF.forEach(f=>{if(!inPart(f.x)||enO(f.x))return;const[PX,PY]=T(f.X,f.Y);if(f.kind==='re'){f.us.forEach(u=>{if(u.cm||Math.abs(u.v)<1e-9)return;const d=Math.sign(u.v),[dx,dy]=qScr([u.cx*d,u.cy*d]),A_=qArrPts([PX,PY],[dx,dy],Math.abs(u.cx*u.cy)>1e-6?78:46,SG),tip=A_.tip,tl=A_.tl,ld=[A_.lab[0]-PX,A_.lab[1]-PY];const inc=Math.abs(u.cx*u.cy)>1e-6;if(inc&&!dirC(u.cx,u.cy,f.X,f.Y))o+=qDecSVG(tl,tip,`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>`,Math.abs(u.v),null,null,X);o+=arrow(tl[0],tl[1],tip[0],tip[1],'rk','rkf',8)+`<text x="${r2(A_.lab[0]+(!inc&&Math.abs(dy)>0.7?6:0))}" y="${r2(A_.lab[1]+4)}" text-anchor="${!inc&&Math.abs(dy)>0.7?'start':ld[0]<0?'end':'start'}" class="rk">${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan> = ${fx(Math.abs(u.v))} kN</text>`});return}
+   const[dx,dy]=qScr([f.fx,f.fy]),inc=Math.abs(f.fx*f.fy)>1e-6,A_=qArrPts([PX,PY],[dx,dy],inc?78:46,SG),tip=A_.tip,tl=A_.tl,ld=[A_.lab[0]-PX,A_.lab[1]-PY];if(inc&&!dirC(f.fx,f.fy,f.X,f.Y))o+=qDecSVG(tl,tip,nmS(f.l.id),Math.hypot(f.fx,f.fy),null,null,X);o+=arrow(tl[0],tl[1],tip[0],tip[1],'ld lp','ldf',10)+`<text x="${r2(A_.lab[0])}" y="${r2(A_.lab[1]+(ld[1]<-8?-2:ld[1]>8?12:4))}" text-anchor="${Math.abs(ld[0])<8?'middle':ld[0]<0?'end':'start'}" class="lt">${nmS(f.l.id)} = ${fx(Math.hypot(f.fx,f.fy))} kN</text>`});
   R.PC.forEach(c=>{if(!inPart(c.x)||enO(c.x))return;const[PX,PY]=T(...qP(c.x));if(c.kind==='re'){if(Math.abs(c.um.v)<1e-9)return;o+=momSVG(PX,PY,Math.sign(c.um.v),'rk','rkf',18)+`<text x="${r2(PX+22)}" y="${r2(PY-18)}" class="rk">${c.um.n[0]}<tspan baseline-shift="sub" font-size="75%">${c.um.n.slice(1)}</tspan> = ${fx(Math.abs(c.um.v))} kN·m</text>`;return}
    o+=momSVG(PX,PY,Math.sign(c.c),'ld','ldf',16)+`<text x="${r2(PX+20)}" y="${r2(PY-18)}" class="lt">${nmS(c.l.id)} = ${fx(Math.abs(c.c))} kN·m</text>`});
   // barra tomada sola: esfuerzos del extremo de origen (calculados con el sistema) que el resto de la estructura ejerce sobre la barra, con sentido contrario al positivo
@@ -5890,7 +5898,7 @@ function qCutSVG(R,g,sm,side,cyc,ARM,QL){ARM=ARM||[];QL=QL||[];const sd=cyc?null
    one(e0.N,tx,ty,'cN');one(e0.V,vx0,vy0,'cV');
    if(Math.abs(e0.M)>1e-9)o+=momSVG(ex,ey,-Math.sign(e0.M),'ld cM','ldf cM',16)+`<text x="${r2(ex+(g.dsn<-.5?22:-4))}" y="${r2(ey+(g.dsn<-.5?36:g.dsn>.6&&g.dct>.1?70:50))}" text-anchor="${g.dsn<-.5?'start':'end'}" style="font-weight:700;fill:var(--cM)">${lbl('Mf',e0.M,'kN·m')}</text>`}
   // brazos hasta la sección (los mismos que en ΣM)
-  const seen=new Set(['s',`${fm2(g.len)} − s`].map(t=>'y|'+t+'|'+fx(0)));ARM.forEach(a=>{const tt=a.t.replace(/^\((.*)\)$/,'$1');if(tt==='s'||tt===`${fm2(g.len)} − s`){const[ax_,ay_]=T(a.X,a.Y);if(Math.abs((ax_-X)*g.dsn+(ay_-Y)*g.dct)<2)return}const key=a.k+'|'+a.t+'|'+fx(a.k==='y'?a.X:a.Y);if(seen.has(key))return;seen.add(key);arm+=qArmDim([X,Y],T(a.X,a.Y),a.k==='y'?[0,1]:[1,0],a.t,ST)});
+  const seen=new Set(['s',`${fm2(g.len)} − s`].map(t=>'y|'+t+'|'+fx(0)));ARM.forEach(a=>{const tt=a.t.replace(/^\((.*)\)$/,'$1');if(tt==='s'||tt===`${fm2(g.len)} − s`){const[ax_,ay_]=T(a.X,a.Y);if(Math.abs((ax_-X)*g.dsn+(ay_-Y)*g.dct)<2)return}const key=a.k+'|'+a.t+'|'+fx(a.k==='y'?a.X:a.Y);if(seen.has(key))return;seen.add(key);arm+=qArmDim([X,Y],T(a.X,a.Y),a.k==='y'?[0,1]:a.k==='b'?[g.dsn,g.dct]:[1,0],a.t,ST)});
   // cota de s a lo largo de la barra, por el lado de los valores positivos (el monigote está en el otro)
   {const[ax,ay]=T(A0.x,A0.y),[bx,by]=T(B0.x,B0.y),L_=Math.hypot(bx-ax,by-ay)||1,t=[(bx-ax)/L_,(by-ay)/L_];const n=[g.dsn,g.dct],off=30,P0=side>0?[ax,ay]:[X,Y],P1=side>0?[X,Y]:[bx,by],q0=[P0[0]+n[0]*off,P0[1]+n[1]*off],q1=[P1[0]+n[0]*off,P1[1]+n[1]*off];
    let ang=Math.atan2(t[1],t[0])*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;const m=[(q0[0]+q1[0])/2+n[0]*12,(q0[1]+q1[1])/2+n[1]*12+4],lb=side>0?'s':`${fm2(g.len)} − s`;

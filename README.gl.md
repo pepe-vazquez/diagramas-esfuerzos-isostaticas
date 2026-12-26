@@ -34,8 +34,8 @@ Na cabeceira hai tres botóns, **ES / GL / EN**, para cambiar entre castelán, g
 
 A aplicación reproduce o cálculo que fai un estudante a man. Este criterio vale para todas as estruturas e non debe perderse en versións futuras:
 
-- **Toda forza inclinada (carga ou reacción) proxéctase en x e y.** En ΣM, cada compoñente multiplícase pola súa distancia: a vertical, pola horizontal, e a horizontal, pola vertical. Non se usa unha distancia perpendicular á forza que non se poida deducir de forma directa.
-- Única excepción: se a forza é perpendicular á barra que a une co punto de momentos, multiplícase pola distancia medida sobre a barra (R·s).
+- **Se a distancia perpendicular do punto de momentos á forza é directa, úsase.** É directa se se le no debuxo sen calcular nada: a horizontal para unha forza vertical, a vertical para unha horizontal e, para unha inclinada, a medida sobre a barra perpendicular a ela que as une (R·s).
+- **Se non é directa, a forza (carga ou reacción) proxéctase en x e y.** Cada compoñente multiplícase pola súa distancia: a vertical, pola horizontal, e a horizontal, pola vertical. Non se usa unha distancia que haxa que obter cun seno, un coseno ou Pitágoras fóra das barras.
 - O mesmo na **comprobación final** e nos **tramos**. Nos tramos, para N e V, as forzas proxéctanse ademais sobre a barra (∥) e a súa perpendicular (⊥).
 - As reaccións obtéñense con ΣF<sub>x</sub>, ΣF<sub>y</sub> e ΣM; non se proxecta sobre outras direccións.
 - Nos esquemas debúxanse as compoñentes das forzas inclinadas, co mesmo texto que na ecuación.

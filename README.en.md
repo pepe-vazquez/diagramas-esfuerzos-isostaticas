@@ -34,8 +34,8 @@ The header has three buttons, **ES / GL / EN**, to switch between Spanish, Galic
 
 The app reproduces the calculation a student does by hand. These criteria apply to every structure and must not be lost in future versions:
 
-- **Every inclined force (load or reaction) is resolved into x and y.** In ΣM, each component is multiplied by its own distance: the vertical one by the horizontal distance, and the horizontal one by the vertical distance. A distance perpendicular to the force that cannot be worked out directly is never used.
-- Only exception: if the force is perpendicular to the member joining it to the moment point, it is multiplied by the distance measured along the member (R·s).
+- **If the perpendicular distance from the moment point to the force is direct, it is used.** It is direct if it can be read from the drawing without any calculation: the horizontal distance for a vertical force, the vertical one for a horizontal force and, for an inclined force, the distance measured along the member perpendicular to it that joins them (R·s).
+- **If it is not direct, the force (load or reaction) is resolved into x and y.** Each component is multiplied by its own distance: the vertical one by the horizontal distance, and the horizontal one by the vertical distance. A distance that needs a sine, a cosine or Pythagoras away from the members is never used.
 - The same applies to the **final check** and to the **segments**. In the segments, for N and V, forces are also resolved along the member (∥) and perpendicular to it (⊥).
 - Reactions are found with ΣF<sub>x</sub>, ΣF<sub>y</sub> and ΣM; no other projection directions are used.
 - The sketches show the components of inclined forces, with the same text as in the equation.

@@ -57,8 +57,8 @@ Los resultados deben revisarse con la documentación de la materia disponible en
 
 La aplicación reproduce el cálculo que hace un estudiante a mano. Este criterio vale para vigas rectas e inclinadas, vigas quebradas, pórticos y estructuras compuestas, y no debe perderse en versiones futuras:
 
-- **Toda fuerza inclinada (carga o reacción) se proyecta en x e y.** En ΣM, cada componente se multiplica por su distancia: la vertical, por la horizontal, y la horizontal, por la vertical. No se usa una distancia perpendicular a la fuerza que no se pueda deducir de forma directa.
-- Única excepción: si la fuerza es perpendicular a la barra que la une con el punto de momentos, se multiplica por la distancia medida sobre la barra (R·s).
+- **Si la distancia perpendicular del punto de momentos a la fuerza es directa, se usa.** Es directa si se lee en el dibujo sin calcular nada: la horizontal para una fuerza vertical, la vertical para una horizontal y, para una inclinada, la medida sobre la barra perpendicular a ella que las une (R·s).
+- **Si no es directa, la fuerza (carga o reacción) se proyecta en x e y.** Cada componente se multiplica por su distancia: la vertical, por la horizontal, y la horizontal, por la vertical. No se usa una distancia que haya que sacar con un seno, un coseno o Pitágoras fuera de las barras.
 - Lo mismo en la **comprobación final** y en los **tramos**. En los tramos, para N y V, las fuerzas se proyectan además sobre la barra (∥) y su perpendicular (⊥).
 - Las reacciones se obtienen con ΣF<sub>x</sub>, ΣF<sub>y</sub> y ΣM; no se proyecta sobre otras direcciones.
 - En los esquemas se dibujan las componentes de las fuerzas inclinadas, con el mismo texto que en la ecuación (R<sub>E</sub>·cos 60°, R<sub>E</sub>·sen 60°).
