@@ -30,6 +30,17 @@ Na cabeceira hai tres botóns, **ES / GL / EN**, para cambiar entre castelán, g
 - Esforzos coas forzas da esquerda da sección: N = −ΣF<sub>x</sub>, V = −ΣF<sub>y</sub>, e Mf é o momento horario desas forzas. Coas forzas da dereita: N = ΣF<sub>x</sub>, V = ΣF<sub>y</sub>, e Mf é o momento antihorario.
 - Diagramas: valores negativos (⊖) cara arriba e positivos (⊕) cara abaixo. En pórticos e estruturas que encerran un espazo, os positivos debúxanse por dentro e os negativos por fóra.
 
+## Criterio de resolución
+
+A aplicación reproduce o cálculo que fai un estudante a man. Este criterio vale para todas as estruturas e non debe perderse en versións futuras:
+
+- **Toda forza inclinada (carga ou reacción) proxéctase en x e y.** En ΣM, cada compoñente multiplícase pola súa distancia: a vertical, pola horizontal, e a horizontal, pola vertical. Non se usa unha distancia perpendicular á forza que non se poida deducir de forma directa.
+- Única excepción: se a forza é perpendicular á barra que a une co punto de momentos, multiplícase pola distancia medida sobre a barra (R·s).
+- O mesmo na **comprobación final** e nos **tramos**. Nos tramos, para N e V, as forzas proxéctanse ademais sobre a barra (∥) e a súa perpendicular (⊥).
+- As reaccións obtéñense con ΣF<sub>x</sub>, ΣF<sub>y</sub> e ΣM; non se proxecta sobre outras direccións.
+- Nos esquemas debúxanse as compoñentes das forzas inclinadas, co mesmo texto que na ecuación.
+- **Todas as cotas e distancias, en metros con 2 decimais**: ecuacións, esquemas, tramos e táboas.
+
 ## Estrutura do repositorio
 
 | Ficheiro | Contido |

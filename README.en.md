@@ -30,6 +30,17 @@ The header has three buttons, **ES / GL / EN**, to switch between Spanish, Galic
 - Internal forces using the forces to the left of the section: N = −ΣF<sub>x</sub>, V = −ΣF<sub>y</sub>, and Mf is the clockwise moment of those forces. Using the forces to the right: N = ΣF<sub>x</sub>, V = ΣF<sub>y</sub>, and Mf is the anticlockwise moment.
 - Diagrams: negative values (⊖) upwards and positive values (⊕) downwards. In frames and structures that enclose a space, positive values are drawn on the inside and negative values on the outside.
 
+## Solving criteria
+
+The app reproduces the calculation a student does by hand. These criteria apply to every structure and must not be lost in future versions:
+
+- **Every inclined force (load or reaction) is resolved into x and y.** In ΣM, each component is multiplied by its own distance: the vertical one by the horizontal distance, and the horizontal one by the vertical distance. A distance perpendicular to the force that cannot be worked out directly is never used.
+- Only exception: if the force is perpendicular to the member joining it to the moment point, it is multiplied by the distance measured along the member (R·s).
+- The same applies to the **final check** and to the **segments**. In the segments, for N and V, forces are also resolved along the member (∥) and perpendicular to it (⊥).
+- Reactions are found with ΣF<sub>x</sub>, ΣF<sub>y</sub> and ΣM; no other projection directions are used.
+- The sketches show the components of inclined forces, with the same text as in the equation.
+- **All dimensions and distances in metres with 2 decimals**: equations, sketches, segments and tables.
+
 ## Repository structure
 
 | File | Contents |

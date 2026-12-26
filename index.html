@@ -164,7 +164,7 @@ svg .cota{cursor:pointer}svg .cota:hover text,svg .cota.on text{fill:var(--p);te
 .step p{margin:4px 0;color:var(--mut)}
 #trcf{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:31;max-width:min(560px,92%);background:var(--card,#fff);border:1px solid var(--p,#6a4fc9);border-left:5px solid var(--p,#6a4fc9);border-radius:8px;padding:8px 12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:flex;flex-wrap:wrap;gap:8px;align-items:center}#trcf .btn{min-height:32px;padding:0 14px}#verzb[hidden]{display:none}
 svg .trax{stroke:var(--mut);stroke-width:1;stroke-dasharray:2 3}svg .traxl{font-size:13px;font-style:italic;fill:var(--mut)}svg .trarc{fill:none;stroke:var(--mut);stroke-width:1.2}svg .trarl{font-size:10.5px;fill:var(--mut)}svg .trleg{stroke-width:1;stroke-dasharray:2 2;opacity:.75}svg .trlegl{font-size:10.5px}.trfig{display:grid;grid-template-columns:1.35fr 1fr;gap:6px;align-items:center}.trfig>p{grid-column:1/-1}.step.sk2.trn{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.step.sk2.tmp{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.step.tmp .eq,.step.trn .eq{white-space:normal;overflow-wrap:anywhere}.step.tmp svg.sk{max-width:var(--mw,none)}@media (max-width:860px){.step.sk2.trn,.step.sk2.tmp{grid-template-columns:minmax(0,1fr)}}@media (max-width:560px){.trfig{grid-template-columns:minmax(0,1fr)}.trfig svg.sk{max-width:350px}}.trcut{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.trcut .btn.on{background:var(--cN);color:#fff;border-color:var(--cN)}.trt{border-collapse:collapse;margin-top:6px}.trt th,.trt td{padding:3px 14px;border-bottom:1px solid var(--line);text-align:left}.trt td.m{font-family:'IBM Plex Mono',monospace;text-align:right}.step .warn{color:#c0392b}
-#reac .step{padding:8px 14px}#reac .step h3{margin:0 0 3px}#reac .step p{margin:2px 0}#reac .eq{padding:4px 12px;margin:4px 0;line-height:1.6}#reac .step.sk2{gap:4px 22px}#reac .step.sk2 svg.sk.skt{max-height:330px}
+#reac .step{padding:8px 14px}#reac .step h3{margin:0 0 3px}#reac .step p{margin:2px 0}#reac .eq{padding:4px 12px;margin:4px 0;line-height:1.6;white-space:normal;overflow-wrap:break-word}#reac .step.sk2{gap:4px 22px}#reac .step.sk2 svg.sk.skt{max-height:330px}
 .eq{font-family:'IBM Plex Mono',monospace;font-size:14.5px;background:var(--panel);border-radius:8px;padding:8px 12px;margin:6px 0;overflow-x:auto;line-height:1.75;white-space:nowrap}
 @media (max-width:860px){.eq{white-space:normal;overflow-wrap:break-word}.sgnrow{flex-wrap:wrap}}
 .eq .r{color:var(--re);font-weight:500}
@@ -359,7 +359,16 @@ const LOCALE={es:'es-ES',gl:'gl-ES',en:'en-GB'};
 const decSep=()=>LANG==='en'?'.':',';
 const SEN=()=>LANG==='en'?'sin':'sen';
 // factor de proyección de una fuerza (d: ángulo agudo en grados). Si la fuerza va entera en esa dirección no se escribe nada: ni sen 90° ni cos 0°
-const PJ=(k,d)=>(k==='cos'?d<.005:d>89.995)?'':`·${k==='cos'?'cos':SEN()} ${fx(d)}°`;
+// Momento de una fuerza (fx_, fy_) aplicada a (dx, dy) del punto: el alumno solo puede medir distancias horizontales, verticales o a lo largo de una barra.
+//  · fuerza vertical: por la distancia horizontal; fuerza horizontal: por la vertical;
+//  · fuerza perpendicular a la barra que une el punto con la fuerza (enB): por la distancia medida sobre la barra;
+//  · cualquier otra: se proyecta en x e y, y cada componente va con su distancia. Nunca por la distancia perpendicular a la línea de acción.
+// Devuelve los términos {v: momento con signo, tr: '·sen α' o '·cos α', d: distancia, k: 'x' (cota horizontal), 'y' (vertical) o 'b' (sobre la barra)}
+function momC(dx,dy,fx_,fy_,enB){const F=Math.hypot(fx_,fy_),D=Math.hypot(dx,dy),e=8.7e-5*F,M=dx*fy_-dy*fx_;if(F<1e-12||Math.abs(M)<5e-3*F)return[];
+ if(Math.abs(fx_)<e)return[{v:M,tr:'',d:Math.abs(dx),k:'x'}];if(Math.abs(fy_)<e)return[{v:M,tr:'',d:Math.abs(dy),k:'y'}];
+ if(enB&&Math.abs(dx*fx_+dy*fy_)<1e-4*F*D)return[{v:M,tr:'',d:D,k:'b'}];
+ const a=Math.atan2(Math.abs(fy_),Math.abs(fx_))*180/Math.PI;return[{v:dx*fy_,tr:PJ('sen',a),d:Math.abs(dx),k:'x'},{v:-dy*fx_,tr:PJ('cos',a),d:Math.abs(dy),k:'y'}].filter(o=>o.d>=5e-3)}
+const PJ=(k,d)=>(k==='cos'?d<.005:d>89.995)?'':`·${k==='cos'?'cos':SEN()} ${fx(d)}°`;
 function _t(k,p){let s=I18N[LANG][k];if(s===undefined)s=I18N.es[k];if(s===undefined)return k;
  if(typeof s==='function')return s(p||{});
  return p?s.replace(/\{(\w+)\}/g,(m,n)=>p[n]!==undefined?p[n]:m):s}
@@ -804,7 +813,7 @@ I18N.es={
 "q.doble_clic_nudo_rigido": ". Doble clic: nudo rígido ↔ articulado",
 "q.pulsa_para_bloquear_este": "Pulsa para bloquear este vínculo: la barra pasa a tener un nudo en él, que se queda quieto",
 "q.esquema_de_la_viga": "Esquema de la viga con sus fuerzas",
-"q.cada_fuerza_da_momento": "<b>{a}.</b> Cada fuerza da momento con su distancia mínima (perpendicular) al punto: las verticales, con la distancia horizontal (Δx); las horizontales, con la vertical (Δy). Las repartidas se sustituyen por su resultante en su centro de gravedad. Antihorario positivo.",
+"q.cada_fuerza_da_momento": "<b>{a}.</b> Las fuerzas verticales dan momento con su distancia horizontal al punto (Δx) y las horizontales, con la vertical (Δy). Una fuerza inclinada se proyecta en x e y, y cada componente va con su distancia; si es perpendicular a la barra que la une con el punto, basta la distancia medida sobre la barra. Las repartidas se sustituyen por su resultante en su centro de gravedad. Antihorario positivo.",
 "q.la_barra_es_una": "<b>La barra {a} es una biela.</b> Está articulada en sus dos extremos (en {b} y en el apoyo fijo de {c}) y no tiene cargas: solo puede transmitir una fuerza en su propia dirección. Por eso la reacción en {d} es una sola incógnita, {e}, en la dirección de la barra",
 "q.con_la_horizontal": " ({a}° con la horizontal)",
 "q.y_la_articulacion_de": ", y la articulación de {a} no da ecuación aparte para ella.",
@@ -1716,7 +1725,7 @@ I18N.gl={
 "q.doble_clic_nudo_rigido": ". Dobre clic: nó ríxido ↔ articulado",
 "q.pulsa_para_bloquear_este": "Preme para bloquear este vínculo: a barra pasa a ter un nó nel, que se queda quieto",
 "q.esquema_de_la_viga": "Esquema da viga coas súas forzas",
-"q.cada_fuerza_da_momento": "<b>{a}.</b> Cada forza dá momento coa súa distancia mínima (perpendicular) ao punto: as verticais, coa distancia horizontal (Δx); as horizontais, coa vertical (Δy). As repartidas substitúense pola súa resultante no seu centro de gravidade. Antihorario positivo.",
+"q.cada_fuerza_da_momento": "<b>{a}.</b> As forzas verticais dan momento coa súa distancia horizontal ao punto (Δx) e as horizontais, coa vertical (Δy). Unha forza inclinada proxéctase en x e y, e cada compoñente vai coa súa distancia; se é perpendicular á barra que a une co punto, abonda a distancia medida sobre a barra. As repartidas substitúense pola súa resultante no seu centro de gravidade. Antihorario positivo.",
 "q.la_barra_es_una": "<b>A barra {a} é unha biela.</b> Está articulada nos seus dous extremos (en {b} e no apoio fixo de {c}) e non ten cargas: só pode transmitir unha forza na súa propia dirección. Por iso a reacción en {d} é unha soa incógnita, {e}, na dirección da barra",
 "q.con_la_horizontal": " ({a}° coa horizontal)",
 "q.y_la_articulacion_de": ", e a articulación de {a} non dá ecuación aparte para ela.",
@@ -2628,7 +2637,7 @@ I18N.en={
 "q.doble_clic_nudo_rigido": ". Double-click: rigid ↔ hinged joint",
 "q.pulsa_para_bloquear_este": "Click to lock this link: the member gets a joint at it, which stays still",
 "q.esquema_de_la_viga": "Sketch of the beam with its forces",
-"q.cada_fuerza_da_momento": "<b>{a}.</b> Each force gives a moment with its minimum (perpendicular) distance to the point: the vertical ones with the horizontal distance (Δx); the horizontal ones with the vertical (Δy). Distributed loads are replaced by their resultant at their centroid. Counterclockwise positive.",
+"q.cada_fuerza_da_momento": "<b>{a}.</b> Vertical forces give a moment with their horizontal distance to the point (Δx) and horizontal ones with the vertical distance (Δy). An inclined force is resolved into x and y, and each component goes with its own distance; if it is perpendicular to the member joining it to the point, the distance measured along the member is enough. Distributed loads are replaced by their resultant at their centroid. Counterclockwise positive.",
 "q.la_barra_es_una": "<b>Member {a} is a link.</b> It is hinged at both ends (at {b} and at the pinned support at {c}) and carries no loads: it can only transmit a force along its own direction. So the reaction at {d} is a single unknown, {e}, along the direction of the member",
 "q.con_la_horizontal": " ({a}° with the horizontal)",
 "q.y_la_articulacion_de": ", and the hinge at {a} gives no separate equation for it.",
@@ -3735,7 +3744,7 @@ function decIn(tl,tip,nb){const vx=tip[0]-tl[0],vy=tip[1]-tl[1],m=Math.hypot(vx,
  g+=`<text x="${r2(tl[0]+(vx>0?-4:4))}" y="${r2((tl[1]+pP[1])/2+3)}" text-anchor="${vx>0?'end':'start'}" class="dxt">${nb}·${fP} ${tt}</text>`;
  return `<g class="dx">${g}</g>`}
 // eje: 'x' o 'y' en los esquemas de ΣFx y ΣFy, para dibujar también la componente de las cargas inclinadas
-function sketch(R,lo,hi,xp,name,kn,real,cut,eje){const DX=DEC&&TILT()&&cut&&real;let DG='';const ARM=[];kn=kn||new Set();const knh=u=>kn.has(u._g||u);const L=+S.L,W=380,H=cut?180:real?(R.P.length>2?196:172):130,Y=62,a=Math.max(0,lo),b=Math.min(L,hi),full=lo<-1e8&&hi>1e8,e0=cut?(cut.mir?Math.min(a,cut.a):a):0,e1=cut?(cut.mir?b:Math.max(b,cut.b)):L,X0=cut?(cut.mir?85:55):85,Wp=cut?(cut.mir?220:235):220,X=x=>X0+(x-e0)/Math.max(e1-e0,1e-9)*Wp;
+function sketch(R,lo,hi,xp,name,kn,real,cut,eje){const DX=DEC&&TILT()&&cut&&real,DH=cut&&real&&!TILT();let DG='';const dec=(tl,tip,nm,v,solo)=>`${qDecSVG(tl,tip,nm,v,solo,TILT()?[CT,SN]:null,cut?X(cut.xs):null)}`;const ARM=[];kn=kn||new Set();const knh=u=>kn.has(u._g||u);const L=+S.L,W=380,H=cut?180:real?(R.P.length>2?196:172):130,Y=62,a=Math.max(0,lo),b=Math.min(L,hi),full=lo<-1e8&&hi>1e8,e0=cut?(cut.mir?Math.min(a,cut.a):a):0,e1=cut?(cut.mir?b:Math.max(b,cut.b)):L,X0=cut?(cut.mir?85:55):85,Wp=cut?(cut.mir?220:235):220,X=x=>X0+(x-e0)/Math.max(e1-e0,1e-9)*Wp;
  const inS=x=>full?true:(x>lo+1e-9&&x<hi-1e-9);
  // monigote del tramo: de pie sobre la carga más alta en la sección; las resultantes se dibujan por encima de él
  let MFEET=Y-24,MLIFT=0;if(cut){R.Q.forEach(q=>{const xq=cut.xs;if(xq<q.x1-1e-9||xq>q.x2+1e-9)return;const lv=LV[q.l.id]||0,w=q.w0+q.k*(Math.min(Math.max(xq,q.x1),q.x2)-q.x1),h=20*w/Math.max(q.q,1e-9);MFEET=Math.min(MFEET,Y-3-lv*QG-h-3)});MLIFT=Y-MFEET+52}let g=`<line x1="${cut?X(e0)-(cut.mir&&e0>0?25:0):X(0)}" y1="${Y}" x2="${cut?X(e1)+(!cut.mir&&e1<L?25:0):X(L)}" y2="${Y}" style="stroke:var(--line);stroke-width:3;stroke-dasharray:4 4"/><line x1="${X(a)}" y1="${Y}" x2="${X(b)}" y2="${Y}" class="beam" style="stroke-width:4.5"/>`;
@@ -3748,14 +3757,14 @@ function sketch(R,lo,hi,xp,name,kn,real,cut,eje){const DX=DEC&&TILT()&&cut&&real
    g+=pryRef(a_,b_,P0,P1,c)+`<path d="M${[P0,u0,u1,P1].map(z=>z.map(r2).join(' ')).join('L')}Z" class="qf ${c}"/><path d="M${[P0,P1].map(z=>z.map(r2).join(' ')).join('L')}M${[u0,u1].map(z=>z.map(r2).join(' ')).join('L')}" class="ld ${c}" style="stroke-width:1.4"/>`;
    const f_=real?.5:.2;g+=`<text x="${r2(P0[0]+(P1[0]-P0[0])*f_+o[0]*mh)}" y="${r2(P0[1]+(P1[1]-P0[1])*f_+o[1]*mh)}" text-anchor="middle" class="${c}" style="font-size:12px">${lb}</text>`;return}
   g+=`<path d="M${X(A)} ${Yq-3}L${r2(tA[0])} ${r2(tA[1])}L${r2(tB[0])} ${r2(tB[1])}L${X(B)} ${Yq-3}Z" class="qf ${c}"/>${lv?`<line x1="${X(A)}" y1="${Yq-3}" x2="${X(B)}" y2="${Yq-3}" class="ld ${c}" style="stroke-width:1"/>`:''}<line x1="${r2(tA[0])}" y1="${r2(tA[1])}" x2="${r2(tB[0])}" y2="${r2(tB[1])}" class="ld ${c}" style="stroke-width:1.4"/>${cut?'':(()=>{const tw=real?(NM[q.l.id]+qLab(q.l)+ldTx(q.l)).length*6.2:0;let lx=X(A)+(X(B)-X(A))*(real?.5:.24),ly=Yq-7-(real?Math.max(h0,h1):h0+(h1-h0)*.24);if(real&&TILT()){const T=THD*Math.PI/180,dx=(THD>0?-1:1)*(tw/2+6);lx+=dx*Math.cos(T);ly+=dx*Math.sin(T)}return `<text x="${r2(lx)}" y="${r2(ly)}" text-anchor="middle" class="${c}" style="font-size:12px">${nmS(q.l.id)}${real?`${qLab(q.l)}${ldTx(q.l)}`:''}</text>`})()}`});
- const boxes=[];R.F.forEach(f=>{if(!inS(f.x))return;const m=Math.hypot(f.fx,f.fy)||1,dx=f.fx/m,dy=-f.fy/m,tip=[X(f.x),dy>0?Y-4:Y+4];g+=arrow(tip[0]-dx*34,tip[1]-dy*34,tip[0],tip[1],'ld','ldf',7);if(DX&&gAx(f.l)&&Math.abs(f.x-(cut?cut.xs:0))>1e-9)ARM.push([f.x,gAx(f.l)]);if(DX&&Math.hypot(f.fx,f.fy)>=5e-4)DG+=decIn([tip[0]-dx*34,tip[1]-dy*34],tip,nmS(f.l.id));
-  const fo=f.l._o||f.l,tx=`${nmS(f.l.id)}${real||!cut?` = ${fx(+f.l.P)} kN${ldTx(fo)}`:''}`,wd=(real||!cut?(`P1 = ${fx(+f.l.P)} kN${ldTx(fo)}`).length:2)*6.4,tx0=tip[0]-dx*34;
+ const boxes=[];R.F.forEach(f=>{if(!inS(f.x))return;const m=Math.hypot(f.fx,f.fy)||1,dx=f.fx/m,dy=-f.fy/m,tip=[X(f.x),dy>0?Y-4:Y+4],Lf=DH&&Math.abs(dx*dy)>1e-4?56:34;if(DH)g+=dec([tip[0]-dx*Lf,tip[1]-dy*Lf],tip,nmS(f.l.id),m);g+=arrow(tip[0]-dx*Lf,tip[1]-dy*Lf,tip[0],tip[1],'ld','ldf',7);if(DX&&gAx(f.l)&&Math.abs(f.x-(cut?cut.xs:0))>1e-9)ARM.push([f.x,gAx(f.l)]);if(DX&&Math.hypot(f.fx,f.fy)>=5e-4)DG+=decIn([tip[0]-dx*34,tip[1]-dy*34],tip,nmS(f.l.id));
+  const fo=f.l._o||f.l,tx=`${nmS(f.l.id)}${real||!cut?` = ${fx(+f.l.P)} kN${ldTx(fo)}`:''}`,wd=(real||!cut?(`P1 = ${fx(+f.l.P)} kN${ldTx(fo)}`).length:2)*6.4,tx0=tip[0]-dx*Lf;
   let anc=Math.abs(dx)<.05?'middle':dx<0?'end':'start',lx=Math.abs(dx)<.05?tx0:tx0+(dx<0?-3:3);if(lx+wd/2>W-4&&anc==='middle'){anc='end';lx=tx0+4}if(anc==='start'&&lx+wd>W-2){anc='end';lx=tx0-3}
-  const x0=anc==='middle'?lx-wd/2:anc==='end'?lx-wd:lx;let ly=Math.min(tip[1]-dy*34,tip[1])-4;while(boxes.some(b=>x0<b[1]+4&&x0+wd>b[0]-4&&Math.abs(ly-b[2])<14))ly-=15;boxes.push([x0,x0+wd,ly]);
+  const x0=anc==='middle'?lx-wd/2:anc==='end'?lx-wd:lx;let ly=Math.min(tip[1]-dy*Lf,tip[1])-4;while(boxes.some(b=>x0<b[1]+4&&x0+wd>b[0]-4&&Math.abs(ly-b[2])<14))ly-=15;boxes.push([x0,x0+wd,ly]);
   g+=`<text x="${r2(lx)}" y="${r2(ly)}" text-anchor="${anc}" class="lbm" style="font-size:12px">${tx}</text>`});
  R.C.forEach(c=>{if(inS(c.x))g+=momSVG(X(c.x),Y,c.c,'ld','ldf',10)+`<text x="${r2(X(c.x))}" y="${Y-18}" text-anchor="middle" style="font-size:12px">${nmS(c.l.id)}${real?` = ${fx(Math.abs(+c.l.M))} kN·m`:''}</text>`});
  if(cut&&cut.res)cut.res.forEach((r,i,A_)=>{const nR=A_.length,L0=Math.max(40,(NLV-1)*QG+38,MLIFT),Lr=L0+18*i,yTop=Y-4-L0-18*(nR-1)-24,px=X(r.x),dx=r.dx*(r.up?-1:1),dy=r.dy*(r.up?-1:1),up=dy<0,tip=up?[px+dx*Lr,Y-4+dy*Lr]:[px,Y-4],tl=up?[px,Y-4]:[tip[0]-dx*Lr,tip[1]-dy*Lr],tw=r.t.replace(/<[^>]+>/g,'').length*6.6,lxr=Math.min(Math.max(up?tip[0]:tl[0],4+tw/2),W-4-tw/2);
-  const sL=cut.mir?1:-1,top=Math.min(tl[1],tip[1]),tx_=(tl[1]<tip[1]?tl[0]:tip[0])+sL*6;if(DX&&r.ga)ARM.push([r.x,r.ga,r.d]);if(DX)DG+=decIn(tl,tip,r.rn||r.t.split(' = ')[0]);g+=arrow(tl[0],tl[1],tip[0],tip[1],'rq '+(r.c||''),'rqf '+(r.c||''),7)+`<text x="${r2(tx_)}" y="${r2(top+10)}" text-anchor="${sL<0?'end':'start'}" class="rqt ${r.c||''}" style="font-size:12px;font-weight:700">${r.t}</text>`;
+  const sL=cut.mir?1:-1,top=Math.min(tl[1],tip[1]),tx_=(tl[1]<tip[1]?tl[0]:tip[0])+sL*6;if(DX&&r.ga)ARM.push([r.x,r.ga,r.d]);if(DX)DG+=decIn(tl,tip,r.rn||r.t.split(' = ')[0]);if(DH){const n_=r.t.split(' = ')[0];g+=dec(tl,tip,n_.replace(/<[^>]+>/g,'').length<15?n_:r.rn||n_)}g+=arrow(tl[0],tl[1],tip[0],tip[1],'rq '+(r.c||''),'rqf '+(r.c||''),7)+`<text x="${r2(tx_)}" y="${r2(top+10)}" text-anchor="${sL<0?'end':'start'}" class="rqt ${r.c||''}" style="font-size:12px;font-weight:700">${r.t}</text>`;
   if(r.d&&!A_.slice(0,i).some(o=>o.d===r.d&&Math.abs(o.x-r.x)<1e-9)){const nd=A_.slice(0,i).filter((o,j)=>o.d&&!A_.slice(0,j).some(p=>p.d===o.d&&Math.abs(p.x-o.x)<1e-9)).length,yd=yTop-16*nd,xc=X(cut.xs);g+=`<g class="dm"><line x1="${px}" y1="${yd}" x2="${xc}" y2="${yd}"/>`+[px,xc].map(x=>`<circle cx="${x}" cy="${yd}" r="2.6" class="tk"/>`).join('')+`<text x="${r2((px+xc)/2)}" y="${yd-4}" text-anchor="middle" class="lbm" style="font-size:12px">${r.d}</text></g>`}});
  if(cut){const xs=X(cut.xs),m=cut.mir?-1:1;
   g+=`<line x1="${xs}" y1="${Y-22}" x2="${xs}" y2="${Y+22}" style="stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3"/>`;g+=`<g class="upr">${mpMark(xs,MFEET+3,'b')}</g>`;
@@ -3774,7 +3783,7 @@ function sketch(R,lo,hi,xp,name,kn,real,cut,eje){const DX=DEC&&TILT()&&cut&&real
   if(u.k==='y')g+=(ng?arrow(x,Y+4,x,Y+40,A,F,7):arrow(x,Y+40,x,Y+4,A,F,7))+lab(x+5,Y+40,nm,'start',A);
   else if(u.k==='x')g+=(ng?arrow(x+2,Y+18,x-34,Y+18,A,F,7):arrow(x-34,Y+18,x+2,Y+18,A,F,7))+lab(x-4,Y+34,nm,'end',A);
   else if(u.k==='m')g+=momSVG(x,Y,ng?-1:1,A,F,15)+(xp!==null&&Math.abs(u.x-xp)<1e-6?lab(x-17,Y-17,nm,'end',A):lab(x,Y-24,nm,'middle',A));
-  else{if(DX&&u._g&&(u._g.k==='x'||u._g.k==='y'))ARM.push([u.x,u._g.k==='y'?'v':'h']);const be=u.beta*Math.PI/180,dx=Math.cos(be)*(DX?1.6:1),dy=-Math.sin(be)*(DX?1.6:1);if(DX)DG+=ng?decIn([x,Y+4],[x-dx*40,Y+4-dy*40],`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>`):decIn([x-dx*40,Y+4-dy*40],[x,Y+4],`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>`);g+=(ng?arrow(x,Y+4,x-dx*40,Y+4-dy*40,A,F,7):arrow(x-dx*40,Y+4-dy*40,x,Y+4,A,F,7))+lab(x-dx*40+(dx>0?-3:3),Y+4-dy*40+12,nm,dx>0?'end':'start',A)}});
+  else{if(DX&&u._g&&(u._g.k==='x'||u._g.k==='y'))ARM.push([u.x,u._g.k==='y'?'v':'h']);const be=u.beta*Math.PI/180,dcR=!DX&&Math.abs(Math.sin(2*(be+(TILT()?THD*Math.PI/180:0))))>1e-4&&(DH||!cut&&real===undefined&&(eje||xp!==null&&Math.abs(u.x-xp)>1e-9&&!(TILT()&&Math.abs(Math.cos(be))<1e-6))),kd=dcR&&DH?1.2:DX||dcR?1.6:1,dx=Math.cos(be)*kd,dy=-Math.sin(be)*kd;if(dcR){const p=[x-dx*40,Y+4-dy*40],q=[x,Y+4];g+=dec(ng?q:p,ng?p:q,`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>`,k?Math.abs(u.v):null,eje)}if(DX)DG+=ng?decIn([x,Y+4],[x-dx*40,Y+4-dy*40],`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>`):decIn([x-dx*40,Y+4-dy*40],[x,Y+4],`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>`);g+=(ng?arrow(x,Y+4,x-dx*40,Y+4-dy*40,A,F,7):arrow(x-dx*40,Y+4-dy*40,x,Y+4,A,F,7))+lab(x-dx*40+(dx>0?-3:3),Y+4-dy*40+12,nm,dx>0?'end':'start',A)}});
  if(xp!==null){const P0=X(xp);g+='<g class="upr"'+(!cut&&real===undefined&&R.Q.length?' style="opacity:.55"':'')+'>'+mpMark(P0,Y,Math.abs(xp-a)<1e-6?'r':Math.abs(xp-b)<1e-6?'l':'b')+'</g>'+`<text x="${P0}" y="${Y+60}" text-anchor="middle" class="mptt" style="font-size:14px;font-weight:700">${name}</text>`}
  let tp=real?Math.min(2,...boxes.map(b=>b[2]-16)):2;tp=Math.min(tp,Y-(NLV-1)*QG-50);if(cut)tp=Math.min(tp,MFEET-54);if(cut&&cut.res&&cut.res.length){const n=cut.res.length,L0=Math.max(40,(NLV-1)*QG+38,MLIFT);tp=Math.min(tp,Y-4-L0-18*(n-1)-24-16*(n-1)-18)}if(DX&&cut&&cut.xm){const ag=armsSVG(ARM,X(cut.xs),Y,X,(x,k,lb)=>`${lb||cut.xm(x)}·${k==='v'?'cos':SEN()} θ`);if(ag)DG=`<g class="arm">${ag}</g>`+DG}
  if(!cut&&real===undefined){const G=R.G||R,AR=[],TL_=TILT()&&xp!==null;let PA='';
@@ -3786,20 +3795,20 @@ function sketch(R,lo,hi,xp,name,kn,real,cut,eje){const DX=DEC&&TILT()&&cut&&real
    let o=[ux,uy];if(o[0]*vD[0]+o[1]*vD[1]<0)o=[-ux,-uy];const off=Math.max(30,o[1]>0.2?(Y+24-Math.min(P0[1],F[1]))/o[1]:0)+24*np++,A1=[P0[0]+o[0]*off,P0[1]+o[1]*off],B1=[F[0]+o[0]*off,F[1]+o[1]*off],e=3,A2=[A1[0]+o[0]*e,A1[1]+o[1]*e],B2=[B1[0]+o[0]*e,B1[1]+o[1]*e];
    const mx=(A1[0]+B1[0])/2+o[0]*11,my=(A1[1]+B1[1])/2+o[1]*11+4;
    return ln(Q0,F,'arx')+ln(P0,F,'arx')+`<path d="M${r2(c1[0])} ${r2(c1[1])}L${r2(c2[0])} ${r2(c2[1])}L${r2(c3[0])} ${r2(c3[1])}" class="arl" style="fill:none"/>`+ln(P0,A2,'arx')+ln(F,B2,'arx')+ln(A1,B1,'arl')+`<circle cx="${r2(A1[0])}" cy="${r2(A1[1])}" r="1.8" class="arp"/><circle cx="${r2(B1[0])}" cy="${r2(B1[1])}" r="1.8" class="arp"/>`+`<text x="${r2(mx)}" y="${r2(my)}" text-anchor="middle" class="art dxt">${val}</text>`};
-  if(TL_)R.U.forEach(u=>{if(u.cm||!inS(u.x)&&!full)return;if(knh(u)&&Math.abs(u.v)<5e-4)return;const g_=u._g||u;if(g_.k==='b'&&Math.abs(u.x-xp)>1e-9){const m_=Math.hypot(u.cx,u.cy)||1;if(Math.abs(u.cy)<1e-9*m_)return;if(Math.abs(u.cx)<1e-9*m_){PA+=perp(u.x,0,-Math.sign(u.cy),fm2(Math.abs(u.x-xp)));return}}if(Math.abs(g_.cy)>1e-9)AR.push([u.x,'v']);if(Math.abs(g_.cx)>1e-9)AR.push([u.x,'h'])});
-  if(TL_)R.F.forEach(f=>{if(!inS(f.x)||Math.abs(f.x-xp)<1e-9)return;const m=Math.hypot(f.fx,f.fy);if(m<1e-12)return;const ux=f.fx/m,uy=-f.fy/m,gx=f.gx??f.fx,gy=f.gy??f.fy;if(Math.abs(gx)<1e-9*m){AR.push([f.x,'v']);return}if(Math.abs(gy)<1e-9*m){AR.push([f.x,'h']);return}PA+=perp(f.x,ux,uy,fm2(Math.abs((f.x-xp)*f.fy)/m))});
+  if(TL_)R.U.forEach(u=>{if(u.cm||!inS(u.x)&&!full)return;if(knh(u)&&Math.abs(u.v)<5e-4)return;const g_=u._g||u;if(g_.k==='b'&&Math.abs(u.x-xp)>1e-9){const m_=Math.hypot(u.cx,u.cy)||1;if(Math.abs(u.cy)<1e-9*m_)return;if(Math.abs(u.cx)<1e-4*m_){PA+=perp(u.x,0,-Math.sign(u.cy),fm2(Math.abs(u.x-xp)));return}}if(Math.abs(g_.cy)>1e-9)AR.push([u.x,'v']);if(Math.abs(g_.cx)>1e-9)AR.push([u.x,'h'])});
+  if(TL_)R.F.forEach(f=>{if(!inS(f.x)||Math.abs(f.x-xp)<1e-9)return;const m=Math.hypot(f.fx,f.fy);if(m<1e-12)return;const ux=f.fx/m,uy=-f.fy/m,gx=f.gx??f.fx,gy=f.gy??f.fy;if(Math.abs(gx)<1e-9*m){AR.push([f.x,'v']);return}if(Math.abs(gy)<1e-9*m){AR.push([f.x,'h']);return}if(Math.abs(f.fy)<1e-4*m)return;if(Math.abs(f.fx)>1e-4*m){AR.push([f.x,'v'],[f.x,'h']);return}PA+=perp(f.x,ux,uy,fm2(Math.abs((f.x-xp)*f.fy)/m))});
   // componentes de una carga inclinada: la que entra en la ecuación (ΣFx, ΣFy) o las dos al tomar momentos en una viga horizontal
-  const EJ=eje?[eje]:xp!==null&&!TILT()?['y','x']:null,DM=[],cmp=(gx,gy,F,p1,Lr,dn,c)=>{const m_=Math.hypot(gx,gy)||1;gx/=m_;gy/=m_;if(Math.abs(gx)<1e-4||Math.abs(gy)<1e-4)return;
+  const EJ=eje?[eje]:xp!==null?['y','x']:null,DM=[],cmp=(gx,gy,F,p1,Lr,dn,c)=>{const m_=Math.hypot(gx,gy)||1;gx/=m_;gy/=m_;if(Math.abs(gx)<1e-4||Math.abs(gy)<1e-4)return;
    EJ.forEach(e=>{const w=e==='y'?[0,gy]:[gx,0],v=e==='y'?gy:gx,c_=TILT()?CTg():1,n_=TILT()?SNg()*Math.sign(THD):0,dx=w[0]*c_+w[1]*n_,dy=-(-w[0]*n_+w[1]*c_),k=Math.max(30,Lr*Math.abs(v))/(Math.hypot(dx,dy)||1),z=[p1[0]-(dn?1:-1)*dx*k,p1[1]-(dn?1:-1)*dy*k],[p,q]=dn?[z,p1]:[p1,z],ty=e==='x'&&!TILT()?(p1[1]<Y?Y+17:Y-12):z[1]>Y+6&&!TILT()?z[1]+13:z[1]-(c&&!TILT()?19:4);
     g+=arrow(p[0],p[1],q[0],q[1],'rq '+c,'rqf '+c,7)+`<text x="${r2(z[0])}" y="${r2(ty)}" text-anchor="middle" class="rqt ${c}" style="font-size:12px;font-weight:700">${fx(F)}·${e==='y'?SEN():'cos'} ${fx(Math.atan2(Math.abs(gy),Math.abs(gx))*180/Math.PI)}° = ${fx(F*Math.abs(v))} kN</text>`})};
-  R.F.forEach(f=>{const F=Math.hypot(f.fx,f.fy);if(!inS(f.x)||F<1e-12)return;const dn=f.fy<0;if(EJ&&(eje||Math.abs(f.x-xp)>1e-9))cmp(f.gx??f.fx,f.gy??f.fy,F,[X(f.x),dn?Y-4:Y+4],34,true,'');if(Math.abs(f.fy)>1e-9*F)DM.push(f.x)});
+  R.F.forEach(f=>{const F=Math.hypot(f.fx,f.fy);if(!inS(f.x)||F<1e-12)return;const dn=f.fy<0;if(EJ&&(eje||Math.abs(f.x-xp)>1e-9&&(!TILT()||Math.abs(f.fx)>1e-4*F)))cmp(f.gx??f.fx,f.gy??f.fy,F,[X(f.x),dn?Y-4:Y+4],34,true,'');if(Math.abs(f.fy)>1e-9*F)DM.push(f.x)});
   const NR=R.Q.length;R.Q.forEach((q,qi)=>{const A=Math.max(q.x1,a),B=Math.min(q.x2,b);if(B-A<1e-9)return;const r=qR(q,A,B),u=Math.hypot(q.cx,q.cy);if(Math.abs(r.R)<1e-12||u<1e-12)return;
    const gq=G.Q[qi]||q,kb=gq.proj?CTg():1,ln=(B-A)*kb,part=q.tri&&(A>q.x1+1e-9||B<q.x2-1e-9),Fv=Math.abs(r.R)*u,lv=LV[q.l.id]||0,c='q'+(lv%3);
    const sg=Math.sign(r.R),ux=sg*q.cx/u,uy=-sg*q.cy/u,Lr=Math.max(44,(NLV-1)*QG+42)+(!cut&&pryR(q.l)?10+Math.max(...[A,B].map(x=>(X(x)-X(r.xc))*-ux)):0),px=X(r.xc),dn=uy>0,tip=dn?[px,Y-4]:[px+ux*Lr,Y-4+uy*Lr],tl=dn?[px-ux*Lr,Y-4-uy*Lr]:[px,Y-4];
-   const lab=part?`${fx(Fv)} kN`:`${nmS(q.l.id)}·${fx(ln)}${q.tri?'/2':''} = ${fx(Fv)} kN`,top=Math.min(tl[1],tip[1]);
+   const lab=part?`${fx(Fv)} kN`:`${nmS(q.l.id)}·${fm2(ln)}${q.tri?'/2':''} = ${fx(Fv)} kN`,top=Math.min(tl[1],tip[1]);
    g+=arrow(tl[0],tl[1],tip[0],tip[1],'rq '+c,'rqf '+c,7)+`<text x="${r2(tl[0]+(ux>0?-4:4))}" y="${r2(top-4)}" text-anchor="middle" class="rqt ${c}" style="font-size:12px;font-weight:700">${lab}</text>`;
-   if(EJ&&(eje||Math.abs(r.xc-xp)>1e-9))cmp(sg*gq.cx,sg*gq.cy,Fv,dn?tip:tl,Lr,dn,c);if(!TL_&&Math.abs(q.cy)>1e-9*u)DM.push(r.xc);
-   if(TL_&&Math.abs(r.xc-xp)>1e-9){const gu=Math.hypot(gq.cx,gq.cy)||1;if(Math.abs(gq.cx)<1e-9*gu)AR.push([r.xc,'v']);else if(Math.abs(gq.cy)<1e-9*gu)AR.push([r.xc,'h']);else PA+=perp(r.xc,ux,uy,fm2(Math.abs((r.xc-xp)*q.cy)/u))}});
+   if(EJ&&(eje||Math.abs(r.xc-xp)>1e-9&&(!TILT()||Math.abs(q.cx)>1e-4*u)))cmp(sg*gq.cx,sg*gq.cy,Fv,dn?tip:tl,Lr,dn,c);if(!TL_&&Math.abs(q.cy)>1e-9*u)DM.push(r.xc);
+   if(TL_&&Math.abs(r.xc-xp)>1e-9){const gu=Math.hypot(gq.cx,gq.cy)||1;if(Math.abs(gq.cx)<1e-9*gu)AR.push([r.xc,'v']);else if(Math.abs(gq.cy)<1e-9*gu)AR.push([r.xc,'h']);else if(Math.abs(q.cy)<1e-4*u);else if(Math.abs(q.cx)>1e-4*u)AR.push([r.xc,'v'],[r.xc,'h']);else PA+=perp(r.xc,ux,uy,fm2(Math.abs((r.xc-xp)*q.cy)/u))}});
   const ag=TL_?armsSVG(AR,X(xp),Y,X,(x,k)=>fm2(Math.abs(x-xp)*(k==='v'?CTg():SNg()))):'';if(ag||PA)g+=`<g class="arm">${ag}${PA}</g>`;
   // viga horizontal: cotas desde el punto de momentos hasta cada fuerza que entra en la ecuación, las menores más cerca de la viga
   if(xp!==null&&!TILT()){const re=new Set();R.U.forEach(u=>{if(u.cm||!inS(u.x)||Math.abs(u.cy)<1e-9||(knh(u)&&Math.abs(u.v)<5e-4))return;DM.push(u.x);re.add(u.x.toFixed(6))});
@@ -3848,7 +3857,7 @@ function fitSk(){uprAll();document.querySelectorAll('svg.sk').forEach(sv=>{try{d
   if(a<v[0]-0.5||b_<v[1]-0.5||c>v[0]+v[2]+0.5||d>v[1]+v[3]+0.5)sv.setAttribute('viewBox',`${r2(a)} ${r2(b_)} ${r2(c-a)} ${r2(d-b_)}`)}catch(_){}})}
 /* texto de la resultante de una repartida (componente c) en el trozo [a,b]: simbólico y numérico */
 function qTxt(q,a,b,c){const kb=q.proj?CT:1,A=Math.max(a,q.x1),B=Math.min(b,q.x2),ln=(B-A)*kb,full=Math.abs(A-q.x1)<1e-9&&Math.abs(B-q.x2)<1e-9,cm=Math.abs(c==='y'?q.cy:q.cx);
- if(!q.tri||full){const tail=q.tri?'/2':'';const nm=nmH(q.l.id),sy=symF(q.l,c),k=sy.startsWith(nm)?sy.slice(nm.length):null;if(k!==null)return{y:`${nm}·${fx(ln)}${tail}${k}`,n:`${fx(q.q/kb)}·${fx(ln)}${tail}${k}`};return{y:`${sy}·${fx(ln)}${tail}`,n:`${fx(cm*q.q/kb)}·${fx(ln)}${tail}`}}
+ if(!q.tri||full){const tail=q.tri?'/2':'';const nm=nmH(q.l.id),sy=symF(q.l,c),k=sy.startsWith(nm)?sy.slice(nm.length):null;if(k!==null)return{y:`${nm}·${fm2(ln)}${tail}${k}`,n:`${fx(q.q/kb)}·${fm2(ln)}${tail}${k}`};return{y:`${sy}·${fm2(ln)}${tail}`,n:`${fx(cm*q.q/kb)}·${fm2(ln)}${tail}`}}
  const r=qR(q,a,b),v=fx(cm*Math.abs(r.R));return{y:`R<sub>${NM[q.l.id]||'q'}</sub>`,n:v}}
 /* ---------- Reacciones paso a paso ---------- */
 function reacSteps(R){if(!R.ok){$('reac').innerHTML=_t('j.corrige_la_definicion_de');return}
@@ -3860,26 +3869,25 @@ function reacSteps(R){if(!R.ok){$('reac').innerHTML=_t('j.corrige_la_definicion_
  // términos de una incógnita en cada ecuación: [coef numérico, texto]
  const tFx=u=>Math.abs(u.cx)<8.7e-5?null:[u.cx,u.k==='b'?`${un(u.n)}${PJ('cos',acuD(u))}`:un(u.n)];
  const tFy=u=>Math.abs(u.cy)<8.7e-5?null:[u.cy,u.k==='b'?`${un(u.n)}${PJ('sen',acuD(u))}`:un(u.n)];
- const tM=u=>{if(u.cm)return[1,un(u.n)];const d=u.x-R.xO;if(Math.abs(u.cy)<8.7e-5||Math.abs(d)<1e-9)return null;return[u.cy*d,(u.k==='b'?`${un(u.n)}${PJ('sen',acuD(u))}`:un(u.n))+`·${fx(Math.abs(d))}`,d<0]};
+ const tM=u=>{if(u.cm)return[1,un(u.n)];const d=u.x-R.xO;if(Math.abs(u.cy)<8.7e-5||Math.abs(d)<1e-9)return null;return[u.cy*d,(u.k==='b'?`${un(u.n)}${PJ('sen',acuD(u))}`:un(u.n))+`·${fm2(Math.abs(d))}`,d<0]};
  const js=(ts)=>ts.map((t,i)=>{const neg=t[2]!==undefined?t[2]:t[0]<0;return(neg?(i?' − ':'−'):(i?' + ':''))+t[1]}).join('')||'0';
  const solveLine=(us)=>{const nw=us.filter(u=>!known.has(u));if(nw.length!==1)return '';const u=nw[0];known.add(u);return `<div class="eq res">${unR(u.n)} = <span class="rv">${fx(u.v)} ${unit(u)}</span></div>`};
  // términos {v: valor con signo, n: texto numérico, y: texto simbólico}
  const two=(ts)=>{const f=k=>ts.map((t,i)=>{const ng=t.sy!==undefined?t.sy<0:t.v<0;return(ng?(i?' − ':'−'):(i?' + ':''))+t[k]}).join('')||'0';const A=f('y'),B=f('n');return A===B?[A]:[A,B]};
  const eqLines=(lhs,ts)=>{const L=two(ts);return `<div class="eq">${lhs} = 0: &nbsp;<span class="rv">${L[0]} = 0</span></div>`+(L[1]?`<div class="eq"><span style="visibility:hidden" aria-hidden="true">${lhs} = 0: </span>&nbsp;<span class="rv">${L[1]} = 0</span></div>`:'')};
  // momentos respecto a xp de las fuerzas que están entre lo y hi (sin incluir los extremos que son articulación)
- const qRT=(q,lo,hi)=>{const kb=q.proj?CT:1,A=Math.max(lo,q.x1),B=Math.min(hi,q.x2),ln=(B-A)*kb,tl=q.tri?'/2':'';if(q.tri&&(A>q.x1+1e-9||B<q.x2-1e-9)){const v=fx(qR(q,lo,hi).R*Math.hypot(q.cx,q.cy));return{y:v,n:v}}return{y:`${nmH(q.l.id)}·${fx(ln)}${tl}`,n:`${fx(q.q/kb)}·${fx(ln)}${tl}`}};
- // viga horizontal: la carga inclinada se descompone y solo da momento la componente perpendicular a la viga; viga inclinada: fuerza × distancia mínima
- const trg=(fy,F)=>PJ('sen',Math.asin(Math.min(1,Math.abs(fy)/F))*180/Math.PI),armF=(M,F,D,fy)=>TILT()?`·${fx(Math.abs(M)/F)}`:`${trg(fy,F)}·${fx(Math.abs(D))}`;
- const momT=(xp,lo,hi)=>{const T=[],us=[],d=x=>fx(Math.abs(x-xp)*CT),inS=x=>x>lo+1e-9&&x<hi-1e-9;
-  const dyv=x=>fx(Math.abs(SN*(x-xp))),hz=x=>Math.abs(SN)>1e-12&&Math.abs(x-xp)>1e-9;
-  // cargas: su resultante por la distancia mínima a su línea de acción (una sola multiplicación)
-  R.F.forEach(f=>{if(!inS(f.x)||Math.abs(f.x-xp)<1e-9)return;const D=f.x-xp,M=D*(f.fy*CT-f.fx*SN),F=Math.hypot(f.fx,f.fy);if(Math.abs(M)<1e-12)return;const ar=armF(M,F,D,f.fy);if(ar==='·0')return;// brazo que se redondea a 0: la fuerza pasa por el punto
-  
-   T.push({v:M,n:`${fx(F)}${ar}`,y:`${nmH(f.l.id)}${ar}`})});
-  R.Q.forEach(q=>{const r=qR(q,lo,hi);if(Math.abs(r.R)<1e-12||Math.abs(r.xc-xp)<1e-9)return;const D=r.xc-xp,M=r.R*D*(q.cy*CT-q.cx*SN),u=Math.hypot(q.cx,q.cy);if(Math.abs(M)<1e-12)return;const ar=armF(D*(q.cy*CT-q.cx*SN),u,D,q.cy),t=qRT(q,lo,hi);if(ar==='·0')return;
-   T.push({v:M,n:`${t.n}${ar}`,y:`${t.y}${ar}`})});
+ const qRT=(q,lo,hi)=>{const kb=q.proj?CT:1,A=Math.max(lo,q.x1),B=Math.min(hi,q.x2),ln=(B-A)*kb,tl=q.tri?'/2':'';if(q.tri&&(A>q.x1+1e-9||B<q.x2-1e-9)){const v=fx(qR(q,lo,hi).R*Math.hypot(q.cx,q.cy));return{y:v,n:v}}return{y:`${nmH(q.l.id)}·${fm2(ln)}${tl}`,n:`${fx(q.q/kb)}·${fm2(ln)}${tl}`}};
+ // viga horizontal: la carga inclinada se descompone y solo da momento la componente perpendicular a la viga; viga inclinada: ver momC
+ const trg=(fy,F)=>PJ('sen',Math.asin(Math.min(1,Math.abs(fy)/F))*180/Math.PI),
+  // términos del momento de una carga (fx_, fy_ de valor total) a la distancia D medida sobre la viga
+  mLd=(D,fx_,fy_)=>TILT()?momC(D*CT,D*SN,fx_,fy_,true).map(o=>({v:o.v,s:`${o.tr}·${fm2(o.d)}`})):Math.abs(D)<5e-3||Math.abs(fy_)<1e-12?[]:[{v:D*fy_,s:`${trg(fy_,Math.hypot(fx_,fy_))}·${fm2(D)}`}];
+ const momT=(xp,lo,hi)=>{const T=[],us=[],d=x=>fm2(Math.abs(x-xp)*CT),inS=x=>x>lo+1e-9&&x<hi-1e-9;
+  const dyv=x=>fm2(Math.abs(SN*(x-xp))),hz=x=>Math.abs(SN)>1e-12&&Math.abs(x-xp)>1e-9;
+  // cargas: su resultante, proyectada si hace falta
+  R.F.forEach(f=>{if(inS(f.x))mLd(f.x-xp,f.fx,f.fy).forEach(o=>T.push({v:o.v,n:`${fx(Math.hypot(f.fx,f.fy))}${o.s}`,y:`${nmH(f.l.id)}${o.s}`}))});
+  R.Q.forEach(q=>{const r=qR(q,lo,hi);if(Math.abs(r.R)<1e-12)return;const t=qRT(q,lo,hi);mLd(r.xc-xp,q.cx*r.R,q.cy*r.R).forEach(o=>T.push({v:o.v,n:`${t.n}${o.s}`,y:`${t.y}${o.s}`}))});
   R.C.forEach(c=>{if(inS(c.x))T.push({v:c.c,n:fx(Math.abs(c.c)),y:nmH(c.l.id)})});
-  R.U.forEach(u=>{if(!inS(u.x))return;if(!u.cm&&u.k==='b'&&Math.abs(u.x-xp)>1e-9){const D=u.x-xp,cr=u.cy*CT-u.cx*SN,dt=u.cx*CT+u.cy*SN;if(Math.abs(cr)<1e-9)return;if(Math.abs(dt)<1e-9){const ar=fx(Math.abs(D)),t=`${un(u.n)}·${ar}`;T.push({v:Math.sign(D*cr),n:known.has(u)?`${kv(u)}·${ar}`:t,y:t});us.push(u);return}}let t=null,add=false;if(u.cm)t=un(u.n);else if(Math.abs(u.cy)>8.7e-5&&Math.abs(u.x-xp)>1e-9)t=(u.k==='b'?`${un(u.n)}${PJ('sen',acuD(u))}`:un(u.n))+`·${d(u.x)}`;if(t){add=true;const nk=known.has(u)?(u.cm?kv(u):(u.k==='b'?`${kv(u)}${PJ('sen',acuD(u))}`:kv(u))+`·${d(u.x)}`):t;T.push({v:u.cm?1:Math.sign(u.cy*(u.x-xp)),n:nk,y:t})}
+  R.U.forEach(u=>{if(!inS(u.x))return;if(!u.cm&&u.k==='b'&&Math.abs(u.x-xp)>1e-9){const D=u.x-xp,cr=u.cy*CT-u.cx*SN,dt=u.cx*CT+u.cy*SN;if(Math.abs(cr)<1e-9)return;if(Math.abs(dt)<1e-9){const ar=fm2(Math.abs(D)),t=`${un(u.n)}·${ar}`;T.push({v:Math.sign(D*cr),n:known.has(u)?`${kv(u)}·${ar}`:t,y:t});us.push(u);return}}let t=null,add=false;if(u.cm)t=un(u.n);else if(Math.abs(u.cy)>8.7e-5&&Math.abs(u.x-xp)>1e-9)t=(u.k==='b'?`${un(u.n)}${PJ('sen',acuD(u))}`:un(u.n))+`·${d(u.x)}`;if(t){add=true;const nk=known.has(u)?(u.cm?kv(u):(u.k==='b'?`${kv(u)}${PJ('sen',acuD(u))}`:kv(u))+`·${d(u.x)}`):t;T.push({v:u.cm?1:Math.sign(u.cy*(u.x-xp)),n:nk,y:t})}
    if(!u.cm&&Math.abs(u.cx)>8.7e-5&&hz(u.x)){add=true;const ty=(u.k==='b'?`${un(u.n)}${PJ('cos',acuD(u))}`:un(u.n))+`·${dyv(u.x)}`,nk=known.has(u)?(u.k==='b'?`${kv(u)}${PJ('cos',acuD(u))}`:kv(u))+`·${dyv(u.x)}`:ty;T.push({v:Math.sign(-u.cx*SN*(u.x-xp)),n:nk,y:ty})}if(add)us.push(u)});
   return{T,us}};
  // articulaciones internas: Mf = 0 con las fuerzas de un lado
@@ -3908,14 +3916,14 @@ function reacSteps(R){if(!R.ok){$('reac').innerHTML=_t('j.corrige_la_definicion_
  else if(rest.length)h+=`<div class="step"><h3>${_t('j.resolviendo_el_sistema_de')}</h3><p>${_t('j.ninguna_ecuacion_tiene_una')}</p>${rest.map(u=>`<div class="eq res">${unR(u.n)} = <span class="rv">${fx(u.v)} ${unit(u)}</span></div>`).join('')}</div>`;
  // Comprobación
  const others=[...new Set(R.P)].filter(x=>Math.abs(x-xO)>1e-6);const xv=S.sup.filter(s=>isV(s)).map(s=>+s.x).filter(x=>Math.abs(x-xO)>1e-6),xc=ckPt(h,P,[...others,...xv.reverse()])??xv.pop()??(others.length?others[others.length-1]:xO);
- const h0=h.length;const C=letterAt(P,xc);const cT=[];let sum=0;const dC=x=>fx(Math.abs(x-xc)*CT);
- R.PF.forEach(f=>{if(f.kind==='re')return;const d=f.x-xc;if(Math.abs(d)<1e-9)return;const M=d*(f.fy*CT-f.fx*SN),F=Math.hypot(f.fx,f.fy);if(Math.abs(M)<1e-12)return;sum+=M;const ar=armF(M,F,d,f.fy);if(ar==='·0')return;cT.push({v:M,n:`${fx(F)}${ar}`,y:`${nmH(f.l.id)}${ar}`})});
- R.Q.forEach(q=>{const r=qR(q,q.x1,q.x2),d=r.xc-xc;if(Math.abs(d)<1e-9)return;const M=r.R*d*(q.cy*CT-q.cx*SN),u=Math.hypot(q.cx,q.cy);if(Math.abs(M)<1e-12)return;sum+=M;const ar=armF(d*(q.cy*CT-q.cx*SN),u,d,q.cy),t=qRT(q,-1e9,1e9);if(ar==='·0')return;cT.push({v:M,n:`${t.n}${ar}`,y:`${t.y}${ar}`})});
+ const h0=h.length;const C=letterAt(P,xc);const cT=[];let sum=0;const dC=x=>fm2(Math.abs(x-xc)*CT);
+ R.PF.forEach(f=>{if(f.kind==='re')return;const d=f.x-xc;sum+=d*(f.fy*CT-f.fx*SN);mLd(d,f.fx,f.fy).forEach(o=>cT.push({v:o.v,n:`${fx(Math.hypot(f.fx,f.fy))}${o.s}`,y:`${nmH(f.l.id)}${o.s}`}))});
+ R.Q.forEach(q=>{const r=qR(q,q.x1,q.x2),d=r.xc-xc,t=qRT(q,-1e9,1e9);sum+=r.R*d*(q.cy*CT-q.cx*SN);mLd(d,q.cx*r.R,q.cy*r.R).forEach(o=>cT.push({v:o.v,n:`${t.n}${o.s}`,y:`${t.y}${o.s}`}))});
  const pRe=f=>f.kind==='re'&&f.us.length===1&&f.us[0].k==='b'&&Math.abs(f.us[0].cx*CT+f.us[0].cy*SN)<1e-9;
- R.PF.forEach(f=>{if(!pRe(f))return;const u=f.us[0],d=f.x-xc;if(Math.abs(d)<1e-9)return;const v=d*(f.fy*CT-f.fx*SN);if(Math.abs(v)<1e-12)return;sum+=v;const ar=fx(Math.abs(d));cT.push({v,sy:Math.sign(d*(u.cy*CT-u.cx*SN)),n:`<span class="r">${u.v<0?'('+fx(u.v)+')':fx(u.v)}</span>·${ar}`,y:`${unS(u)}·${ar}`})});
+ R.PF.forEach(f=>{if(!pRe(f))return;const u=f.us[0],d=f.x-xc;if(Math.abs(d)<1e-9)return;const v=d*(f.fy*CT-f.fx*SN);if(Math.abs(v)<1e-12)return;sum+=v;const ar=fm2(Math.abs(d));cT.push({v,sy:Math.sign(d*(u.cy*CT-u.cx*SN)),n:`<span class="r">${u.v<0?'('+fx(u.v)+')':fx(u.v)}</span>·${ar}`,y:`${unS(u)}·${ar}`})});
  R.PF.forEach(f=>{if(f.kind!=='re'||pRe(f))return;const d=f.x-xc;if(Math.abs(f.fy)>1e-12&&Math.abs(d)>1e-9){const v=f.fy*d*CT;sum+=v;
   const ub_=f.kind==='re'?f.us.find(u=>u.k==='b'&&Math.abs(u.cy)>8.7e-5):null,sg=ub_?Math.sign(ub_.cy):1,fyD=f.fy*sg;const y=f.kind==='re'?f.us.filter(u=>Math.abs(u.cy)>8.7e-5).map(u=>symU(u,'y')).join(' + '):symF(f.l,'y');cT.push({v,sy:f.kind==='re'?Math.sign(d)*sg:undefined,n:f.kind==='re'?`<span class="r">${fyD<0?'('+fx(fyD)+')':fx(fyD)}</span>·${dC(f.x)}`:`${fx(Math.abs(f.fy))}·${dC(f.x)}`,y:`${f.kind==='re'&&f.us.filter(u=>Math.abs(u.cy)>8.7e-5).length>1?'('+y+')':y}·${dC(f.x)}`})}});
- R.PF.forEach(f=>{if(f.kind!=='re'||pRe(f))return;const d=f.x-xc;if(Math.abs(f.fx)>1e-12&&Math.abs(SN*d)>1e-9){const v=-f.fx*SN*d;sum+=v;const dv=fx(Math.abs(SN*d)),y=f.kind==='re'?f.us.filter(u=>Math.abs(u.cx)>8.7e-5).map(u=>u.k==='b'?`${unS(u)}${PJ('cos',acuD(u))}`:unS(u)).join(' + '):symF(f.l,'x');const ubx=f.kind==='re'?f.us.find(u=>u.k==='b'&&Math.abs(u.cx)>8.7e-5):null,sgx=ubx?Math.sign(ubx.cx):1,fxD=f.fx*sgx;
+ R.PF.forEach(f=>{if(f.kind!=='re'||pRe(f))return;const d=f.x-xc;if(Math.abs(f.fx)>1e-12&&Math.abs(SN*d)>1e-9){const v=-f.fx*SN*d;sum+=v;const dv=fm2(Math.abs(SN*d)),y=f.kind==='re'?f.us.filter(u=>Math.abs(u.cx)>8.7e-5).map(u=>u.k==='b'?`${unS(u)}${PJ('cos',acuD(u))}`:unS(u)).join(' + '):symF(f.l,'x');const ubx=f.kind==='re'?f.us.find(u=>u.k==='b'&&Math.abs(u.cx)>8.7e-5):null,sgx=ubx?Math.sign(ubx.cx):1,fxD=f.fx*sgx;
   cT.push({v,sy:f.kind==='re'?Math.sign(-SN*d)*sgx:undefined,n:f.kind==='re'?`<span class="r">${fxD<0?'('+fx(fxD)+')':fx(fxD)}</span>·${dv}`:`${fx(Math.abs(f.fx))}·${dv}`,y:`${f.kind==='re'&&f.us.filter(u=>Math.abs(u.cx)>8.7e-5).length>1?'('+y+')':y}·${dv}`})}});
  R.PC.forEach(c=>{sum+=c.c;cT.push({v:c.c,sy:c.kind==='re'?1:undefined,n:c.kind==='re'?`<span class="r">${c.c<0?'('+fx(c.c)+')':fx(c.c)}</span>`:fx(Math.abs(c.c)),y:c.kind==='re'?unS(c.um):nmH(c.l.id)})});
  const okc=Math.abs(sum)<1e-6*Math.max(1,...cT.map(t=>Math.abs(t.v)));const CL=two(cT);
@@ -3940,7 +3948,7 @@ function tramos(R){if(!R.ok){$('tramos').innerHTML='';return[]}
  const nT=(f,c,q)=>R.PF.reduce((n,p)=>n+(f(p.x)?(Math.abs(p.fx)>1e-9)+(Math.abs(p.fy)>1e-9):0),0)+R.PC.reduce((n,p)=>n+(f(p.x)&&Math.abs(p.c)>1e-9),0)+R.Q.reduce((n,p)=>n+(q(p)?(Math.abs(p.cx)>1e-12)+(Math.abs(p.cy)>1e-12):0),0);
  for(let i=0;i<P.length-1;i++){if(P[i+1]-P[i]<1e-6)continue;
   const nL=nT(x=>x<=P[i]+1e-9,0,q=>q.x1<P[i]-1e-9),nR=nT(x=>x>=P[i+1]-1e-9,0,q=>q.x2>P[i+1]+1e-9),mir=nR<nL,RR=mir?MR:R;
-  const a=mir?L-P[i+1]:P[i],b=mir?L-P[i]:P[i+1],nA=mir?LET[i+1]:LET[i],nB=mir?LET[i]:LET[i+1],TRL=RR.Q.some(q=>q.sh!=='u'&&q.x1<=a+1e-9&&q.x2>a+1e-9),O=TRL?a:0,X_=mir?XV+"'":XV,xm=v=>{const d=v-O;return Math.abs(d)<1e-9?X_:d<0?`(${X_} + ${fx(-d)})`:`(${X_} − ${fx(d)})`},pd=(C,c,x0,n)=>padd(C,c,x0-O,n);
+  const a=mir?L-P[i+1]:P[i],b=mir?L-P[i]:P[i+1],nA=mir?LET[i+1]:LET[i],nB=mir?LET[i]:LET[i+1],TRL=RR.Q.some(q=>q.sh!=='u'&&q.x1<=a+1e-9&&q.x2>a+1e-9),O=TRL?a:0,X_=mir?XV+"'":XV,xm=v=>{const d=v-O;return Math.abs(d)<1e-9?X_:d<0?`(${X_} + ${fm2(d)})`:`(${X_} − ${fm2(d)})`},pd=(C,c,x0,n)=>padd(C,c,x0-O,n);
   const effX=(x,sd)=>{if(!mir)return eff(R,x,sd);return eff(R,L-x,-sd)};
   const Nt=[],Vt=[],Mt=[],NS=[],VS=[],MS=[];const nC=[0,0],vC=[0,0,0],mC=[0,0,0,0];
   [...RR.PF].sort((p,q)=>p.x-q.x).forEach(f=>{if(f.x<=a+1e-9){
@@ -3952,11 +3960,11 @@ function tramos(R){if(!R.ok){$('tramos').innerHTML='';return[]}
   let kind=0,nLin=false,TRI='';// 0 sin repartida, 1 uniforme, 2 triangular
   RR.Q.forEach(q=>{if(q.x1>a+1e-9)return;const sy=Math.sign(q.cy),sxg=Math.sign(q.cx),Yn=symF(q.l,'y'),Xn=symF(q.l,'x'),hy=Math.abs(q.cy)>8.7e-5,hx=Math.abs(q.cx)>8.7e-5;
    if(q.x2<=a+1e-9){// entera a la izquierda: su resultante
-    const{R:Rq,xc}=qR(q,q.x1,q.x2),tl=q.tri?'/2':'',L=fx(q.len);
+    const{R:Rq,xc}=qR(q,q.x1,q.x2),tl=q.tri?'/2':'',L=fm2(q.len);
     if(hy){Vt.push([-q.cy*Rq,'']);vC[0]-=q.cy*Rq;Mt.push([q.cy*Rq,xm(xc)]);pd(mC,q.cy*Rq,xc,1);VS.push([-sy,`${Yn}·${L}${tl}`]);MS.push([sy,gAx(q.l)==='v'?`${nmH(q.l.id)}·(${L}·cos ${thT()})${tl}·(${xm(xc)}·cos ${thT()})`:`${Yn}·${L}${tl}·${xm(xc)}`])}
     if(hx){Nt.push([-q.cx*Rq,'']);nC[0]-=q.cx*Rq;NS.push([-sxg,`${Xn}·${L}${tl}`])}return}
    // la carga cubre el tramo: R(x) = w0·u + k·u²/2, M(x) = w0·u²/2 + k·u³/6, con u = x − x1
-   kind=Math.max(kind,q.tri?2:1);const u=xm(q.x1),L=fx(q.len);
+   kind=Math.max(kind,q.tri?2:1);const u=xm(q.x1),L=fm2(q.len);
    // carga triangular: altura y en la sección por semejanza de triángulos; resultante base·y/2 a base/3 (trapecio = rectángulo + triángulo)
    const isT=q.sh!=='u',oq=q.l._o||q.l,qN=nmH(q.l.id),yN=`y<sub>${(NM[q.l.id]||'q1').slice(1)}</sub>`,pjB=TILT()&&!isB(oq)&&oq.ref!=='L',gvq=gAx(q.l)==='v',bs=pjB?`(${u}·cos ${thT()})`:u,pf=c=>symF({...q.l,_f:''},c).replace(qN,'');
    if(isT){const qm=+oq.q,rt=fx(qm/q.len);TRI+=`<div class="semj">${semjSVG(mir?q.sh==='tl':q.sh==='tr',q.sh==='tr',u.replace(/<[^>]+>/g,''),fm2(q.len),NM[q.l.id]||'q',`var(--q${(LV[q.l.id]||0)%3})`)}<div><p class="hint" style="margin:0">${_t('j.semejanza_de_triangulos')} ${q.sh==='tr'?`${qN}/${L} = ${yN}/${u}`:`${qN}/${L} = ${yN}/(${L} − ${u})`}</p><div class="eq">${yN} = ${q.sh==='tr'?`${qN}·${u}/${L} = ${rt}·${u}`:`${qN}·(${L} − ${u})/${L} = ${rt}·(${L} − ${u})`}</div><p class="hint" style="margin:0">${q.sh==='tr'?_t('j.resultante_del_triangulo_par',{a:bs,b:yN,c:gvq?bs:u}):_t('j.trapecio_parcial_rectangulo_',{a:bs,b:yN,c:gvq?bs:u,d:bs,e:qN,f:yN,g:gvq?bs:u})}${pjB?_t('j.la_base_se_mide'):''}</p></div></div>`}
@@ -3975,10 +3983,10 @@ function tramos(R){if(!R.ok){$('tramos').innerHTML='';return[]}
   // V = 0 dentro del tramo: extremo del flector
   const roots=[];if(Math.abs(vC[2])>1e-12){const D=vC[1]*vC[1]-4*vC[2]*vC[0];if(D>=0){const sq=Math.sqrt(D);roots.push((-vC[1]+sq)/(2*vC[2]),(-vC[1]-sq)/(2*vC[2]))}}else if(Math.abs(vC[1])>1e-12)roots.push(-vC[0]/vC[1]);
   const rIn=roots.map(r=>r+O).filter(x0=>x0>a+1e-6&&x0<b-1e-6).sort((p,q)=>p-q);
-  rIn.forEach(x0=>{const e=effX(x0,1);ext+=`<p class="hint">${_t('j.v_0_en_m',{a:X_,b:fx(x0-O),c:fx(e.M)})}</p>`;out.push({x:mir?L-x0:x0,M:e.M})});
+  rIn.forEach(x0=>{const e=effX(x0,1);ext+=`<p class="hint">${_t('j.v_0_en_m',{a:X_,b:fm2(x0-O),c:fx(e.M)})}</p>`;out.push({x:mir?L-x0:x0,M:e.M})});
   // puntos de la tabla: extremos; si hay repartida, también ¼, ½, ¾ y el punto con V = 0
-  let pts=[{x:a,s:1,h:`${X_} = ${fx(a-O)} (${nA})`},{x:b,s:-1,h:`${X_} = ${fx(b-O)} (${nB})`}];
-  if(kind>0){[0.25,0.5,0.75].forEach(t=>{const x=a+(b-a)*t;if(!rIn.some(r=>Math.abs(r-x)<0.06*(b-a)))pts.push({x,s:1,h:`${X_} = ${fx(x-O)}`})});rIn.forEach(x=>{const dV=vC[1]+2*vC[2]*(x-O);pts.push({x,s:1,h:`${X_} = ${fx(x-O)}<br><small>V = 0, Mf ${(mir?dV<0:dV>0)?_t('j.max'):_t('j.min')}</small>`,mx:true})})}
+  let pts=[{x:a,s:1,h:`${X_} = ${fm2(a-O)} (${nA})`},{x:b,s:-1,h:`${X_} = ${fm2(b-O)} (${nB})`}];
+  if(kind>0){[0.25,0.5,0.75].forEach(t=>{const x=a+(b-a)*t;if(!rIn.some(r=>Math.abs(r-x)<0.06*(b-a)))pts.push({x,s:1,h:`${X_} = ${fm2(x-O)}`})});rIn.forEach(x=>{const dV=vC[1]+2*vC[2]*(x-O);pts.push({x,s:1,h:`${X_} = ${fm2(x-O)}<br><small>V = 0, Mf ${(mir?dV<0:dV>0)?_t('j.max'):_t('j.min')}</small>`,mx:true})})}
   pts.sort((p,q)=>p.x-q.x);const ev=pts.map(p=>effX(p.x,p.s));
   const law=(kind===2?_t('j.tramo_con_carga_triangular',{a:X_,b:X_}):kind===1?_t('j.tramo_con_carga_repartida',{a:X_,b:X_}):_t('j.tramo_con_carga_puntual',{a:X_}))+(nLin?_t('j.la_carga_repartida_inclinada',{a:kind===2?_t('j.como_una_parabola'):'linealmente'}):'');
   const simp=(t,p)=>t.length>1&&p!==joinT(t)?` = ${p}`:'';
@@ -3986,10 +3994,10 @@ function tramos(R){if(!R.ok){$('tramos').innerHTML='';return[]}
   const xs=a+0.6*(b-a),res=[],toO=v=>mir?L-v:v;
   // tramo descargado con nada al lado elegido: N, V y Mf nulos (se explica con una nota en lugar de las ecuaciones)
   const Z=!NS.length&&!VS.length&&!MS.length&&kind===0&&!Nt.length&&!Vt.length&&!Mt.length;
-  RR.Q.forEach(q=>{if(q.x1>a+1e-9)return;const o=R.Q.find(o=>o.l===q.l)||q,nm=nmS(q.l.id),Ls=fx(q.len),base={dx:o.cx,dy:-o.cy,c:'q'+((LV[q.l.id]||0)%3),rn:`R<tspan baseline-shift="sub" font-size="75%">${NM[q.l.id]||'q'}</tspan>`,ga:gAx(q.l)};
+  RR.Q.forEach(q=>{if(q.x1>a+1e-9)return;const o=R.Q.find(o=>o.l===q.l)||q,nm=nmS(q.l.id),Ls=fm2(q.len),base={dx:o.cx,dy:-o.cy,c:'q'+((LV[q.l.id]||0)%3),rn:`R<tspan baseline-shift="sub" font-size="75%">${NM[q.l.id]||'q'}</tspan>`,ga:gAx(q.l)};
    if(q.x2<=a+1e-9){const{xc}=qR(q,q.x1,q.x2);res.push({...base,x:toO(xc),t:`${gAx(q.l)==='v'?`${nm}·${Ls}·cos θ`:`${nm}·${Ls}`}${q.tri?'/2':''} = ${fx(q.q*q.len*(q.tri?.5:1))} kN`});return}
    const u=xm(q.x1),uu=xs-q.x1,uh=u===X_?`${X_}/2`:`${u}/2`,u3=u===X_?`${X_}/3`:`${u}/3`;
-   const gq=gAx(q.l)==='v',tU=gq?`${nm}·(${u}·cos θ) = ${fx(q.q)}·${u} kN`:`${nm}·${u} = ${fx(q.q)}·${u} kN`,yS=`y<tspan baseline-shift="sub" font-size="75%">${(NM[q.l.id]||'q1').slice(1)}</tspan>`,tT=gq?`(${u}·cos θ)·${yS}/2 = ${fx(q.q)}·${u}²/${fx(2*q.len)} kN`:`${u}·${yS}/2 = ${fx(q.q)}·${u}²/${fx(2*q.len)} kN`;
+   const gq=gAx(q.l)==='v',tU=gq?`${nm}·(${u}·cos θ) = ${fx(q.q)}·${u} kN`:`${nm}·${u} = ${fx(q.q)}·${u} kN`,yS=`y<tspan baseline-shift="sub" font-size="75%">${(NM[q.l.id]||'q1').slice(1)}</tspan>`,tT=gq?`(${u}·cos θ)·${yS}/2 = ${fx(q.q)}·${u}²/${fm2(2*q.len)} kN`:`${u}·${yS}/2 = ${fx(q.q)}·${u}²/${fm2(2*q.len)} kN`;
    if(q.sh==='u')res.push({...base,x:toO(q.x1+uu/2),t:tU,d:uh});
    else if(q.sh==='tr')res.push({...base,x:toO(q.x1+2*uu/3),t:tT,d:u3});
    else{res.push({...base,x:toO(q.x1+uu/2),t:tU,d:uh});res.push({...base,x:toO(q.x1+2*uu/3),up:true,t:tT,d:u3})}});
@@ -4910,15 +4918,29 @@ function drawQ(R){QBANDS=[];QLBL=[];const sv=$('sv'),bw=sv.getBoundingClientRect
 // flecha de una fuerza en el punto P (pantalla) con dirección d: empuja (punta en P) salvo que el cuerpo de la flecha caiga sobre una barra; entonces tira (cola en P)
 function qBarDirsAt(P,SG){const D=[];SG.forEach(([a,b])=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<1)return;const t=[(b[0]-a[0])/L,(b[1]-a[1])/L],u=(P[0]-a[0])*t[0]+(P[1]-a[1])*t[1],off=Math.abs((P[0]-a[0])*t[1]-(P[1]-a[1])*t[0]);if(off>1.5||u<-1.5||u>L+1.5)return;if(u<L-1.5)D.push(t);if(u>1.5)D.push([-t[0],-t[1]])});return D}
 function qArrPts(P,d,len,SG,gap=5){const D=qBarDirsAt(P,SG),pull=D.some(t=>-d[0]*t[0]-d[1]*t[1]>0.85);return pull?{tl:[P[0]+d[0]*gap,P[1]+d[1]*gap],tip:[P[0]+d[0]*(gap+len),P[1]+d[1]*(gap+len)],lab:[P[0]+d[0]*(gap+len+12),P[1]+d[1]*(gap+len+12)]}:{tip:[P[0]-d[0]*gap,P[1]-d[1]*gap],tl:[P[0]-d[0]*(gap+len),P[1]-d[1]*(gap+len)],lab:[P[0]-d[0]*(gap+len+10),P[1]-d[1]*(gap+len+10)]}}
+// ¿los puntos p y q están unidos por barras en línea recta? Entonces su distancia se mide sobre la barra
+function qEnBar(p,q){for(let i=1;i<10;i++){const x=p[0]+(q[0]-p[0])*i/10,y=p[1]+(q[1]-p[1])*i/10;if(!QGm.sg.some(g=>dSeg(x,y,[g.a.x,g.a.y,g.b.x,g.b.y])<1e-4))return false}return true}
 // repartida recortada al intervalo [A,B] (en la parte tomada), como carga trapecial si no es uniforme
 function qClipL(l,A,B){const q=qObjQ(l);if(A<=q.x1+1e-9&&B>=q.x2-1e-9)return l;const w=x=>q.w0+q.k*(x-q.x1),f=q.fac||1;return q.sh==='u'?{...l,x1:A,x2:B}:{...l,x1:A,x2:B,sh:'tz',q0:w(A)/f,q1:w(B)/f}}
 // resultante de una repartida en [A,B]: flecha discontinua en su centro de gravedad, con su valor
-function qResSVG(q,A,B,lab){lab=lab.replace(/<sub>(.*?)<\/sub>/g,'<tspan baseline-shift="sub" font-size="75%">$1</tspan>');const r=qR(q,A,B);if(Math.abs(r.R)<1e-12)return null;const[X,Y]=qS(r.xc),s=Math.sign(r.R),[ux,uy]=qScr([q.cx*s,q.cy*s]),lev=LV[q.l.id]||0,c='q'+(lev%3),pq=qPry(q),lv0=pq?(()=>{const o=[-ux*s,-uy*s],l1=qClipL(q.l,A,B),a=qS(A),b=qS(B),h=P=>P[0]*o[0]+P[1]*o[1];return Math.max(h(a),h(b),qPryLv(l1,q,o)??-1/0)-h([X,Y])+PRYG-3})():0,L=QH+44+lev*(QH+6)+lv0,tip=[X-ux*4,Y-uy*4],tl=[tip[0]-ux*L,tip[1]-uy*L];
- const an=Math.abs(ux)>0.6?'middle':'middle',ty=uy>0.3?tl[1]-6:uy<-0.3?tl[1]+16:tl[1]-8;
- return{svg:arrow(tl[0],tl[1],tip[0],tip[1],'rq '+c,'rqf '+c,8)+`<text x="${r2(tl[0]+(Math.abs(ux)>0.6?ux*-6:0))}" y="${r2(ty)}" text-anchor="${Math.abs(ux)>0.6?(ux>0?'end':'start'):'middle'}" class="rqt ${c}" style="font-size:12px;font-weight:700">${lab}</text>`,P:[X,Y],u:[ux,uy],xc:r.xc,F:Math.abs(r.R)*Math.hypot(q.cx,q.cy)}}
+function qResSVG(q,A,B,lab,dc){lab=lab.replace(/<sub>(.*?)<\/sub>/g,'<tspan baseline-shift="sub" font-size="75%">$1</tspan>');const r=qR(q,A,B);if(Math.abs(r.R)<1e-12)return null;const[X,Y]=qS(r.xc),s=Math.sign(r.R),[ux,uy]=qScr([q.cx*s,q.cy*s]),lev=LV[q.l.id]||0,c='q'+(lev%3),pq=qPry(q),lv0=pq?(()=>{const o=[-ux*s,-uy*s],l1=qClipL(q.l,A,B),a=qS(A),b=qS(B),h=P=>P[0]*o[0]+P[1]*o[1];return Math.max(h(a),h(b),qPryLv(l1,q,o)??-1/0)-h([X,Y])+PRYG-3})():0,L=QH+44+lev*(QH+6)+lv0,tip=[X-ux*4,Y-uy*4],tl=[tip[0]-ux*L,tip[1]-uy*L];
+ const la=Math.abs(ux)>(dc&&Math.abs(q.cx*q.cy)>1e-6?0.02:0.6),ty=uy>0.3?tl[1]-6:uy<-0.3?tl[1]+16:tl[1]-8;
+ return{svg:arrow(tl[0],tl[1],tip[0],tip[1],'rq '+c,'rqf '+c,8)+`<text x="${r2(tl[0]+(la?ux*-6:0))}" y="${r2(ty)}" text-anchor="${la?(ux>0?'end':'start'):'middle'}" class="rqt ${c}" style="font-size:12px;font-weight:700">${lab}</text>`,P:[X,Y],tl,tip,u:[ux,uy],xc:r.xc,F:Math.abs(r.R)*Math.hypot(q.cx,q.cy)}}
+// flecha de una carga puntual, como la dibuja qLoadSVG en los esquemas
+function qLdArr(P,u,SG){const A=qArrPts(P,u,60,SG);if(Math.hypot(A.tl[0]-P[0],A.tl[1]-P[1])<10)return A;const tip=[P[0]-u[0]*5,P[1]-u[1]*5];return{tip,tl:[tip[0]-u[0]*60,tip[1]-u[1]*60]}}
+// componentes de una fuerza inclinada, desde la cola de su flecha (paralelogramo), con lo que se escribe en la ecuación: nm·cos α y nm·sen α.
+// v: valor de la fuerza si se conoce; solo: 'x' o 'y' para dibujar una; ax: dirección (pantalla) del primer eje, horizontal si no se indica
+function qDecSVG(tl,tip,nm,v,solo,ax,alt){const ob=!!ax&&!TILT();ax=ax||[1,0];const V=[tip[0]-tl[0],tip[1]-tl[1]],m=Math.hypot(V[0],V[1]);if(m<1)return'';const a=V[0]*ax[0]+V[1]*ax[1],A=[tl[0]+ax[0]*a,tl[1]+ax[1]*a],B=[tip[0]-ax[0]*a,tip[1]-ax[1]*a],b=Math.hypot(B[0]-tl[0],B[1]-tl[1]);if(Math.abs(a)<.01*m||b<.01*m)return'';
+ if(alt!=null&&(alt-tl[0])*(tl[0]-A[0])>0&&Math.abs(alt-tl[0])<125)alt=1;else alt=0;// alt: abscisa de la sección; si el rótulo de la vertical cae sobre ella, se dibuja en el otro lado del paralelogramo
+ const al=Math.atan2(b,Math.abs(a))*180/Math.PI,ln=(p,q)=>`<line x1="${r2(p[0])}" y1="${r2(p[1])}" x2="${r2(q[0])}" y2="${r2(q[1])}" class="dxl"/>`,
+ one=(E,W,k)=>{// E: extremo de la componente; W: el de la otra (el rótulo va al lado contrario)
+  const M=[(tl[0]+E[0])/2,(tl[1]+E[1])/2],o=[tl[0]-W[0],tl[1]-W[1]],h=Math.hypot(o[0],o[1])||1,ox=o[0]/h,oy=o[1]/h,hz=Math.abs(ox)<=.5,sg=Math.sign(E[0]-tl[0])||1,an=hz?(sg>0?'start':'end'):ox>0?'start':'end',tx=`${nm}·${k==='c'?'cos':SEN()} ${fx(al)}°${v==null?'':' = '+fx(v*(k==='c'?Math.abs(a):b)/m)}`;
+  if(k==='s'&&alt)return ln(tl,E)+ln(E,tip)+arrow(W[0],W[1],tip[0],tip[1],'dxa','dxf',6)+`<text x="${r2(W[0]-ox*6)}" y="${r2((W[1]+tip[1])/2+4)}" text-anchor="${ox>0?'end':'start'}" class="dxt" style="font-size:11.5px">${tx}</text>`;
+  return ln(E,tip)+arrow(tl[0],tl[1],E[0],E[1],'dxa','dxf',6)+`<text x="${r2(hz?tl[0]+sg*6:M[0]+ox*6)}" y="${r2(M[1]+(hz?(oy>0?13:-5)*(ob?4:1):oy*6+4))}" text-anchor="${an}" class="dxt" style="font-size:11.5px">${tx}</text>`};
+ return`<g class="dx">${solo==='y'?'':one(A,B,'c')}${solo==='x'?'':one(B,A,'s')}</g>`}
 // cota del brazo de una fuerza respecto al punto O (pantalla): pie de la perpendicular desde O a su línea de acción;
 // la cota se dibuja paralela al brazo, desplazada más allá del pie, con el valor que aparece en la ecuación
-function qArmDim(O,Q,u,lab,ST){const t=(O[0]-Q[0])*u[0]+(O[1]-Q[1])*u[1],F=[Q[0]+t*u[0],Q[1]+t*u[1]],d=Math.hypot(F[0]-O[0],F[1]-O[1]);if(d<0.3)return'';
+function qArmDim(O,Q,u,lab,ST){const t=(O[0]-Q[0])*u[0]+(O[1]-Q[1])*u[1],F=[Q[0]+t*u[0],Q[1]+t*u[1]],d=Math.hypot(F[0]-O[0],F[1]-O[1]);if(d<0.3)return'';{const k=[F[0],F[1],O[0],O[1]].map(Math.round).join()+lab;ST.sn=ST.sn||new Set();if(ST.sn.has(k))return Math.abs(t)>2?`<line x1="${r2(Q[0])}" y1="${r2(Q[1])}" x2="${r2(F[0])}" y2="${r2(F[1])}" class="arx"/>`:'';ST.sn.add(k)}
  let o=Math.abs(t)>2?[u[0]*Math.sign(t),u[1]*Math.sign(t)]:(u[1]>0.2?[-u[0],-u[1]]:u);const key=Math.round(Math.atan2(o[1],o[0])*4/Math.PI)+'|'+Math.round((O[0]*o[1]-O[1]*o[0])/4),k=ST[key]=(ST[key]||0)+1;
  const ext=ST.pts?Math.max(0,...ST.pts.map(p=>(p[0]-O[0])*o[0]+(p[1]-O[1])*o[1])):0,off=Math.max(ext,0)+18+(ST.band&&o[1]<-0.5?QH+58+(ST.bx||0):0)+18*(k-1),A1=[O[0]+o[0]*off,O[1]+o[1]*off],B1=[F[0]+o[0]*off,F[1]+o[1]*off],ln=(a,b,cl)=>`<line x1="${r2(a[0])}" y1="${r2(a[1])}" x2="${r2(b[0])}" y2="${r2(b[1])}" class="${cl}"/>`;
  let g='';if(Math.abs(t)>2)g+=ln(Q,F,'arx');g+=ln(O,[A1[0]+o[0]*3,A1[1]+o[1]*3],'arx')+ln(F,[B1[0]+o[0]*3,B1[1]+o[1]*3],'arx')+ln(A1,B1,'arl')+`<circle cx="${r2(A1[0])}" cy="${r2(A1[1])}" r="2" class="arp"/><circle cx="${r2(B1[0])}" cy="${r2(B1[1])}" r="2" class="arp"/>`;
@@ -4941,21 +4963,23 @@ function qMonoDir(s,lct,lsn){geoQ();const k=S.Q.pts.findIndex((v,i)=>Math.abs(QG
 // componente de una carga inclinada en el eje de la ecuación (ΣFx o ΣFy), con su valor
 function qCmpSVG(P,fx_,fy_,eje,c){const F=Math.hypot(fx_,fy_);if(Math.abs(fx_)<1e-4*F||Math.abs(fy_)<1e-4*F)return'';const v=eje==='y'?fy_:fx_,sg=Math.sign(v),L=Math.max(30,58*Math.abs(v)/F),tl=eje==='y'?[P[0],P[1]+sg*L]:[P[0]-sg*L,P[1]];
  return arrow(tl[0],tl[1],P[0],P[1],'rq '+c,'rqf '+c,7)+`<text x="${r2(tl[0]+(eje==='x'?-sg*4:0))}" y="${r2(tl[1]+(eje==='x'?4:sg<0?-5:13))}" text-anchor="${eje==='y'?'middle':sg>0?'end':'start'}" class="rqt cmp ${c}" style="font-weight:700">${fx(F)}·${eje==='y'?SEN():'cos'} ${fx(Math.atan2(Math.abs(fy_),Math.abs(fx_))*180/Math.PI)}° = ${fx(Math.abs(v))} kN</text>`}
-function qFreeSVG(R,xO,known,pt,nocot,eje){const P=points(),inP=x=>qInPart(pt,x);let g='',arm='';const SGF=QGm.sg.map(h=>[[QX(h.a.x),QY(h.a.y)],[QX(h.b.x),QY(h.b.y)]]);const ST={},O=xO!=null?qS(xO):null;ST.band=R.Q.some(q=>qQIn(pt,q));const atH=x=>pt.hs?pt.hs.some(h=>Math.abs(x-h)<1e-9):Math.abs(x-pt.h)<1e-9,US=pt&&pt.us?[...R.U.filter(u=>inP(u.x)),...pt.us]:R.U.filter(u=>inP(u.x)),isK=u=>u.sg?u.kn:!!(known&&known.has(u));ST.pts=R.P.filter(x=>!pt||inP(x)||atH(x)).map(qS);
+function qFreeSVG(R,xO,known,pt,nocot,eje){const P=points(),inP=x=>qInPart(pt,x);let g='',arm='';const DU=new Set(),SGF=QGm.sg.map(h=>[[QX(h.a.x),QY(h.a.y)],[QX(h.b.x),QY(h.b.y)]]);const ST={},O=xO!=null?qS(xO):null;ST.band=R.Q.some(q=>qQIn(pt,q));const atH=x=>pt.hs?pt.hs.some(h=>Math.abs(x-h)<1e-9):Math.abs(x-pt.h)<1e-9,US=pt&&pt.us?[...R.U.filter(u=>inP(u.x)),...pt.us]:R.U.filter(u=>inP(u.x)),isK=u=>u.sg?u.kn:!!(known&&known.has(u));ST.pts=R.P.filter(x=>!pt||inP(x)||atH(x)).map(qS);
+ // cotas de los brazos de una fuerza; devuelve si hay que dibujar sus componentes
+ const arms=(X,Y,a,b,P_,u)=>{const[X0,Y0]=qP(xO),L=momC(X-X0,Y-Y0,a,b,qEnBar([X0,Y0],[X,Y]));L.forEach(o=>arm+=qArmDim(O,P_,o.k==='x'?[0,Math.sign(u[1])]:o.k==='y'?[Math.sign(u[0]),0]:u,fm2(o.d),ST));return L.some(o=>o.tr)};
  (pt&&pt.pcs?[...QGm.sg.map(s=>({...s,off:1})),...pt.pcs.map(p=>{const[ax,ay]=qP(p.a),[bx,by]=qP(p.b);return{a:p.a===p.g.s0?p.g.a:{x:ax,y:ay},b:p.b===p.g.s1?p.g.b:{x:bx,y:by},on:1}})]:QGm.sg).forEach(s=>{if(s.off&&pt.pcs.some(p=>p.g.i===s.i&&p.a===s.s0&&p.b===s.s1))return;const on=!pt||s.on||(!s.off&&inP((s.s0+s.s1)/2));g+=`<line x1="${r2(QX(s.a.x))}" y1="${r2(QY(s.a.y))}" x2="${r2(QX(s.b.x))}" y2="${r2(QY(s.b.y))}" ${on?'class="beam"':'style="stroke:var(--line);stroke-width:2;stroke-dasharray:5 4"'}/>`});
  S.Q.pts.forEach((v,k)=>{if(QGm.deg[k]<2)return;if(pt&&!inP(QGm.vs[k])&&!atH(QGm.vs[k]))return;const o=S.sup.find(o=>(o.t==='nudo'||o.t==='art')&&Math.abs(+o.x-QGm.vs[k])<1e-6);g+=o&&o.t==='art'?`<circle cx="${r2(QX(v.x))}" cy="${r2(QY(v.y))}" r="6" class="art"/>`:'';
   if(o&&o.t==='nudo'&&qRelIdx(k)){const X=QX(v.x),Y=QY(v.y);g+=(qRelPlan(k).solo?'':`<rect x="${r2(X-4)}" y="${r2(Y-4)}" width="8" height="8" class="nud"/>`)+qRelMarks(k,X,Y)}});
  if(pt)(pt.hs||[pt.h]).forEach(h=>{const[X,Y]=qS(h);g+=`<circle cx="${r2(X)}" cy="${r2(Y)}" r="6" class="art"/>`})
  S.ld.forEach(l=>{if(l.t==='q'){const q0=qObjQ(l),iv=qQIn(pt,q0);if(!iv)return;g+=qLoadSVG(qClipL(l,iv[0],iv[1]),R,true).replace(/<text[^>]*class="lt q\d"[^>]*>[\s\S]*?<\/text>/,'');return}if(inP(+l.x))g+=qLoadSVG(l,R,true)});
  // resultantes de las repartidas y brazos de las fuerzas
- R.Q.forEach(q=>{const iv=qQIn(pt,q);if(!iv)return;const full=iv[0]<=q.x1+1e-9&&iv[1]>=q.x2-1e-9,r0=qR(q,iv[0],iv[1]),F=Math.abs(r0.R)*Math.hypot(q.cx,q.cy),lab=full&&q.sh!=='tz'?`${nmS(q.l.id)}·${fx(q.len*q.fac)}${q.tri?'/2':''} = ${fx(F)} kN`:`R = ${fx(F)} kN`,rs=qResSVG(q,iv[0],iv[1],lab);if(!rs)return;g+=rs.svg;if(eje)g+=qCmpSVG(rs.P,q.cx*r0.R,q.cy*r0.R,eje,'q'+((LV[q.l.id]||0)%3));
-  if(O){const[Xc,Yc]=qP(rs.xc),[X0,Y0]=qP(xO),M=((Xc-X0)*q.cy-(Yc-Y0)*q.cx)*r0.R;if(Math.abs(M)>1e-12)arm+=qArmDim(O,rs.P,rs.u,fx(Math.abs(M)/F),ST)}});
+ R.Q.forEach(q=>{const iv=qQIn(pt,q);if(!iv)return;const full=iv[0]<=q.x1+1e-9&&iv[1]>=q.x2-1e-9,r0=qR(q,iv[0],iv[1]),F=Math.abs(r0.R)*Math.hypot(q.cx,q.cy),lab=full&&q.sh!=='tz'?`${nmS(q.l.id)}·${fm2(q.len*q.fac)}${q.tri?'/2':''} = ${fx(F)} kN`:`R = ${fx(F)} kN`,rs=qResSVG(q,iv[0],iv[1],lab,O?1:0);if(!rs)return;g+=rs.svg;if(eje)g+=qCmpSVG(rs.P,q.cx*r0.R,q.cy*r0.R,eje,'q'+((LV[q.l.id]||0)%3));
+  if(O){const[Xc,Yc]=qP(rs.xc);if(arms(Xc,Yc,q.cx*r0.R,q.cy*r0.R,rs.P,rs.u))g+=qDecSVG(rs.tl,rs.tip,fx(F),F)}});
  if(eje)R.F.forEach(f=>{if(inP(f.x))g+=qCmpSVG([QX(f.X),QY(f.Y)],f.fx,f.fy,eje,'')});
- if(O){const[X0,Y0]=qP(xO);R.F.forEach(f=>{if(!inP(f.x))return;const F=Math.hypot(f.fx,f.fy),M=(f.X-X0)*f.fy-(f.Y-Y0)*f.fx;if(F<1e-12||Math.abs(M)<1e-9*Math.max(1,F))return;arm+=qArmDim(O,[QX(f.X),QY(f.Y)],qScr([f.fx,f.fy]),fx(Math.abs(M)/F),ST)});
-  US.forEach(u=>{if(u.cm)return;const m=(u.X-X0)*u.cy-(u.Y-Y0)*u.cx;if(Math.abs(m)<1e-6)return;arm+=qArmDim(O,[QX(u.X),QY(u.Y)],qScr([u.cx,u.cy]),fx(Math.abs(m)),ST)})}
- US.forEach(u=>{const[X,Y]=qS(u.x),kn=isK(u),ln=u.sg?'un':kn?'rk':'re',lh=u.sg?'unf':kn?'rkf':'ref',sd=t=>kn&&!u.cm&&Math.abs(t[1]-Y)<8?Math.sign(t[0]-X):0,lab=t=>`<text x="${r2(t[0]-7*sd(t))}" y="${r2(t[1])}" text-anchor="${sd(t)?(sd(t)<0?'end':'start'):'middle'}" class="${ln}">${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>${kn?` = ${fx(u.v)}`:''}</text>`;
+ if(O){R.F.forEach(f=>{if(!inP(f.x))return;const F=Math.hypot(f.fx,f.fy),u=qScr([f.fx,f.fy]),P_=[QX(f.X),QY(f.Y)];if(F>1e-12&&arms(f.X,f.Y,f.fx,f.fy,P_,u)){const A_=qLdArr(P_,u,SGF);g+=qDecSVG(A_.tl,A_.tip,fx(F),F)}});
+  US.forEach(u=>{if(u.cm)return;if(arms(u.X,u.Y,u.cx,u.cy,[QX(u.X),QY(u.Y)],qScr([u.cx,u.cy])))DU.add(u)})}
+ US.forEach(u=>{const[X,Y]=qS(u.x),kn=isK(u),ln=u.sg?'un':kn?'rk':'re',lh=u.sg?'unf':kn?'rkf':'ref',sd=t=>kn&&!u.cm&&Math.abs(t[1]-Y)<8?Math.sign(t[0]-X):0,lab=(t,an)=>`<text x="${r2(t[0]-7*sd(t))}" y="${r2(t[1])}" text-anchor="${an||(sd(t)?(sd(t)<0?'end':'start'):'middle')}" class="${ln}">${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>${kn?` = ${fx(u.v)}`:''}</text>`;
   if(u.cm){g+=momSVG(X,Y,u.sg||1,ln,lh,20);const f=qFree(X,Y,40);g+=lab([f.px,f.py+4]);return}
-  const[dx,dy]=qScr([u.cx,u.cy]),L=u.k==='x'?44:54,A_=qArrPts([X,Y],[dx,dy],L,SGF,6);g+=arrow(A_.tl[0],A_.tl[1],A_.tip[0],A_.tip[1],ln,lh);g+=lab([A_.lab[0]+(Math.abs(dy)>0.7?12:0),A_.lab[1]+4])});
+  const[dx,dy]=qScr([u.cx,u.cy]),inc=Math.abs(u.cx*u.cy)>1e-6&&(DU.has(u)||eje),L=inc?78:u.k==='x'?44:54,A_=qArrPts([X,Y],[dx,dy],L,SGF,6);if(inc)g+=qDecSVG(A_.tl,A_.tip,`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>`,kn?u.v:null,eje);g+=arrow(A_.tl[0],A_.tl[1],A_.tip[0],A_.tip[1],ln,lh);g+=inc?lab([A_.lab[0],A_.lab[1]+4],A_.lab[0]<X?'end':'start'):lab([A_.lab[0]+(Math.abs(dy)>0.7?12:0),A_.lab[1]+4])});
  // letras de los puntos
  R.P.forEach(s=>{if(pt&&!inP(s)&&!atH(s))return;const[X,Y]=qS(s);g+=`<text x="${r2(X+9)}" y="${r2(Y-8)}" class="lt lbm" style="font-weight:700;fill:var(--mut)">${letterAt(R.P,s)}</text>`});
  if(O){const lift=R.Q.some(q=>xO>=q.x1-1e-9&&xO<=q.x2+1e-9&&qQIn(pt,q))?QH+8:0,gO=qSegAt(xO);g+=`<circle cx="${r2(O[0])}" cy="${r2(O[1])}" r="4" style="fill:none;stroke:var(--ok,#2a9d4b);stroke-width:2"/>`+qMono(O[0],O[1],gO.lct,gO.lsn,lift,qMonoDir(xO,gO.lct,gO.lsn),1)}
@@ -5047,7 +5071,7 @@ function rpEqs(M){const{mc,J,X,V,nm}=M,full=2**nm-1,adj=mc.map(()=>0),bs=new Set
    T.forEach(t=>{const q=cl(t);if(Math.abs(q)>1e-6*(t.c!=null?Math.abs(t.c):Math.hypot(t.fx,t.fy))){k+=q;n+=t.c!=null?1:wt}});
    out.push({b,kind,...o,c,k,mk,cost:2+cost+n+(b&(b-1)?b===full?1.5:4:0),T,W})};
   add('x',{},0,a=>a.cx,t=>t.c!=null?0:t.fx);add('y',{},0,a=>a.cy,t=>t.c!=null?0:t.fy);
-  const seen=[];W.forEach(({a})=>{if(a.cm||Math.abs(a.cx)<e||Math.abs(a.cy)<e)return;let dx=-a.cy,dy=a.cx;if(dx<0){dx=-dx;dy=-dy}if(seen.some(s=>Math.abs(s-dy/dx)<1e-6))return;seen.push(dy/dx);add('p',{dx,dy},2,a=>a.cx*dx+a.cy*dy,t=>t.c!=null?0:t.fx*dx+t.fy*dy)});
+  // solo ΣFx, ΣFy y ΣM: no se proyecta sobre direcciones oblicuas (sus ángulos no se deducen de forma directa)
   pts.forEach(n=>{if(!(n.J?n.J.some(g=>b>>g.m&1):b>>n.m&1))return;add('m',{O:n},0,a=>(a.X-n.X)*a.cy-(a.Y-n.Y)*a.cx+a.cm,t=>t.c!=null?t.c:(t.X-n.X)*t.fy-(t.Y-n.Y)*t.fx)})});
  return out.sort((a,b)=>a.cost-b.cost)}
 const rpBits=m=>{let n=0;while(m){m&=m-1;n++}return n};
@@ -5079,10 +5103,11 @@ function rpHTML(R,pl){const{M,L,val}=pl,{V,mc,X}=M,P=R.P,full=2**M.nm-1,known=ne
   // las repartidas partidas por una articulación que queda dentro del cuerpo se vuelven a juntar
   const Qs=new Map();q.T.forEach(t=>{if(t.x.t==='Q'){const g=Qs.get(t.x.q);if(g){g.a=Math.min(g.a,t.x.a);g.b=Math.max(g.b,t.x.b)}else Qs.set(t.x.q,{a:t.x.a,b:t.x.b})}});
   const F=q.T.filter(t=>t.x.t==='F').map(t=>({...t,m:Math.hypot(t.fx,t.fy),y:nmH(t.x.f.l.id)})).map(t=>({...t,n:fx(t.m)}));
-  Qs.forEach((g,o)=>{const r=qR(o,g.a,g.b),[X0,Y0]=qP(r.xc),all=g.a<=o.x1+1e-6&&g.b>=o.x2-1e-6&&o.sh!=='tz',ln=fx(o.len*o.fac)+(o.tri?'/2':''),m=Math.abs(r.R)*Math.hypot(o.cx,o.cy);if(m<1e-12)return;F.push({X:X0,Y:Y0,fx:o.cx*r.R,fy:o.cy*r.R,m,y:all?`${nmH(o.l.id)}·${ln}`:fx(m),n:all?`${fx(+o.l.q)}·${ln}`:fx(m)})});
-  F.forEach(f=>{const v=q.kind==='m'?(f.X-O.X)*f.fy-(f.Y-O.Y)*f.fx:cQ(f.fx,f.fy);if(Math.abs(v)<1e-6*f.m)return;const s=q.kind==='m'?`·${fx(Math.abs(v)/f.m)}`:ob(f.fx,f.fy);if(s==='·0')return;T.push({v,y:f.y+s,n:f.n+s})});
+  Qs.forEach((g,o)=>{const r=qR(o,g.a,g.b),[X0,Y0]=qP(r.xc),all=g.a<=o.x1+1e-6&&g.b>=o.x2-1e-6&&o.sh!=='tz',ln=fm2(o.len*o.fac)+(o.tri?'/2':''),m=Math.abs(r.R)*Math.hypot(o.cx,o.cy);if(m<1e-12)return;F.push({X:X0,Y:Y0,fx:o.cx*r.R,fy:o.cy*r.R,m,y:all?`${nmH(o.l.id)}·${ln}`:fx(m),n:all?`${fx(+o.l.q)}·${ln}`:fx(m)})});
+  const mv=(X,Y,a,b)=>momC(X-O.X,Y-O.Y,a,b,qEnBar([O.X,O.Y],[X,Y])).map(o=>({v:o.v,s:`${o.tr}·${fm2(o.d)}`}));
+  F.forEach(f=>{if(q.kind==='m'){mv(f.X,f.Y,f.fx,f.fy).forEach(o=>T.push({v:o.v,y:f.y+o.s,n:f.n+o.s}));return}const v=cQ(f.fx,f.fy);if(Math.abs(v)<1e-6*f.m)return;const s=ob(f.fx,f.fy);T.push({v,y:f.y+s,n:f.n+s})});
   if(q.kind==='m')q.T.forEach(t=>{if(t.c!=null)T.push({v:t.c,y:nmH(t.x.c.l.id),n:fx(Math.abs(t.c))})});
-  q.c.forEach((c,i)=>{const w=q.W.find(w=>w.i===i),s=V[i].cm?'':q.kind==='m'?`·${fx(Math.abs(c))}`:ob(w.a.cx,w.a.cy);T.push({v:c,y:nam(i)+s,n:(known.has(i)?kv(i):nam(i))+s})});return T};
+  q.c.forEach((c,i)=>{const w=q.W.find(w=>w.i===i),ps=q.kind==='m'&&!V[i].cm?mv(w.a.X,w.a.Y,w.a.cx*w.g,w.a.cy*w.g):null,s=V[i].cm||ps?'':ob(w.a.cx,w.a.cy);if(ps){ps.forEach(o=>T.push({v:o.v,y:nam(i)+o.s,n:(known.has(i)?kv(i):nam(i))+o.s}));return}T.push({v:c,y:nam(i)+s,n:(known.has(i)?kv(i):nam(i))+s})});return T};
  const lhs=q=>{const sp=q.b===full?'':`<sup>${lets(q.b)}</sup>`;return q.kind==='m'?`ΣM<sub>${letterAt(P,q.O.s)}</sub>${sp}`:`ΣF<sub>${q.kind==='p'?fx(Math.atan2(q.dy,q.dx)*180/Math.PI)+'°':q.kind}</sub>${sp}`};
  const eqH=q=>{const l=js(eq(q));return`<div class="eq">${lhs(q)} = 0: &nbsp;<span class="rv">${l[0]} = 0</span></div>`+(l[1]?`<div class="eq"><span style="visibility:hidden" aria-hidden="true">${lhs(q)} = 0: </span>&nbsp;<span class="rv">${l[1]} = 0</span></div>`:'')};
  // esquema de sólido libre del cuerpo b
@@ -5120,19 +5145,20 @@ function reacStepsQ(R){const el=$('reac');if(!R.ok){el.innerHTML=_t('j.corrige_l
  const P=R.P,known=new Set(),unR=n=>`<span class="r">${sub(n)}</span>`,un=u=>known.has(u)?sub(u.n):unR(u.n),kv=u=>u.v<0&&fx(u.v)!=='0'?'('+fx(u.v)+')':fx(u.v),unit=u=>u.cm?'kN·m':'kN';
  const fmt2=ts=>{const f=k=>ts.map((t,i)=>{const ng=t.sy!==undefined?t.sy<0:t.v<0;return(ng?(i?' − ':'−'):(i?' + ':''))+t[k]}).join('')||'0';const A=f('y'),B=f('n');return A===B?[A]:[A,B]};
  const eqL=(lhs,ts)=>{const L=fmt2(ts);return `<div class="eq">${lhs} = 0: &nbsp;<span class="rv">${L[0]} = 0</span></div>`+(L[1]?`<div class="eq"><span style="visibility:hidden" aria-hidden="true">${lhs} = 0: </span>&nbsp;<span class="rv">${L[1]} = 0</span></div>`:'')};
- const qTx=q=>{const ln=fx(q.len*q.fac);if(q.sh==='tz')return{y:`(${nmH(q.l.id)}<sub></sub>)`,n:''};return{y:`${nmH(q.l.id)}·${ln}${q.tri?'/2':''}`,n:`${fx(+q.l.q)}·${ln}${q.tri?'/2':''}`}};
+ const qTx=q=>{const ln=fm2(q.len*q.fac);if(q.sh==='tz')return{y:`(${nmH(q.l.id)}<sub></sub>)`,n:''};return{y:`${nmH(q.l.id)}·${ln}${q.tri?'/2':''}`,n:`${fx(+q.l.q)}·${ln}${q.tri?'/2':''}`}};
  const qRes=(q,a,b)=>{const A=Math.max(a,q.x1),B=Math.min(b,q.x2),full=A<=q.x1+1e-9&&B>=q.x2-1e-9,r=qR(q,A,B),F=Math.abs(r.R)*Math.hypot(q.cx,q.cy);
   if(full&&q.sh!=='tz'){const t=qTx(q);return{r,F,y:t.y,n:t.n}}const v=fx(F);return{r,F,y:v,n:v}};
- // momentos respecto a (X0, Y0) de las fuerzas con s entre lo y hi: fuerza × distancia mínima a su línea de acción
+ // momentos respecto a (X0, Y0) de las fuerzas con s entre lo y hi: ver momC
  const momT=(xp,pt)=>{const T=[],us=[],[X0,Y0]=qP(xp),inS=x=>qInPart(pt,x);
-  R.F.forEach(f=>{if(!inS(f.x))return;const M=(f.X-X0)*f.fy-(f.Y-Y0)*f.fx,F=Math.hypot(f.fx,f.fy);if(Math.abs(M)<1e-9*Math.max(1,F))return;const ar=fx(Math.abs(M)/F);if(ar==='0')return;T.push({v:M,n:`${fx(F)}·${ar}`,y:`${nmH(f.l.id)}·${ar}`})});
-  R.Q.forEach(q=>{const iv=qQIn(pt,q);if(!iv)return;const t=qRes(q,iv[0],iv[1]);if(Math.abs(t.r.R)<1e-12)return;const[X,Y]=qP(t.r.xc),M=((X-X0)*q.cy-(Y-Y0)*q.cx)*t.r.R;if(Math.abs(M)<1e-12)return;const ar=fx(Math.abs(M)/t.F);if(ar==='0')return;T.push({v:M,n:`${t.n}·${ar}`,y:`${t.y}·${ar}`})});
+  const mL=(X,Y,a,b,n,y)=>momC(X-X0,Y-Y0,a,b,qEnBar([X0,Y0],[X,Y])).forEach(o=>{const s=`${o.tr}·${fm2(o.d)}`;T.push({v:o.v,n:n+s,y:y+s})});
+  R.F.forEach(f=>{if(inS(f.x))mL(f.X,f.Y,f.fx,f.fy,fx(Math.hypot(f.fx,f.fy)),nmH(f.l.id))});
+  R.Q.forEach(q=>{const iv=qQIn(pt,q);if(!iv)return;const t=qRes(q,iv[0],iv[1]);if(Math.abs(t.r.R)<1e-12)return;const[X,Y]=qP(t.r.xc);mL(X,Y,q.cx*t.r.R,q.cy*t.r.R,t.n,t.y)});
   R.C.forEach(c=>{if(inS(c.x))T.push({v:c.c,n:fx(Math.abs(c.c)),y:nmH(c.l.id)})});
   // momento aplicado justo en una articulación (se avisa aparte): entra en la ecuación del trozo que lo recibe en el cálculo, que es el que lo necesita para estar en equilibrio
   if(pt)R.C.forEach(c=>{if(inS(c.x))return;const[X,Y]=qP(c.x);if(Math.hypot(X-X0,Y-Y0)>1e-6)return;let m=0,k=1;const ad=(v,F)=>{m+=v;k=Math.max(k,Math.abs(F))};
    R.F.forEach(f=>{if(inS(f.x))ad((f.X-X0)*f.fy-(f.Y-Y0)*f.fx,Math.hypot(f.fx,f.fy))});R.Q.forEach(q=>{const iv=qQIn(pt,q);if(!iv)return;const r=qR(q,iv[0],iv[1]),[x,y]=qP(r.xc);ad(((x-X0)*q.cy-(y-Y0)*q.cx)*r.R,r.R)});R.C.forEach(o=>{if(inS(o.x))m+=o.c});R.U.forEach(u=>{if(inS(u.x))ad(u.cm?u.v:((u.X-X0)*u.cy-(u.Y-Y0)*u.cx)*u.v,u.v)});
    if(Math.abs(m)>1e-6*k&&Math.abs(m+c.c)<1e-6*k)T.push({v:c.c,n:fx(Math.abs(c.c)),y:nmH(c.l.id)})});
-  R.U.forEach(u=>{if(!inS(u.x))return;if(u.cm){T.push({v:1,n:known.has(u)?kv(u):un(u),y:un(u)});us.push(u);return}const m=(u.X-X0)*u.cy-(u.Y-Y0)*u.cx;if(Math.abs(m)<1e-6)return;const ar=fx(Math.abs(m));T.push({v:Math.sign(m),n:known.has(u)?`${kv(u)}·${ar}`:`${un(u)}·${ar}`,y:`${un(u)}·${ar}`});us.push(u)});
+  R.U.forEach(u=>{if(!inS(u.x))return;if(u.cm){T.push({v:1,n:known.has(u)?kv(u):un(u),y:un(u)});us.push(u);return}const m=momC(u.X-X0,u.Y-Y0,u.cx,u.cy,qEnBar([X0,Y0],[u.X,u.Y]));m.forEach(o=>{const s=`${o.tr}·${fm2(o.d)}`;T.push({v:o.v,n:(known.has(u)?kv(u):un(u))+s,y:un(u)+s})});if(m.length)us.push(u)});
   return{T,us}};
  const solve=us=>{const nw=us.filter(u=>!known.has(u));if(nw.length!==1)return'';const u=nw[0];known.add(u);return `<div class="eq res">${unR(u.n)} = <span class="rv">${fx(u.v)} ${unit(u)}</span></div>`};
  const fig=(xO,pt,eje)=>{const V0=QV,p=S.Q.pts,xs=p.map(v=>v.x),ys=p.map(v=>v.y),w=Math.max(...xs)-Math.min(...xs),hh=Math.max(...ys)-Math.min(...ys),K=Math.min(330/Math.max(w,1e-6),220/Math.max(hh,1e-6),80);QV={K,ox:-Math.min(...xs)*K,oy:Math.max(...ys)*K};
@@ -5735,7 +5761,7 @@ function qDgHover(ev){const sv=$('sd'),tp=$('tipd'),cur=$('qcur');if(!QDG||!QB()
  const P=R.P,o=letterAt(P,QGm.vs[qFl(b)?b.ib:b.ia]),f=letterAt(P,QGm.vs[qFl(b)?b.ia:b.ib]),A0=qFl(b)?b.b:b.a,gx=A0.x+u*b.dct,gy=A0.y+u*b.dsn,nx=b.dsn,ny=-b.dct,L=QDG.A+6;
  cur.innerHTML=QDG.pn.map(p=>{const X=QDG.ox+gx*K,Y=p.oy-gy*K;return`<line x1="${r2(X-nx*L)}" y1="${r2(Y+ny*L)}" x2="${r2(X+nx*L)}" y2="${r2(Y-ny*L)}" style="stroke:var(--ink);stroke-width:1;stroke-dasharray:4 3;opacity:.8"/><circle cx="${r2(X)}" cy="${r2(Y)}" r="3.5" style="fill:var(--ink)"/>`}).join('');
  const jump=['N','V','M'].some(k=>String(v(k)).includes('|'));
- tp.innerHTML=`${_t('q.barra_s_m_desde',{a:o,b:f,c:fx(u),d:o,e:snap?' ●':''})}<br><span class="cN">N = ${v('N')} kN</span><br><span class="cV">V = ${v('V')} kN</span><br><span class="cM">Mf = ${v('M')} kN·m</span>${jump?`<br><small class="mut">${_t('q.antes_despues_s_creciente')}</small>`:''}`;
+ tp.innerHTML=`${_t('q.barra_s_m_desde',{a:o,b:f,c:fm2(u),d:o,e:snap?' ●':''})}<br><span class="cN">N = ${v('N')} kN</span><br><span class="cV">V = ${v('V')} kN</span><br><span class="cM">Mf = ${v('M')} kN·m</span>${jump?`<br><small class="mut">${_t('q.antes_despues_s_creciente')}</small>`:''}`;
  tp.style.display='block';const w=tp.offsetWidth,h=tp.offsetHeight;let lx=ev.clientX+16,ly=ev.clientY+16;if(lx+w>innerWidth-8)lx=ev.clientX-16-w;if(ly+h>innerHeight-8)ly=ev.clientY-16-h;tp.style.left=lx+'px';tp.style.top=ly+'px';return true}
 (()=>{const sv=$('sd');if(!sv)return;sv.addEventListener('pointermove',ev=>{if(QB())qDgHover(ev)});sv.addEventListener('pointerleave',()=>{const c=$('qcur');if(c)c.innerHTML=''})})();
 
@@ -5746,8 +5772,8 @@ const qPolyS=C=>{const t=[];for(let k=3;k>=1;k--)if(Math.abs(C[k]||0)>1e-12)t.pu
 const qPolyV=(C,s)=>C[0]+C[1]*s+C[2]*s*s+C[3]*s*s*s;
 // brazo d + m·s como texto; devuelve [signo, texto] (texto vacío si el brazo es nulo)
 function qArm(d,m,trig){if(Math.abs(m)<8.7e-5)m=0;else if(Math.abs(m)>1-3.8e-9)m=Math.sign(m);const z=v=>Math.abs(v)<1e-9;if(z(d)&&z(m))return[0,''];const ts=z(Math.abs(m)-1)?'s':`s·${trig}`;
- if(z(m))return[Math.sign(d),fx(Math.abs(d))];if(z(d))return[Math.sign(m),ts];
- return d>0?[1,`(${fx(d)} ${m>0?'+':'−'} ${ts})`]:[-1,`(${fx(-d)} ${m>0?'−':'+'} ${ts})`]}
+ if(z(m))return[Math.sign(d),fm2(d)];if(z(d))return[Math.sign(m),ts];
+ return d>0?[1,`(${fm2(d)} ${m>0?'+':'−'} ${ts})`]:[-1,`(${fm2(d)} ${m>0?'−':'+'} ${ts})`]}
 // ¿la sección del tramo [a, b] de g? fuerzas de cada lado; n.º de componentes (para elegir el lado más corto)
 function qSideForces(R,g,sm){const L=qLeftForces(R,g,sm,1),inL=new Set([...L.Fs,...L.Cs]),Fs=R.PF.filter(f=>!inL.has(f)),Cs=R.PC.filter(c=>!inL.has(c)),s=qSc2s(g,sm),fl=qFl(g),Qs=[];
  R.Q.forEach(q=>{if(q.g.i===g.i){const A=fl?q.x1:Math.max(q.x1,s),B=fl?Math.min(q.x2,s):q.x2;if(B-A>1e-12)Qs.push({q,A,B,part:B-A<q.x2-q.x1-1e-9})}else if(!L.side.has(q.g.ia))Qs.push({q,A:q.x1,B:q.x2,part:false})});
@@ -5777,23 +5803,23 @@ function qTramos(R){const el=$('tramos');if(!R.ok||!R.EL){el.innerHTML=R.ok?_t('
     if(Math.abs(fyv)>1e-12){const s0=Math.sign(fyv);if(!hor)PAR.push([s0*Math.sign(sn),ver?sy:`${sy}·${senT}`]);if(!ver)PER.push([s0*sc_,hor?sy:`${sy}·${cosT}`]);const[as,at]=qArm(X-A0.x,-c,cosT);if(as){MOM.push([s0*as,`${sy}·${at}`]);ARM.push({X,Y,k:'y',t:at})}}};
    const sym=(l,cc)=>symF(l,cc);
    if(F){F.Fs.forEach(f=>{if(f.kind==='re'){f.us.forEach(u=>{if(u.cm)return;const cr=u.cx*sn-u.cy*c;if(u.k==='b'&&Math.abs(cr)<1e-9){const dt=u.cx*c+u.cy*sn,[X_,Y_]=[f.X,f.Y],off=Math.abs((X_-A0.x)*sn-(Y_-A0.y)*c);if(off<1e-6){PAR.push([Math.sign(dt),unS(u)]);return}}comp2(symU(u,'x'),symU(u,'y'),u.cx,u.cy,f.X,f.Y)});return}
-     const l=f.l;if(l.ref==='b'){const hg=qSegAt(+l.x);if(hg.i===g.i){const[a1,b1]=comp({P:+l.P,dir:l.dir||'d',a:l.a??60}).map(v=>v*rv);if(Math.abs(a1)>1e-12)PAR.push([Math.sign(a1),sym(l,'x')]);if(Math.abs(b1)>1e-12){PER.push([Math.sign(b1),sym(l,'y')]);const d=qS2sc(g,+l.x)-sm;MOM.push([Math.sign(b1)*Math.sign(d),`${sym(l,'y')}·${d>0?`(${fx(qS2sc(g,+l.x))} − s)`:`(s − ${fx(qS2sc(g,+l.x))})`}`])}return}
+     const l=f.l;if(l.ref==='b'){const hg=qSegAt(+l.x);if(hg.i===g.i){const[a1,b1]=comp({P:+l.P,dir:l.dir||'d',a:l.a??60}).map(v=>v*rv);if(Math.abs(a1)>1e-12)PAR.push([Math.sign(a1),sym(l,'x')]);if(Math.abs(b1)>1e-12){PER.push([Math.sign(b1),sym(l,'y')]);const d=qS2sc(g,+l.x)-sm;MOM.push([Math.sign(b1)*Math.sign(d),`${sym(l,'y')}·${d>0?`(${fm2(qS2sc(g,+l.x))} − s)`:`(s − ${fm2(qS2sc(g,+l.x))})`}`])}return}
       comp2(fx(Math.abs(f.fx)),fx(Math.abs(f.fy)),f.fx,f.fy,f.X,f.Y);return}
      comp2(sym(l,'x'),sym(l,'y'),f.fx,f.fy,f.X,f.Y)});
     F.Cs.forEach(cc=>{if(Math.abs(cc.c)<1e-12)return;MOM.push([cc.kind==='re'?1:Math.sign(cc.c),cc.kind==='re'?unS(cc.um):nmH(cc.l.id)])});
     F.Qs.forEach(({q,A,B,part})=>{if((q.fac??1)<1e-9)return;const nm=nmH(q.l.id),loc=q.l.ref==='b'&&q.g.i===g.i;
-     if(!part||q.g.i!==g.i){const{R:Rq,xc}=qR(q,A,B),[X,Y]=qP(xc),Lq=(B-A)*(q.fac||1),sh=q.sh,tr=sh==='tr'||sh==='tl',Rs=sh==='tz'?fx(Math.abs(Rq)):`${nm}·${fx(Lq)}${tr?'/2':''}`;QL.push({q,A,B,lab:`${sh==='tz'?'R':Rs} = ${fx(Math.abs(Rq)*Math.hypot(q.cx,q.cy))} kN`});
-      if(loc){if(Math.abs(q.cy*0)>1){}const[a1,b1]=[q.cx*g.dct+q.cy*g.dsn,-q.cx*g.dsn+q.cy*g.dct];const lb=Math.atan2(Math.abs(b1),Math.abs(a1))*180/Math.PI,fa=PJ('cos',lb),fb=PJ('sen',lb);if(Math.abs(a1)>8.7e-5)PAR.push([Math.sign(a1*Rq),Rs+fa]);if(Math.abs(b1)>8.7e-5){PER.push([Math.sign(b1*Rq),Rs+fb]);const d=qS2sc(g,xc)-sm;MOM.push([Math.sign(b1*Rq)*Math.sign(d),`${Rs}${fb}·${d>0?`(${fx(qS2sc(g,xc))} − s)`:`(s − ${fx(qS2sc(g,xc))})`}`])}return}
-      const ax=Math.abs(q.cx)<1e-9||Math.abs(q.cy)<1e-9;comp2(ax?Rs:fx(Math.abs(q.cx*Rq)),ax?Rs:fx(Math.abs(q.cy*Rq)),q.cx*Rq,q.cy*Rq,X,Y);return}
+     if(!part||q.g.i!==g.i){const{R:Rq,xc}=qR(q,A,B),[X,Y]=qP(xc),Lq=(B-A)*(q.fac||1),sh=q.sh,tr=sh==='tr'||sh==='tl',Rs=sh==='tz'?fx(Math.abs(Rq)):`${nm}·${fm2(Lq)}${tr?'/2':''}`;QL.push({q,A,B,lab:`${sh==='tz'?'R':Rs} = ${fx(Math.abs(Rq)*Math.hypot(q.cx,q.cy))} kN`});
+      if(loc){if(Math.abs(q.cy*0)>1){}const[a1,b1]=[q.cx*g.dct+q.cy*g.dsn,-q.cx*g.dsn+q.cy*g.dct];const lb=Math.atan2(Math.abs(b1),Math.abs(a1))*180/Math.PI,fa=PJ('cos',lb),fb=PJ('sen',lb);if(Math.abs(a1)>8.7e-5)PAR.push([Math.sign(a1*Rq),Rs+fa]);if(Math.abs(b1)>8.7e-5){PER.push([Math.sign(b1*Rq),Rs+fb]);const d=qS2sc(g,xc)-sm;MOM.push([Math.sign(b1*Rq)*Math.sign(d),`${Rs}${fb}·${d>0?`(${fm2(qS2sc(g,xc))} − s)`:`(s − ${fm2(qS2sc(g,xc))})`}`])}return}
+      const ax=Math.abs(q.cx)<1e-9||Math.abs(q.cy)<1e-9;const qi=Math.atan2(Math.abs(q.cy),Math.abs(q.cx))*180/Math.PI;comp2(Rs+(ax?'':PJ('cos',qi)),Rs+(ax?'':PJ('sen',qi)),q.cx*Rq,q.cy*Rq,X,Y);return}
      // repartida que llega a la sección: tramo cargado de longitud u
-     const c1=qS2sc(g,fl?B:A),c2=qS2sc(g,fl?A:B),U=side>0?(c1<1e-9?'s':`(s − ${fx(c1)})`):`(${fx(c2)} − s)`,uni=q.sh==='u';
+     const c1=qS2sc(g,fl?B:A),c2=qS2sc(g,fl?A:B),U=side>0?(c1<1e-9?'s':`(s − ${fm2(c1)})`):`(${fm2(c2)} − s)`,uni=q.sh==='u';
       let wFr=0,kkr=0;if(!uni){const fc=q.fac||1,secB=B<q.x2-1e-9,far=secB?A:B,wf=q.w0+q.k*(far-q.x1),kt=secB?q.k:-q.k;wFr=wf/fc;kkr=kt/(fc*fc)}// carga no uniforme: intensidad en el extremo lejano de la corte y variación hacia la sección
       const pr=(q.fac??1)!==1&&!loc,wpr=pr?(q.hor?senT:cosT):'',Lx=pr?`(${U}·${wpr})`:U,arm=(t)=>t==='1'?`${U}/2`:`(${U}·${t})/2`,arm3=(t)=>t==='1'?`${U}/3`:`(${U}·${t})/3`;
       // carga oblicua: cada componente lleva su coseno o seno (respecto a la horizontal, o a la barra si es local)
       const qa=Math.atan2(Math.abs(q.cy),Math.abs(q.cx))*180/Math.PI,fX=PJ('cos',qa),fY=PJ('sen',qa);
       // la parte cargada se descompone en un rectángulo (intensidad del extremo lejano) y un triángulo (lo que crece hacia la sección)
       // la variación por metro se escribe como fracción (cambio de intensidad / longitud cargada) si no es un número redondo
-      const dRaw=Math.abs(q.w1-q.w0)/(q.fac||1),lPr=q.len*(q.fac||1),r2d=v=>Math.abs(+fx(v).replace(decSep(),'.')-v)<1e-6*Math.max(1,Math.abs(v)),kTxt=r2d(Math.abs(kkr))?fx(Math.abs(kkr)):`(${fx(dRaw)}/${fx(lPr)})`;
+      const dRaw=Math.abs(q.w1-q.w0)/(q.fac||1),lPr=q.len*(q.fac||1),r2d=v=>Math.abs(+fx(v).replace(decSep(),'.')-v)<1e-6*Math.max(1,Math.abs(v)),kTxt=r2d(Math.abs(kkr))?fx(Math.abs(kkr)):`(${fx(dRaw)}/${fm2(lPr)})`;
       const parts=(uni?[{nmF:nm,ord:0,ps:1}]:[{v:wFr,ord:0},{v:kkr,ord:1}].filter(o=>Math.abs(o.v)>1e-9).map(o=>({nmF:o.ord?kTxt:fx(Math.abs(o.v)),ord:o.ord,ps:Math.sign(o.v)})));
       if(!uni)NOTE.push(_t('q.carga_trapecial_nota',{a:nm,b:q.sh==='tz'?_t('j.trapecial_min'):_t('j.triangular_min'),c:fx(Math.abs(wFr)),d:pr?_t('q.por_metro_de_proyeccion'):'',e:kkr>=0?_t('q.aumenta'):_t('q.disminuye'),f:r2d(Math.abs(kkr))?fx(Math.abs(kkr)):kTxt,g:kkr>=0?_t('q.mas'):_t('q.menos'),h:U.replace(/^\((.*)\)$/,'$1')}));
       const mk=(nmF,ord)=>ord?{Rs:`${nmF}·${Lx}²/2`,sq:t=>pr&&t===wpr?`${nmF}·${Lx}³/6`:`${nmF}·${Lx}²/2·${arm3(t)}`}:{Rs:`${nmF}·${Lx}`,sq:t=>pr&&t===wpr?`${nmF}·${Lx}²/2`:`${nmF}·${Lx}·${arm(t)}`};
@@ -5814,12 +5840,12 @@ function qTramos(R){const el=$('tramos');if(!R.ok||!R.EL){el.innerHTML=R.ok?_t('
    const eq=(lhs,ts,s_)=>`<div class="eq eqq">${lhs} = 0: &nbsp;<span class="rv">${ts.length?symJ(ts)+(sg>0?' + ':' − '):(sg>0?'':'−')}${s_} = 0</span></div>`;
    const kind=CM[3]?3:CM[2]?2:CM[1]?1:0;
    // tabla
-   let pts=[{u:a,s:1,h:`s = ${fx(a)} (${na})`},{u:b,s:-1,h:`s = ${fx(b)} (${nb})`}];const rIn=[];
+   let pts=[{u:a,s:1,h:`s = ${fm2(a)} (${na})`},{u:b,s:-1,h:`s = ${fm2(b)} (${nb})`}];const rIn=[];
    {const A_=CV[2],B_=CV[1],C_=CV[0];const rr=[];if(Math.abs(A_)>1e-12){const D=B_*B_-4*A_*C_;if(D>=0){const q_=Math.sqrt(D);rr.push((-B_+q_)/(2*A_),(-B_-q_)/(2*A_))}}else if(Math.abs(B_)>1e-12)rr.push(-C_/B_);rr.filter(x=>x>a+1e-6&&x<b-1e-6).forEach(x=>rIn.push(x))}
-   if(kind>=2){[0.25,0.5,0.75].forEach(t=>{const u=a+(b-a)*t;if(!rIn.some(r=>Math.abs(r-u)<0.06*(b-a)))pts.push({u,s:1,h:`s = ${fx(u)}`})});rIn.forEach(u=>pts.push({u,s:1,h:`s = ${fx(u)}<br><small>V = 0, Mf ${2*CM[2]+6*CM[3]*u<0?_t('j.max'):_t('j.min')}</small>`,mx:true}))}
+   if(kind>=2){[0.25,0.5,0.75].forEach(t=>{const u=a+(b-a)*t;if(!rIn.some(r=>Math.abs(r-u)<0.06*(b-a)))pts.push({u,s:1,h:`s = ${fm2(u)}`})});rIn.forEach(u=>pts.push({u,s:1,h:`s = ${fm2(u)}<br><small>V = 0, Mf ${2*CM[2]+6*CM[3]*u<0?_t('j.max'):_t('j.min')}</small>`,mx:true}))}
    pts.sort((p,q)=>p.u-q.u);const ev=pts.map(p=>qSec(R,g,p.u,p.s));
    const row=(lb,cls,k)=>`<tr><td class="${cls}">${lb}</td>${ev.map((e,i)=>`<td class="rv${pts[i].mx?' mx':''}">${fx(e[k])}</td>`).join('')}</tr>`;
-   const ext=rIn.map(u=>`<p class="hint">${_t('q.v_0_en_s',{a:fx(u),b:fx(qSec(R,g,u,1).M)})}</p>`).join('');
+   const ext=rIn.map(u=>`<p class="hint">${_t('q.v_0_en_s',{a:fm2(u),b:fx(qSec(R,g,u,1).M)})}</p>`).join('');
    const law=kind===3?_t('q.carga_triangular_v_parabolic'):kind===2?_t('q.carga_repartida_v_lineal'):kind===1?_t('q.v_constante_y_mf'):_t('q.mf_constante');
    const sideTxt=cyc?_t('q.se_toma_la_barra_sola',{a:nA,b:(()=>{const e=qSec(R,g,0,1);return _t('q.n_v_mf_valores',{a:nA,b:fx(e.N),c:fx(e.V),d:fx(e.M)})})()}):side>0?_t('q.se_corta_en_una',{a:nA}):`${_t('q.se_corta_en_una2',{a:nB})}`;
    const Z=!PA.length&&!PE.length&&!MO.length&&!num;
@@ -5846,13 +5872,13 @@ function qCutSVG(R,g,sm,side,cyc,ARM,QL){ARM=ARM||[];QL=QL||[];const sd=cyc?null
   // articulaciones y nudos de la parte
   S.Q.pts.forEach((v,k)=>{if(QGm.deg[k]<2)return;const sv=QGm.vs[k];if(!inPart(sv)&&!(Math.abs(v.x-E.x)<1e-9&&Math.abs(v.y-E.y)<1e-9))return;const ob=S.sup.find(o=>(o.t==='nudo'||o.t==='art')&&Math.abs(+o.x-sv)<1e-6);if(ob&&ob.t==='art')o+=`<circle cx="${r2(QX(v.x))}" cy="${r2(QY(v.y))}" r="6" class="art"/>`;else if(ob&&ob.t==='nudo'&&qRelPlan(k)&&qRelPlan(k).solo)o+=`<circle cx="${r2(QX(v.x))}" cy="${r2(QY(v.y))}" r="6" class="art"/>`});
   // repartidas de la parte: banda rellena y resultante con su valor
-  ST.band=QL.length>0||cyc&&R.Q.some(q=>q.g.i===g.i);const noLab=t=>t.replace(/<text[^>]*class="lt q\d"[^>]*>[\s\S]*?<\/text>/,'');QL.forEach(({q,A,B,lab})=>{o+=noLab(qLoadSVG(qClipL(q.l,A,B),R,true));const rs=qResSVG(q,A,B,lab);if(rs)o+=rs.svg});
+  ST.band=QL.length>0||cyc&&R.Q.some(q=>q.g.i===g.i);const noLab=t=>t.replace(/<text[^>]*class="lt q\d"[^>]*>[\s\S]*?<\/text>/,'');QL.forEach(({q,A,B,lab})=>{o+=noLab(qLoadSVG(qClipL(q.l,A,B),R,true));const rs=qResSVG(q,A,B,lab,1);if(rs)o+=rs.svg+qDecSVG(rs.tl,rs.tip,lab.split(' = ')[0].replace(/<sub>(.*?)<\/sub>/g,'<tspan baseline-shift="sub" font-size="75%">$1</tspan>'),null,null,q.l.ref==='b'&&q.g.i===g.i?[g.dct,-g.dsn]:null,X)});
   if(cyc&&!QL.length)R.Q.forEach(q=>{if(q.g.i!==g.i)return;const sc=qSc2s(g,sm),A=side>0===!qFl(g)?q.x1:Math.max(q.x1,sc),B=side>0===!qFl(g)?Math.min(q.x2,sc):q.x2;if(B-A<1e-9)return;o+=noLab(qLoadSVG(qClipL(q.l,A,B),R,true));const r=qR(q,A,B),rs=qResSVG(q,A,B,`R = ${fx(Math.abs(r.R)*Math.hypot(q.cx,q.cy))} kN`);if(rs)o+=rs.svg});
   // fuerzas puntuales y reacciones (con su sentido real y su valor)
   // barra tomada sola: lo que actúa en su origen (reacción o carga del nudo) ya está en los esfuerzos de ese extremo
   const enO=x=>cyc&&side>0&&Math.hypot(qP(+x)[0]-E.x,qP(+x)[1]-E.y)<1e-6;
-  R.PF.forEach(f=>{if(!inPart(f.x)||enO(f.x))return;const[PX,PY]=T(f.X,f.Y);if(f.kind==='re'){f.us.forEach(u=>{if(u.cm||Math.abs(u.v)<1e-9)return;const d=Math.sign(u.v),[dx,dy]=qScr([u.cx*d,u.cy*d]),A_=qArrPts([PX,PY],[dx,dy],46,SG),tip=A_.tip,tl=A_.tl,ld=[A_.lab[0]-PX,A_.lab[1]-PY];o+=arrow(tl[0],tl[1],tip[0],tip[1],'rk','rkf',8)+`<text x="${r2(A_.lab[0]+(Math.abs(dy)>0.7?6:0))}" y="${r2(A_.lab[1]+4)}" text-anchor="${Math.abs(dy)>0.7?'start':ld[0]<0?'end':'start'}" class="rk">${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan> = ${fx(Math.abs(u.v))} kN</text>`});return}
-   const[dx,dy]=qScr([f.fx,f.fy]),A_=qArrPts([PX,PY],[dx,dy],46,SG),tip=A_.tip,tl=A_.tl,ld=[A_.lab[0]-PX,A_.lab[1]-PY];o+=arrow(tl[0],tl[1],tip[0],tip[1],'ld lp','ldf',10)+`<text x="${r2(A_.lab[0])}" y="${r2(A_.lab[1]+(ld[1]<-8?-2:ld[1]>8?12:4))}" text-anchor="${Math.abs(ld[0])<8?'middle':ld[0]<0?'end':'start'}" class="lt">${nmS(f.l.id)} = ${fx(Math.hypot(f.fx,f.fy))} kN</text>`});
+  R.PF.forEach(f=>{if(!inPart(f.x)||enO(f.x))return;const[PX,PY]=T(f.X,f.Y);if(f.kind==='re'){f.us.forEach(u=>{if(u.cm||Math.abs(u.v)<1e-9)return;const d=Math.sign(u.v),[dx,dy]=qScr([u.cx*d,u.cy*d]),A_=qArrPts([PX,PY],[dx,dy],Math.abs(u.cx*u.cy)>1e-6?78:46,SG),tip=A_.tip,tl=A_.tl,ld=[A_.lab[0]-PX,A_.lab[1]-PY];const inc=Math.abs(u.cx*u.cy)>1e-6;if(inc)o+=qDecSVG(tl,tip,`${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan>`,Math.abs(u.v),null,null,X);o+=arrow(tl[0],tl[1],tip[0],tip[1],'rk','rkf',8)+`<text x="${r2(A_.lab[0]+(!inc&&Math.abs(dy)>0.7?6:0))}" y="${r2(A_.lab[1]+4)}" text-anchor="${!inc&&Math.abs(dy)>0.7?'start':ld[0]<0?'end':'start'}" class="rk">${u.n[0]}<tspan baseline-shift="sub" font-size="75%">${u.n.slice(1)}</tspan> = ${fx(Math.abs(u.v))} kN</text>`});return}
+   const[dx,dy]=qScr([f.fx,f.fy]),inc=Math.abs(f.fx*f.fy)>1e-6,A_=qArrPts([PX,PY],[dx,dy],inc?78:46,SG),tip=A_.tip,tl=A_.tl,ld=[A_.lab[0]-PX,A_.lab[1]-PY];if(inc)o+=qDecSVG(tl,tip,nmS(f.l.id),Math.hypot(f.fx,f.fy),null,null,X);o+=arrow(tl[0],tl[1],tip[0],tip[1],'ld lp','ldf',10)+`<text x="${r2(A_.lab[0])}" y="${r2(A_.lab[1]+(ld[1]<-8?-2:ld[1]>8?12:4))}" text-anchor="${Math.abs(ld[0])<8?'middle':ld[0]<0?'end':'start'}" class="lt">${nmS(f.l.id)} = ${fx(Math.hypot(f.fx,f.fy))} kN</text>`});
   R.PC.forEach(c=>{if(!inPart(c.x)||enO(c.x))return;const[PX,PY]=T(...qP(c.x));if(c.kind==='re'){if(Math.abs(c.um.v)<1e-9)return;o+=momSVG(PX,PY,Math.sign(c.um.v),'rk','rkf',18)+`<text x="${r2(PX+22)}" y="${r2(PY-18)}" class="rk">${c.um.n[0]}<tspan baseline-shift="sub" font-size="75%">${c.um.n.slice(1)}</tspan> = ${fx(Math.abs(c.um.v))} kN·m</text>`;return}
    o+=momSVG(PX,PY,Math.sign(c.c),'ld','ldf',16)+`<text x="${r2(PX+20)}" y="${r2(PY-18)}" class="lt">${nmS(c.l.id)} = ${fx(Math.abs(c.c))} kN·m</text>`});
   // barra tomada sola: esfuerzos del extremo de origen (calculados con el sistema) que el resto de la estructura ejerce sobre la barra, con sentido contrario al positivo
@@ -5864,10 +5890,10 @@ function qCutSVG(R,g,sm,side,cyc,ARM,QL){ARM=ARM||[];QL=QL||[];const sd=cyc?null
    one(e0.N,tx,ty,'cN');one(e0.V,vx0,vy0,'cV');
    if(Math.abs(e0.M)>1e-9)o+=momSVG(ex,ey,-Math.sign(e0.M),'ld cM','ldf cM',16)+`<text x="${r2(ex+(g.dsn<-.5?22:-4))}" y="${r2(ey+(g.dsn<-.5?36:g.dsn>.6&&g.dct>.1?70:50))}" text-anchor="${g.dsn<-.5?'start':'end'}" style="font-weight:700;fill:var(--cM)">${lbl('Mf',e0.M,'kN·m')}</text>`}
   // brazos hasta la sección (los mismos que en ΣM)
-  const seen=new Set(['s',`${fx(g.len)} − s`].map(t=>'y|'+t+'|'+fx(0)));ARM.forEach(a=>{const tt=a.t.replace(/^\((.*)\)$/,'$1');if(tt==='s'||tt===`${fx(g.len)} − s`){const[ax_,ay_]=T(a.X,a.Y);if(Math.abs((ax_-X)*g.dsn+(ay_-Y)*g.dct)<2)return}const key=a.k+'|'+a.t+'|'+fx(a.k==='y'?a.X:a.Y);if(seen.has(key))return;seen.add(key);arm+=qArmDim([X,Y],T(a.X,a.Y),a.k==='y'?[0,1]:[1,0],a.t,ST)});
+  const seen=new Set(['s',`${fm2(g.len)} − s`].map(t=>'y|'+t+'|'+fx(0)));ARM.forEach(a=>{const tt=a.t.replace(/^\((.*)\)$/,'$1');if(tt==='s'||tt===`${fm2(g.len)} − s`){const[ax_,ay_]=T(a.X,a.Y);if(Math.abs((ax_-X)*g.dsn+(ay_-Y)*g.dct)<2)return}const key=a.k+'|'+a.t+'|'+fx(a.k==='y'?a.X:a.Y);if(seen.has(key))return;seen.add(key);arm+=qArmDim([X,Y],T(a.X,a.Y),a.k==='y'?[0,1]:[1,0],a.t,ST)});
   // cota de s a lo largo de la barra, por el lado de los valores positivos (el monigote está en el otro)
   {const[ax,ay]=T(A0.x,A0.y),[bx,by]=T(B0.x,B0.y),L_=Math.hypot(bx-ax,by-ay)||1,t=[(bx-ax)/L_,(by-ay)/L_];const n=[g.dsn,g.dct],off=30,P0=side>0?[ax,ay]:[X,Y],P1=side>0?[X,Y]:[bx,by],q0=[P0[0]+n[0]*off,P0[1]+n[1]*off],q1=[P1[0]+n[0]*off,P1[1]+n[1]*off];
-   let ang=Math.atan2(t[1],t[0])*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;const m=[(q0[0]+q1[0])/2+n[0]*12,(q0[1]+q1[1])/2+n[1]*12+4],lb=side>0?'s':`${fx(g.len)} − s`;
+   let ang=Math.atan2(t[1],t[0])*180/Math.PI;if(ang>90)ang-=180;if(ang<-90)ang+=180;const m=[(q0[0]+q1[0])/2+n[0]*12,(q0[1]+q1[1])/2+n[1]*12+4],lb=side>0?'s':`${fm2(g.len)} − s`;
    arm+=[P0,P1].map((p,i)=>`<line x1="${r2(p[0]+n[0]*6)}" y1="${r2(p[1]+n[1]*6)}" x2="${r2((i?q1:q0)[0]+n[0]*4)}" y2="${r2((i?q1:q0)[1]+n[1]*4)}" class="arx"/>`).join('')+`<line x1="${r2(q0[0])}" y1="${r2(q0[1])}" x2="${r2(q1[0])}" y2="${r2(q1[1])}" class="arl"/><circle cx="${r2(q0[0])}" cy="${r2(q0[1])}" r="2" class="arp"/><circle cx="${r2(q1[0])}" cy="${r2(q1[1])}" r="2" class="arp"/><text x="${r2(m[0])}" y="${r2(m[1])}" text-anchor="middle" transform="rotate(${r2(ang)} ${r2(m[0])} ${r2(m[1]-4)})" class="qarmt" style="font-style:italic;font-weight:700">${lb}</text>`;
    // en la barra tomada sola, corrido hacia la sección para no pisar el rótulo del cortante del extremo
    if(side>0){const co=cyc?Math.abs(t[0])*26+Math.abs(t[1])*16:0,v=Math.abs(n[0])>.5?8:0;o+=`<text x="${r2(q0[0]+n[0]*(14-v)+t[0]*co)}" y="${r2(q0[1]+n[1]*14+t[1]*co+4)}" text-anchor="${v?(n[0]>0?'start':'end'):'middle'}" class="mut" style="font-size:11px">${_t('q.origen')}</text>`}}
