@@ -200,6 +200,13 @@ footer{color:var(--mut);font-size:13px}
 .hideres .rv:not(.shown){filter:blur(7px);cursor:pointer;user-select:none}
 .hideres .rvd:not(.shown){filter:blur(10px);cursor:pointer}
 .hideres .rvd:not(.shown)::after{content:''}
+/* Recuadro «Resultados ocultos» junto al título del dibujo (igual que en las aplicaciones de cables y articuladas) */
+.fhd>h3{flex:none}.fhd::after{content:'';flex-basis:100%;order:1;margin-top:-6px}.fhd .bbar,.fhd>.ojo{order:2}
+.ocu{flex:1 1 400px;display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;min-height:40px;padding:5px 14px;text-align:left;font:inherit;font-size:14.5px;line-height:1.4;color:var(--ink);cursor:pointer;border:1.5px solid var(--warn);border-radius:9px;background:color-mix(in srgb,var(--warn) 13%,var(--bg))}
+.ocu:hover{background:color-mix(in srgb,var(--warn) 22%,var(--bg))}.ocu b{font-size:15px;line-height:1.25}.ocu .ocp{margin-left:auto;font-weight:600;color:var(--warn)}
+.fig .ocu svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--warn);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ocu.visto{background:var(--bg);border-color:var(--line)}.ocu.visto:hover{background:var(--panel)}.ocu.visto .tacha{display:none}.fig .ocu.visto svg{stroke:var(--p)}.ocu.visto .ocp{color:var(--p)}
+@media(max-width:600px){.ocu{flex-basis:100%;padding:8px 12px}.ocu .ocp{margin-left:0}}
 .rvnote{display:none;font-size:14px;color:var(--p);margin:6px 0 0}.hideres .rvnote{display:block}
 .svw{position:relative}
 svg .mpt circle,svg .mpt path{stroke:#2f9e23;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}svg .mpt .mpb{fill:#2f9e23;fill-opacity:.25}svg .mpt .mph{fill:var(--bg)}svg .mpt .mpe{fill:#2f9e23;stroke:none}svg .mpt .mpn{stroke-width:1.3}svg .mpt .mpl{stroke-width:1.2;stroke-dasharray:2 2}svg text.mptt{fill:#2f9e23}
@@ -225,11 +232,10 @@ input[type=number][data-k="bu"]{width:74px!important;min-width:74px;flex:none}#s
 <input type="number" id="len" min="0.5" max="40" step="0.5" value="4" hidden aria-hidden="true">
 <button class="btn" id="rnd" type="button" title="Carga al azar uno de los ejemplos para resolverlo" data-i18n="h.propuesta_aleatoria" data-i18n-title="t.carga_al_azar_uno">🎲 Propuesta aleatoria</button>
 <button class="btn" id="clr" type="button" data-i18n="h.vaciar">Vaciar</button><button class="btn" id="bhelp" type="button" aria-expanded="false" aria-controls="help" title="Mostrar u ocultar la ayuda" data-i18n-title="t.mostrar_u_ocultar_la"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.6v.6"/><circle cx="12" cy="17" r=".6"/></svg><span data-i18n="h.ayuda">Ayuda</span></button>
-<label class="chk" style="margin-left:auto"><input type="checkbox" id="hide"> <span data-i18n="h.ocultar_resultados_para_reso">Ocultar resultados para resolver primero a mano</span></label>
 </div>
 <p class="rvnote" data-i18n="h.los_resultados_estan_tapados">Los resultados están tapados. Pulsa sobre cada valor o diagrama para descubrirlo cuando ya lo hayas calculado.</p>
 <div class="grid1" style="margin-top:14px">
-<div class="fig"><div class="fhd"><h3 data-i18n="h.viga_apoyos_y_cargas">Viga, apoyos y cargas</h3><div class="bbar" role="toolbar" aria-label="Vista y edición" data-i18n-aria-label="al.vista_y_edicion"><button id="undo" type="button" title="Deshacer (Ctrl+Z)" data-i18n-title="t.deshacer_ctrl_z"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span data-i18n="h.deshacer">Deshacer</span></button><button id="redo" type="button" title="Rehacer (Ctrl+Y)" data-i18n-title="t.rehacer_ctrl_y"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span data-i18n="h.rehacer">Rehacer</span></button><button id="bzo" type="button" aria-label="Alejar" title="Alejar" data-i18n-aria-label="al.alejar" data-i18n-title="t.alejar">−</button><button id="bzi" type="button" aria-label="Acercar" title="Acercar" data-i18n-aria-label="al.acercar" data-i18n-title="t.acercar">+</button><button id="bfit" type="button" title="Ver toda la estructura" data-i18n="h.encuadrar" data-i18n-title="t.ver_toda_la_estructura">Encuadrar</button><div class="vw" role="group" aria-label="Qué se ve en el dibujo" data-i18n-aria-label="al.que_se_ve_en"><span data-i18n="h.ver">Ver:</span><button type="button" data-ver="ld" aria-pressed="true" title="Mostrar u ocultar las cargas en el dibujo" data-i18n="h.cargas" data-i18n-title="t.mostrar_u_ocultar_las">Cargas</button><button type="button" data-ver="dim" aria-pressed="true" title="Mostrar u ocultar las cotas y los ángulos" data-i18n="h.cotas" data-i18n-title="t.mostrar_u_ocultar_las2">Cotas</button><button type="button" data-ver="zb" id="verzb" aria-pressed="false" hidden title="Mostrar u ocultar la marca de las dos rayitas en las barras que no trabajan (esfuerzo axil nulo), en el dibujo y en los diagramas" data-i18n="h.barras_nulas" data-i18n-title="t.mostrar_u_ocultar_la2">Barras nulas</button></div></div><div class="ojo" role="group" aria-label="Diagramas a ojo sobre la viga" data-i18n-aria-label="al.diagramas_a_ojo_sobre"><span data-i18n="h.diagramas_a_ojo">Diagramas a ojo:</span><button type="button" data-ojo="N" class="cN" aria-pressed="false" title="Mostrar el axil en fino sobre la viga" data-i18n-title="t.mostrar_el_axil_en">N</button><button type="button" data-ojo="V" class="cV" aria-pressed="false" title="Mostrar el cortante en fino sobre la viga" data-i18n-title="t.mostrar_el_cortante_en">V</button><button type="button" data-ojo="M" class="cM" aria-pressed="false" title="Mostrar el flector en fino sobre la viga" data-i18n="h.mf" data-i18n-title="t.mostrar_el_flector_en">Mf</button></div></div>
+<div class="fig"><div class="fhd"><h3 data-i18n="h.viga_apoyos_y_cargas">Viga, apoyos y cargas</h3><button type="button" class="ocu visto" id="hide" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 20 20 4" class="tacha"/></svg><b id="oct" data-i18n="h.resultados_visibles">Resultados visibles</b><span id="och" data-i18n="h.solucion_completa">Solución completa.</span><span class="ocp" id="ocp" data-i18n="h.pulsa_para_ocultarlos">Pulsa para ocultarlos</span></button><div class="bbar" role="toolbar" aria-label="Vista y edición" data-i18n-aria-label="al.vista_y_edicion"><button id="undo" type="button" title="Deshacer (Ctrl+Z)" data-i18n-title="t.deshacer_ctrl_z"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span data-i18n="h.deshacer">Deshacer</span></button><button id="redo" type="button" title="Rehacer (Ctrl+Y)" data-i18n-title="t.rehacer_ctrl_y"><svg viewBox="0 0 24 24" aria-hidden="true" class="ic"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span data-i18n="h.rehacer">Rehacer</span></button><button id="bzo" type="button" aria-label="Alejar" title="Alejar" data-i18n-aria-label="al.alejar" data-i18n-title="t.alejar">−</button><button id="bzi" type="button" aria-label="Acercar" title="Acercar" data-i18n-aria-label="al.acercar" data-i18n-title="t.acercar">+</button><button id="bfit" type="button" title="Ver toda la estructura" data-i18n="h.encuadrar" data-i18n-title="t.ver_toda_la_estructura">Encuadrar</button><div class="vw" role="group" aria-label="Qué se ve en el dibujo" data-i18n-aria-label="al.que_se_ve_en"><span data-i18n="h.ver">Ver:</span><button type="button" data-ver="ld" aria-pressed="true" title="Mostrar u ocultar las cargas en el dibujo" data-i18n="h.cargas" data-i18n-title="t.mostrar_u_ocultar_las">Cargas</button><button type="button" data-ver="dim" aria-pressed="true" title="Mostrar u ocultar las cotas y los ángulos" data-i18n="h.cotas" data-i18n-title="t.mostrar_u_ocultar_las2">Cotas</button><button type="button" data-ver="zb" id="verzb" aria-pressed="false" hidden title="Mostrar u ocultar la marca de las dos rayitas en las barras que no trabajan (esfuerzo axil nulo), en el dibujo y en los diagramas" data-i18n="h.barras_nulas" data-i18n-title="t.mostrar_u_ocultar_la2">Barras nulas</button></div></div><div class="ojo" role="group" aria-label="Diagramas a ojo sobre la viga" data-i18n-aria-label="al.diagramas_a_ojo_sobre"><span data-i18n="h.diagramas_a_ojo">Diagramas a ojo:</span><button type="button" data-ojo="N" class="cN" aria-pressed="false" title="Mostrar el axil en fino sobre la viga" data-i18n-title="t.mostrar_el_axil_en">N</button><button type="button" data-ojo="V" class="cV" aria-pressed="false" title="Mostrar el cortante en fino sobre la viga" data-i18n-title="t.mostrar_el_cortante_en">V</button><button type="button" data-ojo="M" class="cM" aria-pressed="false" title="Mostrar el flector en fino sobre la viga" data-i18n="h.mf" data-i18n-title="t.mostrar_el_flector_en">Mf</button></div></div>
 <div id="help" class="help" hidden>
 <div class="hg"><h4 data-i18n="h.mover">Mover</h4><ul><li data-i18n="h.arrastra_un_apoyo_o">Arrastra un apoyo o una carga: se mueve a lo largo de la viga.</li><li data-i18n="h.flechas_del_teclado_0">Flechas del teclado: 0,1 m; con Mayús, 1 m.</li><li data-i18n="h.estira_una_carga_repartida">Estira una carga repartida desde sus extremos.</li></ul></div>
 <div class="hg"><h4 data-i18n="h.anadir">Añadir</h4><ul><li data-i18n="h.pulsa_un_boton_de">Pulsa un botón de la derecha, o arrástralo hasta la viga.</li><li data-i18n="h.pulsa_un_elemento_del">Pulsa un elemento del dibujo para editarlo.</li></ul></div>
@@ -405,7 +411,12 @@ I18N.es={
 "h.vaciar": "Vaciar",
 "t.mostrar_u_ocultar_la": "Mostrar u ocultar la ayuda",
 "h.ayuda": "Ayuda",
-"h.ocultar_resultados_para_reso": "Ocultar resultados para resolver primero a mano",
+"h.resultados_ocultos": "Resultados ocultos",
+"h.resultados_visibles": "Resultados visibles",
+"h.resuelve_a_mano_primero": "Resuelve a mano primero.",
+"h.solucion_completa": "Solución completa.",
+"h.pulsa_para_mostrarlos": "Pulsa para mostrarlos",
+"h.pulsa_para_ocultarlos": "Pulsa para ocultarlos",
 "h.los_resultados_estan_tapados": "Los resultados están tapados. Pulsa sobre cada valor o diagrama para descubrirlo cuando ya lo hayas calculado.",
 "h.viga_apoyos_y_cargas": "Viga, apoyos y cargas",
 "al.vista_y_edicion": "Vista y edición",
@@ -1328,7 +1339,12 @@ I18N.gl={
 "h.vaciar": "Baleirar",
 "t.mostrar_u_ocultar_la": "Amosar ou agochar a axuda",
 "h.ayuda": "Axuda",
-"h.ocultar_resultados_para_reso": "Agochar os resultados para resolver primeiro a man",
+"h.resultados_ocultos": "Resultados ocultos",
+"h.resultados_visibles": "Resultados visibles",
+"h.resuelve_a_mano_primero": "Resolve a man primeiro.",
+"h.solucion_completa": "Solución completa.",
+"h.pulsa_para_mostrarlos": "Preme para mostralos",
+"h.pulsa_para_ocultarlos": "Preme para ocultalos",
 "h.los_resultados_estan_tapados": "Os resultados están tapados. Preme sobre cada valor ou diagrama para descubrilo cando xa o calculases.",
 "h.viga_apoyos_y_cargas": "Viga, apoios e cargas",
 "al.vista_y_edicion": "Vista e edición",
@@ -2241,7 +2257,12 @@ I18N.en={
 "h.vaciar": "Clear",
 "t.mostrar_u_ocultar_la": "Show or hide the help",
 "h.ayuda": "Help",
-"h.ocultar_resultados_para_reso": "Hide results to solve by hand first",
+"h.resultados_ocultos": "Results hidden",
+"h.resultados_visibles": "Results shown",
+"h.resuelve_a_mano_primero": "Solve it by hand first.",
+"h.solucion_completa": "Complete solution.",
+"h.pulsa_para_mostrarlos": "Press to show them",
+"h.pulsa_para_ocultarlos": "Press to hide them",
 "h.los_resultados_estan_tapados": "The results are covered. Click each value or diagram to reveal it once you have worked it out.",
 "h.viga_apoyos_y_cargas": "Beam, supports and loads",
 "al.vista_y_edicion": "View and editing",
@@ -4377,7 +4398,9 @@ const EXTH=new Map();function exThumb(e){if(EXTH.has(e))return EXTH.get(e);let o
  btn.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();open()}})})();
 $('exs').addEventListener('change',e=>{const i=e.target.value;if(i==='')return;S=fromEx(EX[+i]);TCUT0=EX[+i].cut||null;EXN=EX[+i].nota?{nota:EX[+i].nota,key:null}:null;SEL=null;save();render(true);e.target.value=''});
 let LASTRND=-1;$('rnd').addEventListener('click',()=>{let i;do{i=Math.floor(Math.random()*EX.length)}while(EX.length>1&&i===LASTRND);LASTRND=i;S=fromEx(EX[i]);TCUT0=EX[i].cut||null;EXN=EX[i].nota?{nota:EX[i].nota,key:null}:null;SEL=null;closePop();save();render(true)});
-$('hide').addEventListener('change',e=>{document.body.classList.toggle('hideres',e.target.checked);document.querySelectorAll('.shown').forEach(n=>n.classList.remove('shown'))});
+$('hide').addEventListener('click',()=>{const o=document.body.classList.toggle('hideres'),b=$('hide');b.setAttribute('aria-pressed',!o);b.classList.toggle('visto',!o);
+ for(const [id,k] of [['oct',o?'h.resultados_ocultos':'h.resultados_visibles'],['och',o?'h.resuelve_a_mano_primero':'h.solucion_completa'],['ocp',o?'h.pulsa_para_mostrarlos':'h.pulsa_para_ocultarlos']]){$(id).dataset.i18n=k;$(id).textContent=_t(k)}
+ document.querySelectorAll('.shown').forEach(n=>n.classList.remove('shown'))});
 
 /* ---------- Arrastrar en la viga ---------- */
 let LASTDN={id:0,t:0};
@@ -6435,6 +6458,101 @@ try{const t=localStorage.getItem('esfuerzos-tema');if(t==='dark'||t==='light')ro
 paint();paintTheme=paint;try{matchMedia(_t('j.prefers_color_scheme_dark')).addEventListener('change',paint)}catch(_){}
 b.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('esfuerzos-tema',t)}catch(_){}paint()});})();
 
+</script>
+<script>
+/* Disponibilidad común de las aplicaciones.
+   Los códigos se leen de apps/datos/disponibilidad.json; si no se puede, se usan los de CODIGOS.
+   Cuando uno de ellos corresponde al momento actual (hora peninsular española) se muestra un
+   aviso en lugar de la aplicación, que después reaparece como estaba. */
+(function () {
+  'use strict';
+  const CODIGOS = ['cd6e7e3a0e0f5f', '111c1bf710a8b6'];
+  const DATOS = 'https://pepe-vazquez.github.io/apps/datos/disponibilidad.json';
+  const RELEER = 5 * 60 * 1000, COMPROBAR = 10 * 1000, ESPERA = 5 * 1000;
+  const TEXTOS = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(
+    'eyJlcyI6WyJDZXJyYWRvIHBvciBldmFsdWFjacOzbi4iLCJWdWVsdmUgYSBpbnRlbnRhcmxvIG3DoXMgdGFyZGUuIl0sImdsIjpb' +
+    'IlBlY2hhZG8gcG9yIGF2YWxpYWNpw7NuLiIsIlZvbHZlIGludGVudGFsbyBtw6FpcyB0YXJkZS4iXSwiZW4iOlsiQ2xvc2VkIGZv' +
+    'ciBhc3Nlc3NtZW50LiIsIlBsZWFzZSB0cnkgYWdhaW4gbGF0ZXIuIl19'
+  ), (c) => c.charCodeAt(0))));
+  const reloj = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Madrid', hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+  });
+  const equipo = () => performance.timeOrigin + performance.now();
+  let codigos = CODIGOS, desfase = Date.now() - equipo(), aviso = null;
+
+  // Resumen de un texto en 32 bits.
+  function resumen(s) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+    h = Math.imul(h ^ (h >>> 16), 0x85ebca6b);
+    h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+
+  // Código: 8 cifras hexadecimales que dependen del día y 6 con el intervalo en minutos.
+  function cerrada() {
+    const p = {};
+    reloj.formatToParts(new Date(equipo() + desfase)).forEach((x) => { p[x.type] = x.value; });
+    const dia = p.year + '-' + p.month + '-' + p.day, minuto = +p.hour * 60 + +p.minute;
+    return codigos.some((c) => {
+      if (!/^[0-9a-f]{14}$/.test(c) || parseInt(c.slice(0, 8), 16) !== resumen('d' + dia)) return false;
+      const v = parseInt(c.slice(8), 16) ^ (resumen('h' + dia) & 0xffffff);
+      return (v >> 12) <= minuto && minuto < (v & 0xfff);
+    });
+  }
+
+  function comprobar() {
+    const cerrar = cerrada();
+    if (cerrar === !!aviso) return;
+    if (cerrar) {
+      const t = TEXTOS[(document.documentElement.lang || 'es').slice(0, 2)] || TEXTOS.es;
+      aviso = document.createElement('div');
+      aviso.setAttribute('role', 'alert');
+      aviso.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;' +
+        'justify-content:center;gap:8px;padding:24px;text-align:center;font-family:Archivo,system-ui,sans-serif;' +
+        'background:var(--bg,#fff);color:var(--ink,#16191d)';
+      t.forEach((texto, i) => {
+        const p = document.createElement('p');
+        p.textContent = texto;
+        p.style.cssText = i ? 'margin:0;font-size:16px' : 'margin:0;font-size:22px;font-weight:700';
+        aviso.appendChild(p);
+      });
+      document.documentElement.appendChild(aviso);
+    } else {
+      aviso.remove();
+      aviso = null;
+    }
+    document.body.inert = cerrar;
+    document.body.style.visibility = cerrar ? 'hidden' : '';
+    document.documentElement.style.overflow = cerrar ? 'hidden' : '';
+  }
+
+  async function leer() {
+    const corte = new AbortController(), fin = setTimeout(() => corte.abort(), ESPERA);
+    try {
+      const r = await fetch(DATOS, { cache: 'no-store', signal: corte.signal });
+      const d = r.ok ? await r.json() : null;
+      if (d && Array.isArray(d.codigos)) {
+        codigos = d.codigos;
+        // La hora la da el servidor; si no se puede leer, se usa la del equipo.
+        const h = Date.parse(r.headers.get('date'));
+        desfase = (isNaN(h) ? Date.now() : h) - equipo();
+      }
+    } catch (_) { /* sin conexión o archivo no válido: se mantiene lo último conocido */ }
+    clearTimeout(fin);
+    comprobar();
+  }
+
+  function iniciar() {
+    leer();
+    setInterval(leer, RELEER);
+    setInterval(comprobar, COMPROBAR);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) leer(); });
+  }
+  if (document.body) iniciar();
+  else document.addEventListener('DOMContentLoaded', iniciar);
+})();
 </script>
 </body>
 </html>
