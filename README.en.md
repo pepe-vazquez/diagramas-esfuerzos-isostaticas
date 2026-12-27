@@ -1,4 +1,4 @@
-# Internal force diagrams for plane statically determinate structures
+# Plane statically determinate beams and frames
 
 **Languages:** [Castellano](README.md) · [Galego](README.gl.md) · [English](README.en.md)
 
@@ -69,7 +69,7 @@ The app reproduces the calculation a student does by hand. These criteria apply 
 ## Authorship and credits
 
 - **Author:** Pepe Vázquez-Rodríguez, architect (PhD), member of the educational innovation group Design of Architectural Structures. Associate professor in Architectural Structures at the School of Architecture, Universidade da Coruña.
-- The application was developed with the help of Claude (Anthropic) as a learning tool. The Galician and English translations were made with that help and are open to corrections.
+- The application was developed with Claude (Anthropic) as lead developer and ChatGPT as supervisor of the work. The Galician and English translations were made with Claude's help and are open to corrections.
 
 ## Licence
 

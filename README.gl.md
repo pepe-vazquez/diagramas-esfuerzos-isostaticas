@@ -1,4 +1,4 @@
-# Diagramas de esforzos en estruturas isostáticas planas
+# Vigas e pórticos isostáticos planos
 
 **Idiomas:** [Castelán](README.md) · [Galego](README.gl.md) · [English](README.en.md)
 
@@ -14,7 +14,7 @@ Na cabeceira hai tres botóns, **ES / GL / EN**, para cambiar entre castelán, g
 
 ## Que permite facer
 
-- **Definir a estrutura** cos seus apoios e cargas, nunha lista ou directamente no debuxo: apoio móbil (tamén xirado), fixo, encastre, biela biarticulada, articulacións internas, corredoiras e vínculo xenérico; cargas puntuais, repartidas uniformes e triangulares (tamén inclinadas) e momentos.
+- **Definir a estrutura** cos seus apoios e cargas, nunha lista ou directamente no debuxo: apoio móbil (tamén xirado), fixo, encastre, biela biarticulada, articulacións internas, deslizadeiras e vínculo xenérico; cargas puntuais, repartidas uniformes e triangulares (tamén inclinadas) e momentos.
 - **Diagramas «a ollo»** de N, V e Mf sobre a estrutura mentres se moven as cargas.
 - **Avisos de erro:** comproba se a estrutura é isostática, hiperestática ou un mecanismo.
 - **Reaccións paso a paso**, con un esquema xunto a cada ecuación e comprobación con ΣM noutro punto.
@@ -69,7 +69,7 @@ A aplicación reproduce o cálculo que fai un estudante a man. Este criterio val
 ## Autoría e créditos
 
 - **Autor:** Pepe Vázquez-Rodríguez, doutor arquitecto, integrado no Grupo de innovación educativa Deseño de Estruturas Arquitectónicas. Profesor titular da área de Estruturas Arquitectónicas da Escola Técnica Superior de Arquitectura, Universidade da Coruña.
-- A aplicación desenvolveuse coa axuda de Claude (Anthropic) como ferramenta de aprendizaxe. As traducións ao galego e ao inglés fixéronse con esa axuda e están abertas a correccións.
+- A aplicación desenvolveuse con Claude (Anthropic) como principal desenvolvedor e ChatGPT como supervisor do traballo. As traducións ao galego e ao inglés fixéronse coa axuda de Claude e están abertas a correccións.
 
 ## Licenza
 
